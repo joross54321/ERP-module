@@ -142,7 +142,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         btnCreate = new javax.swing.JButton();
         btnVoid = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
-        btnReport = new javax.swing.JButton();
+        btnPrint = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("ERP System - Sales Invoices");
@@ -600,11 +600,11 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         btnClear.setFocusPainted(false);
         detailButtons.add(btnClear);
 
-        btnReport.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnReport.setForeground(new java.awt.Color(0, 51, 102));
-        btnReport.setText("Report");
-        btnReport.setFocusPainted(false);
-        detailButtons.add(btnReport);
+        btnPrint.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPrint.setForeground(new java.awt.Color(0, 51, 102));
+        btnPrint.setText("Print Invoice");
+        btnPrint.setFocusPainted(false);
+        detailButtons.add(btnPrint);
 
         detailPanel.add(detailButtons, java.awt.BorderLayout.SOUTH);
 
@@ -721,7 +721,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
     public void addCreateListener(ActionListener l) { btnCreate.addActionListener(l); }
     public void addVoidListener(ActionListener l) { btnVoid.addActionListener(l); }
     public void addClearListener(ActionListener l) { btnClear.addActionListener(l); }
-    public void addReportListener(ActionListener l) { btnReport.addActionListener(l); }
+    public void addPrintListener(ActionListener l) { btnPrint.addActionListener(l); }
     public void addOrderPickedListener(ActionListener l) { cboOrder.addActionListener(l); }
     /** Fires when the invoice date or terms change, so the due date can be recomputed. */
     public void addDueDateInputsListener(Runnable r) {
@@ -745,7 +745,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
     private javax.swing.JPanel body;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnCreate;
-    private javax.swing.JButton btnReport;
+    private javax.swing.JButton btnPrint;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnVoid;
     private javax.swing.JComboBox<employee.common.Option> cboOrder;

@@ -3,7 +3,6 @@ package employee.salesinvoice;
 import employee.common.Fmt;
 import employee.common.Option;
 import employee.common.RegistryLookup;
-import employee.common.ReportDialog;
 import employee.common.SalesNavigator;
 import employee.salesorder.SalesOrderDao;
 import employee.salesorder.SalesOrderModel;
@@ -12,7 +11,6 @@ import com.zaxxer.hikari.HikariDataSource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * SalesInvoice - the Main Controller Class of the Sales Invoice screen.
@@ -33,7 +31,7 @@ public class SalesInvoice {
         view.addCreateListener(e -> createInvoice());
         view.addVoidListener(e -> voidInvoice());
         view.addClearListener(e -> newInvoice());
-        view.addReportListener(e -> showReport());
+        view.addPrintListener(e -> printInvoice());
         view.addOrderPickedListener(e -> previewOrder());
         view.addDueDateInputsListener(this::previewDueDate);
         view.addSearchListener(e -> loadInvoices());
@@ -113,22 +111,20 @@ public class SalesInvoice {
         }
     }
 
-    private void showReport() {
-        List<Object[]> rows = new ArrayList<>();
-        BigDecimal billed = BigDecimal.ZERO, collected = BigDecimal.ZERO, balance = BigDecimal.ZERO, overdue = BigDecimal.ZERO;
-        for (Object[] r : service.getCustomerBalanceReport()) {
-            rows.add(new Object[]{r[0], r[1], r[2], Fmt.money((BigDecimal) r[3]), Fmt.money((BigDecimal) r[4]),
-                    Fmt.money((BigDecimal) r[5]), Fmt.money((BigDecimal) r[6])});
-            billed = billed.add((BigDecimal) r[3]);
-            collected = collected.add((BigDecimal) r[4]);
-            balance = balance.add((BigDecimal) r[5]);
-            overdue = overdue.add((BigDecimal) r[6]);
+    /** Prints the invoice selected in the table. */
+    private void printInvoice() {
+        SalesInvoiceModel selected = view.getSelectedInvoice();
+        if (selected == null) {
+            view.showWarning("Select an invoice from the table to print.");
+            return;
         }
-        new ReportDialog(view, "Sales Invoice Report - Customer Balances",
-                new String[]{"Customer Code", "Customer", "Invoices", "Total Billed", "Collected", "Balance", "Overdue"}, rows,
-                "Billed " + Fmt.money(billed) + "  |  Collected " + Fmt.money(collected)
-                        + "  |  Balance " + Fmt.money(balance) + "  |  Overdue " + Fmt.money(overdue))
-                .setVisible(true);
+        SalesInvoiceModel inv = service.getInvoice(selected.getId());
+        if (inv == null) {
+            view.showWarning("Invoice " + selected.getInvoiceNo() + " could not be loaded.");
+            return;
+        }
+        SalesOrderModel order = service.getOrder(inv.getOrderId());
+        new InvoicePrintDialog(view, inv, order).setVisible(true);
     }
 
     // --- Controller helper methods ---

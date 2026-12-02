@@ -1,23 +1,15 @@
-dbemployee - full database export
-Exported: 2026-11-30
+dbemployee - FINAL database export
+Exported : 2026-12-02
 Source   : MySQL/MariaDB 10.4.32 (XAMPP) at localhost:3306, user root
 Database : dbemployee
 
 CONTENTS
 --------
-dbemployee_FULL.sql          <- USE THIS. Complete database: CREATE DATABASE,
-                                all 9 tables, all data, indexes, foreign keys,
-                                AUTO_INCREMENT values.
+dbemployee_FULL.sql   <- THE FINAL DATABASE. Complete export: CREATE DATABASE,
+                         all 9 tables, all data, indexes, foreign keys,
+                         AUTO_INCREMENT values, triggers/routines/events.
 
-dbemployee_schema_only.sql   <- Structure only (no rows). For creating an empty DB.
-
-dbemployee_data_only.sql     <- Data only (INSERT statements, no CREATE TABLE).
-                                Assumes the tables already exist.
-
-older_sql_scripts\           <- The setup/backup scripts that were already in the
-                                project folder (dbemployee_full.sql, sales_module.sql,
-                                customer_module.sql, dbemployee.sql and the two
-                                backup_*.sql files).
+No other SQL files are needed. This folder contains only this final export.
 
 TABLES AND ROW COUNTS
 ---------------------

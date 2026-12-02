@@ -18,10 +18,10 @@ public class SalesReportDao {
         this.dataSource = dataSource;
     }
 
-    // Settled on an invoice: the customer's advance deducted + posted payments
+    // Settled on an invoice: its posted payments
     private static final String PAID =
-            "(i.advance_applied + COALESCE((SELECT SUM(p.amount) FROM tblsales_payment p "
-          + "WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0))";
+            "COALESCE((SELECT SUM(p.amount) FROM tblsales_payment p "
+          + "WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0)";
     private static final String IN_PERIOD = "i.status <> 'Void' AND i.invoice_date BETWEEN ? AND ? ";
 
     /** Date, invoices, subtotal, VAT, total sales - one row per day. */

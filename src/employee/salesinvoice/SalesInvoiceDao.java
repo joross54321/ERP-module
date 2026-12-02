@@ -50,21 +50,18 @@ public class SalesInvoiceDao {
 
     /**
      * In ONE transaction: marks the order Invoiced (only if still Confirmed), takes the sold quantities
-     * out of stock, uses up the customer's advance that is deducted, and saves the invoice.
+     * out of stock, and saves the invoice.
      * Returns the id, or 0 if anything fails (nothing is saved then).
      */
     public int addInvoice(SalesInvoiceModel inv, List<LineItemModel> items) {
         String invoiced = "UPDATE tblsales_order SET status = 'Invoiced' WHERE id = ? AND status = 'Confirmed'";
         String deduct = "UPDATE tblproduct SET stock_qty = stock_qty - ? WHERE product_code = ? AND stock_qty >= ?";
-        String useAdvance = "UPDATE tblcustomer SET advance_balance = advance_balance - ? "
-                          + "WHERE customer_code = ? AND advance_balance >= ?";
         String insert = "INSERT INTO tblsales_invoice (invoice_no, order_id, invoice_date, terms_days, due_date, "
-                      + "subtotal, vat_amount, total_amount, advance_applied, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                      + "subtotal, vat_amount, total_amount, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = dataSource.getConnection()) {
             conn.setAutoCommit(false);
             try (PreparedStatement o = conn.prepareStatement(invoiced);
                  PreparedStatement d = conn.prepareStatement(deduct);
-                 PreparedStatement a = conn.prepareStatement(useAdvance);
                  PreparedStatement ins = conn.prepareStatement(insert, Statement.RETURN_GENERATED_KEYS)) {
                 o.setInt(1, inv.getOrderId());
                 if (o.executeUpdate() == 0) { // already invoiced or cancelled by someone else
@@ -80,15 +77,6 @@ public class SalesInvoiceDao {
                         return 0;
                     }
                 }
-                if (inv.getAdvanceApplied().signum() > 0) {
-                    a.setBigDecimal(1, inv.getAdvanceApplied());
-                    a.setString(2, inv.getCustomerCode());
-                    a.setBigDecimal(3, inv.getAdvanceApplied());
-                    if (a.executeUpdate() == 0) { // advance was used elsewhere since the check
-                        conn.rollback();
-                        return 0;
-                    }
-                }
                 ins.setString(1, inv.getInvoiceNo());
                 ins.setInt(2, inv.getOrderId());
                 ins.setDate(3, Date.valueOf(inv.getInvoiceDate()));
@@ -97,8 +85,7 @@ public class SalesInvoiceDao {
                 ins.setBigDecimal(6, inv.getSubtotal());
                 ins.setBigDecimal(7, inv.getVatAmount());
                 ins.setBigDecimal(8, inv.getTotalAmount());
-                ins.setBigDecimal(9, inv.getAdvanceApplied());
-                ins.setString(10, inv.getStatus());
+                ins.setString(9, inv.getStatus());
                 ins.executeUpdate();
                 int id;
                 try (ResultSet keys = ins.getGeneratedKeys()) {
@@ -119,22 +106,17 @@ public class SalesInvoiceDao {
 
     /**
      * In ONE transaction (only when the invoice has no Posted payments): the invoice becomes Void,
-     * the customer gets back the advance that was deducted, the stock comes back, and the order
-     * goes back to Confirmed so it can be invoiced again.
+     * the stock comes back, and the order goes back to Confirmed so it can be invoiced again.
      */
     public boolean voidInvoice(int invoiceId, int orderId) {
         String voidIt = "UPDATE tblsales_invoice SET status = 'Void' WHERE id = ? AND status <> 'Void' "
                       + "AND NOT EXISTS (SELECT 1 FROM tblsales_payment p WHERE p.invoice_id = ? AND p.status = 'Posted')";
-        String refund = "UPDATE tblcustomer c JOIN tblsales_order o ON o.customer_code = c.customer_code "
-                      + "JOIN tblsales_invoice i ON i.order_id = o.id "
-                      + "SET c.advance_balance = c.advance_balance + i.advance_applied WHERE i.id = ?";
         String reopen = "UPDATE tblsales_order SET status = 'Confirmed' WHERE id = ? AND status = 'Invoiced'";
         String restock = "UPDATE tblproduct p JOIN tblsales_order_item oi ON oi.product_code = p.product_code "
                        + "SET p.stock_qty = p.stock_qty + oi.quantity WHERE oi.order_id = ?";
         try (Connection conn = dataSource.getConnection()) {
             conn.setAutoCommit(false);
             try (PreparedStatement v = conn.prepareStatement(voidIt);
-                 PreparedStatement f = conn.prepareStatement(refund);
                  PreparedStatement o = conn.prepareStatement(reopen);
                  PreparedStatement r = conn.prepareStatement(restock)) {
                 v.setInt(1, invoiceId);
@@ -144,8 +126,6 @@ public class SalesInvoiceDao {
                     conn.rollback();
                     return false;
                 }
-                f.setInt(1, invoiceId);
-                f.executeUpdate();
                 r.setInt(1, orderId);
                 r.executeUpdate();
                 conn.commit();
@@ -163,7 +143,7 @@ public class SalesInvoiceDao {
     /** Report: billed, paid and unpaid amounts per customer (Void invoices excluded). */
     public List<Object[]> getCustomerBalances() {
         List<Object[]> rows = new ArrayList<>();
-        String paid = "(i.advance_applied + " + PAYMENTS + ")";
+        String paid = PAYMENTS;
         String sql = "SELECT c.customer_code, c.customer_name, COUNT(*) AS cnt, "
                    + "COALESCE(SUM(i.total_amount), 0) AS billed, "
                    + "COALESCE(SUM(" + paid + "), 0) AS collected, "
@@ -198,7 +178,7 @@ public class SalesInvoiceDao {
                             rs.getString("payment_mode"), rs.getDate("invoice_date").toLocalDate(), rs.getInt("terms_days"),
                             rs.getDate("due_date").toLocalDate(), rs.getBigDecimal("subtotal"),
                             rs.getBigDecimal("vat_amount"), rs.getBigDecimal("total_amount"),
-                            rs.getBigDecimal("advance_applied"), rs.getBigDecimal("amount_paid"), rs.getString("status")));
+                            rs.getBigDecimal("amount_paid"), rs.getString("status")));
                 }
             }
         } catch (SQLException e) {

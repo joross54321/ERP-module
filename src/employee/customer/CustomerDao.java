@@ -1,7 +1,6 @@
 package employee.customer;
 
 import com.zaxxer.hikari.HikariDataSource;
-import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -114,21 +113,6 @@ public class CustomerDao {
         } catch (SQLException e) {
             System.err.println("Error counting customers: " + e.getMessage());
             return 0;
-        }
-    }
-
-    /** The customer's advance balance (legacy amount deducted from the next invoice), or null on error. */
-    public BigDecimal getAdvanceBalance(String customerCode) {
-        String sql = "SELECT advance_balance FROM tblcustomer WHERE customer_code = ?";
-        try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, customerCode);
-            try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next() ? rs.getBigDecimal(1) : BigDecimal.ZERO;
-            }
-        } catch (SQLException e) {
-            System.err.println("Error reading customer advance: " + e.getMessage());
-            return null;
         }
     }
 

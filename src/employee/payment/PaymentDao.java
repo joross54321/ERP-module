@@ -22,10 +22,10 @@ public class PaymentDao {
           + "JOIN tblcustomer c ON c.customer_code = o.customer_code "
           + "JOIN tblemployee e ON e.id = p.employee_id ";
 
-    // What has been settled on invoice i: the advance deducted + posted payments
+    // What has been settled on invoice i: its posted payments
     private static final String SETTLED =
-            "(i.advance_applied + COALESCE((SELECT SUM(x.amount) FROM tblsales_payment x "
-          + "WHERE x.invoice_id = i.id AND x.status = 'Posted'), 0))";
+            "COALESCE((SELECT SUM(x.amount) FROM tblsales_payment x "
+          + "WHERE x.invoice_id = i.id AND x.status = 'Posted'), 0)";
 
     /** Empty keyword = all payments; otherwise matches OR no, invoice no, customer, type, reference or status. */
     public List<PaymentModel> getPayments(String keyword) {
@@ -53,7 +53,7 @@ public class PaymentDao {
     /**
      * In ONE transaction: locks the invoice, works out its balance, saves the amount applied to it,
      * and sets the invoice to Partially Paid or Paid. Anything above the balance is change: it is
-     * returned to the caller and given back to the customer, not stored and not added to an advance.
+     * returned to the caller and given back to the customer, not stored.
      * Returns the new id and change, or null if the invoice is no longer open.
      */
     public PaymentResult postPayment(PaymentModel p) {

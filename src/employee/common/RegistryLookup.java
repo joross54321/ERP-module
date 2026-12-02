@@ -47,8 +47,4 @@ public class RegistryLookup {
         return productDao.getStock(productCode);
     }
 
-    /** The customer's excess payments on account (deducted from their next invoice); null on error. */
-    public java.math.BigDecimal getCustomerAdvance(String customerCode) {
-        return customerDao.getAdvanceBalance(customerCode);
-    }
 }

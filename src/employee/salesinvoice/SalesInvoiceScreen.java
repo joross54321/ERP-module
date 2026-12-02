@@ -59,7 +59,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         javax.swing.table.DefaultTableCellRenderer centeredHeader = new javax.swing.table.DefaultTableCellRenderer();
         centeredHeader.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         invoiceTable.getTableHeader().setDefaultRenderer(centeredHeader);
-        for (javax.swing.JTextField t : new javax.swing.JTextField[]{txtSubtotal, txtVat, txtTotal, txtAdvance, txtPaid, txtBalance}) {
+        for (javax.swing.JTextField t : new javax.swing.JTextField[]{txtSubtotal, txtVat, txtTotal, txtPaid, txtBalance}) {
             t.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         }
         txtTotal.setFont(SalesUi.BOLD);
@@ -130,8 +130,6 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         txtVat = new javax.swing.JTextField();
         lblTotalAmount = new javax.swing.JLabel();
         txtTotal = new javax.swing.JTextField();
-        lblAdvance = new javax.swing.JLabel();
-        txtAdvance = new javax.swing.JTextField();
         lblPaid = new javax.swing.JLabel();
         txtPaid = new javax.swing.JTextField();
         lblBalance = new javax.swing.JLabel();
@@ -240,7 +238,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         titles.add(lblTitle);
 
         lblSubtitle.setForeground(new java.awt.Color(120, 128, 140));
-        lblSubtitle.setText("Confirmed order  →  Invoice (Subtotal + 12% VAT, less any customer advance)  →  Payments until Paid");
+        lblSubtitle.setText("Confirmed order  →  Invoice (Subtotal + 12% VAT)  →  Payments until Paid");
         titles.add(lblSubtitle);
 
         header.add(titles, java.awt.BorderLayout.WEST);
@@ -501,30 +499,11 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtTotal, gridBagConstraints);
 
-        lblAdvance.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblAdvance.setText("Less: Advance:");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 10;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
-        detailForm.add(lblAdvance, gridBagConstraints);
-
-        txtAdvance.setBackground(new java.awt.Color(245, 246, 248));
-        txtAdvance.setEditable(false);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 10;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
-        detailForm.add(txtAdvance, gridBagConstraints);
-
         lblPaid.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblPaid.setText("Amount Paid:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 11;
+        gridBagConstraints.gridy = 10;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblPaid, gridBagConstraints);
@@ -533,7 +512,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         txtPaid.setEditable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 11;
+        gridBagConstraints.gridy = 10;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -543,7 +522,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         lblBalance.setText("Balance:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblBalance, gridBagConstraints);
@@ -552,7 +531,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         txtBalance.setEditable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -562,7 +541,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         lblStatus.setText("Status:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 13;
+        gridBagConstraints.gridy = 12;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblStatus, gridBagConstraints);
@@ -571,7 +550,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         txtStatus.setEditable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 13;
+        gridBagConstraints.gridy = 12;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -646,9 +625,8 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         setDueDate(dueDate);
     }
 
-    /** The customer's advance deducted, amount paid so far and what is left. */
-    public void setPaymentInfo(BigDecimal advance, BigDecimal paid, BigDecimal balance) {
-        txtAdvance.setText(advance == null ? "" : Fmt.money(advance));
+    /** Amount paid so far and what is left. */
+    public void setPaymentInfo(BigDecimal paid, BigDecimal balance) {
         txtPaid.setText(paid == null ? "" : Fmt.money(paid));
         txtBalance.setText(balance == null ? "" : Fmt.money(balance));
     }
@@ -673,7 +651,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         setAmounts(i.getCustomerCode() + " - " + i.getCustomerName(),
                 new BigDecimal[]{i.getSubtotal(), i.getVatAmount(), i.getTotalAmount()}, i.getDueDate());
         setMode(i.getPaymentMode());
-        setPaymentInfo(i.getAdvanceApplied(), i.getAmountPaid(), i.getBalance());
+        setPaymentInfo(i.getAmountPaid(), i.getBalance());
         txtStatus.setText(i.displayStatus(LocalDate.now()));
         setEditable(false);
     }
@@ -687,7 +665,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         SalesUi.selectOption(cboTerms, -1, String.valueOf(defaultTerms));
         setAmounts("", null, null);
         setMode("");
-        setPaymentInfo(null, null, null);
+        setPaymentInfo(null, null);
         txtStatus.setText("(new)");
         setEditable(true);
     }
@@ -756,7 +734,6 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
     private javax.swing.JPanel detailPanel;
     private javax.swing.JPanel header;
     private javax.swing.JTable invoiceTable;
-    private javax.swing.JLabel lblAdvance;
     private javax.swing.JLabel lblApp;
     private javax.swing.JLabel lblBalance;
     private javax.swing.JLabel lblCustomer;
@@ -791,7 +768,6 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
     private javax.swing.JPanel sidebarTop;
     private javax.swing.JPanel titles;
     private javax.swing.JPanel topRow;
-    private javax.swing.JTextField txtAdvance;
     private javax.swing.JTextField txtBalance;
     private javax.swing.JTextField txtCustomer;
     private javax.swing.JTextField txtDate;

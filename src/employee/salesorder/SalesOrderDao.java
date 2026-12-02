@@ -115,7 +115,7 @@ public class SalesOrderDao {
         return scalar("SELECT "
                 + "COALESCE((SELECT SUM(total_amount) FROM tblsales_order "
                 + "          WHERE customer_code = ? AND status = 'Confirmed' AND payment_mode = 'Credit'), 0) + "
-                + "COALESCE((SELECT SUM(i.total_amount - i.advance_applied - COALESCE((SELECT SUM(p.amount) "
+                + "COALESCE((SELECT SUM(i.total_amount - COALESCE((SELECT SUM(p.amount) "
                 + "          FROM tblsales_payment p WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0)) "
                 + "          FROM tblsales_invoice i JOIN tblsales_order o ON o.id = i.order_id "
                 + "          WHERE o.customer_code = ? AND o.payment_mode = 'Credit' "

@@ -49,8 +49,6 @@ public class SalesInvoice {
                         Fmt.parseDate(view.getDateText(), "Invoice Date"), view.getSelectedTerms()), null)) {
             SalesInvoiceModel inv = service.getInvoice(id[0]);
             view.showMessage("Invoice " + (inv == null ? "" : inv.getInvoiceNo()) + " created. The items were taken out of stock."
-                    + (inv != null && inv.getAdvanceApplied().signum() > 0
-                        ? "\nThe customer's advance of " + Fmt.money(inv.getAdvanceApplied()) + " was deducted." : "")
                     + (inv != null && inv.getBalance().signum() > 0
                         ? "\nBalance to collect: " + Fmt.money(inv.getBalance()) + " - record it in Payments." : "\nFully paid."));
             loadInvoices();
@@ -65,8 +63,7 @@ public class SalesInvoice {
             return;
         }
         if (!view.confirm("Void invoice " + inv.getInvoiceNo() + " (" + Fmt.money(inv.getTotalAmount()) + ")?\n"
-                + "The items go back to stock, any advance deducted goes back to the customer,\n"
-                + "and order " + inv.getOrderNo() + " can be invoiced again.")) return;
+                + "The items go back to stock, and order " + inv.getOrderNo() + " can be invoiced again.")) return;
         if (run(() -> service.voidInvoice(inv), "Invoice " + inv.getInvoiceNo() + " voided.")) {
             loadInvoices();
             view.selectInvoiceById(inv.getId());
@@ -74,8 +71,8 @@ public class SalesInvoice {
     }
 
     /**
-     * Picking an order previews the mode of payment, amounts (subtotal + VAT), the customer's advance
-     * that will be deducted, and the items. Only Credit orders can choose payment terms.
+     * Picking an order previews the mode of payment, amounts (subtotal + VAT), and the items.
+     * Only Credit orders can choose payment terms.
      */
     private void previewOrder() {
         if (view.getInvoiceId() != 0) return; // showing an existing invoice
@@ -84,18 +81,17 @@ public class SalesInvoice {
         if (o == null) {
             view.setAmounts("", null, null);
             view.setMode("");
-            view.setPaymentInfo(null, null, null);
+            view.setPaymentInfo(null, null);
             view.setTerms(SalesInvoiceService.DEFAULT_TERMS, true);
             view.getItemsPanel().showItems(new ArrayList<>());
             previewDueDate();
             return;
         }
         BigDecimal[] amounts = service.computeAmounts(o.getTotalAmount());
-        BigDecimal advance = service.advanceToApply(o.getCustomerCode(), amounts[2]);
         view.setAmounts(o.getCustomerCode() + " - " + o.getCustomerName(), amounts, null);
         view.setMode(o.getPaymentMode());
         view.setTerms(o.isCredit() ? SalesInvoiceService.DEFAULT_TERMS : 0, o.isCredit());
-        view.setPaymentInfo(advance, BigDecimal.ZERO, amounts[2].subtract(advance));
+        view.setPaymentInfo(BigDecimal.ZERO, amounts[2]);
         view.getItemsPanel().showItems(o.getItems());
         previewDueDate();
     }

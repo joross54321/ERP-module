@@ -35,7 +35,6 @@ CREATE TABLE `tblcustomer` (
   `customer_code` varchar(50) NOT NULL,
   `customer_name` varchar(150) NOT NULL,
   `credit_limit` decimal(10,2) DEFAULT 0.00,
-  `advance_balance` decimal(12,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id`),
   UNIQUE KEY `customer_code` (`customer_code`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -47,7 +46,7 @@ CREATE TABLE `tblcustomer` (
 
 LOCK TABLES `tblcustomer` WRITE;
 /*!40000 ALTER TABLE `tblcustomer` DISABLE KEYS */;
-INSERT INTO `tblcustomer` VALUES (1,'C-0001','Aling Nena Sari-Sari Store',20000.00,0.00),(2,'C-0002','Mang Tonyo Grocery',30000.00,0.00),(3,'C-0003','Kainan ni Juan',15000.00,0.00);
+INSERT INTO `tblcustomer` VALUES (1,'C-0001','Aling Nena Sari-Sari Store',20000.00),(2,'C-0002','Mang Tonyo Grocery',30000.00),(3,'C-0003','Kainan ni Juan',15000.00);
 /*!40000 ALTER TABLE `tblcustomer` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -185,7 +184,6 @@ CREATE TABLE `tblsales_invoice` (
   `subtotal` decimal(12,2) NOT NULL,
   `vat_amount` decimal(12,2) NOT NULL,
   `total_amount` decimal(12,2) NOT NULL,
-  `advance_applied` decimal(12,2) NOT NULL DEFAULT 0.00,
   `status` varchar(20) NOT NULL DEFAULT 'Unpaid',
   PRIMARY KEY (`id`),
   UNIQUE KEY `invoice_no` (`invoice_no`),
@@ -200,7 +198,7 @@ CREATE TABLE `tblsales_invoice` (
 
 LOCK TABLES `tblsales_invoice` WRITE;
 /*!40000 ALTER TABLE `tblsales_invoice` DISABLE KEYS */;
-INSERT INTO `tblsales_invoice` VALUES (1,'SI-0001',1,'2026-11-03',15,'2026-11-18',3750.00,450.00,4200.00,0.00,'Paid'),(2,'SI-0002',2,'2026-11-06',30,'2026-12-06',6027.00,723.24,6750.24,0.00,'Partially Paid'),(3,'SI-0003',3,'2026-11-11',0,'2026-11-11',5150.00,618.00,5768.00,0.00,'Unpaid');
+INSERT INTO `tblsales_invoice` VALUES (1,'SI-0001',1,'2026-11-03',15,'2026-11-18',3750.00,450.00,4200.00,'Paid'),(2,'SI-0002',2,'2026-11-06',30,'2026-12-06',6027.00,723.24,6750.24,'Partially Paid'),(3,'SI-0003',3,'2026-11-11',0,'2026-11-11',5150.00,618.00,5768.00,'Unpaid');
 /*!40000 ALTER TABLE `tblsales_invoice` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -327,4 +325,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03  0:45:44
+-- Dump completed on 2026-12-03  2:44:18

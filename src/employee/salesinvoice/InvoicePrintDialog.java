@@ -87,8 +87,6 @@ public class InvoicePrintDialog extends JDialog {
         moneyRow(b, "Subtotal", inv.getSubtotal());
         moneyRow(b, "VAT (12%)", inv.getVatAmount());
         moneyRow(b, "Total Amount", inv.getTotalAmount());
-        moneyRow(b, "Less: Advance", inv.getAdvanceApplied());
-        moneyRow(b, "Amount Due", inv.getAmountDue());
         moneyRow(b, "Amount Paid", inv.getAmountPaid());
         moneyRow(b, "Balance", inv.getBalance());
         b.append('\n');

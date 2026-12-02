@@ -7,9 +7,7 @@ import java.time.LocalDate;
  * One sales invoice for a Confirmed sales order (tblsales_invoice).
  *
  *   Total Amount      = Subtotal + 12% VAT
- *   Less: Advance     = the customer's excess payments deducted automatically (advanceApplied)
- *   Amount Due        = Total Amount - Advance
- *   Balance           = Amount Due - payments received (one invoice, many payments)
+ *   Balance           = Total Amount - payments received (one invoice, many payments)
  */
 public class SalesInvoiceModel {
     private final int id;
@@ -25,14 +23,13 @@ public class SalesInvoiceModel {
     private final BigDecimal subtotal;
     private final BigDecimal vatAmount;
     private final BigDecimal totalAmount;
-    private final BigDecimal advanceApplied;
-    private final BigDecimal amountPaid;       // Posted payments, not counting their excess
+    private final BigDecimal amountPaid;       // Posted payments
     private final String status;
 
     public SalesInvoiceModel(int id, String invoiceNo, int orderId, String orderNo, String customerCode,
                              String customerName, String paymentMode, LocalDate invoiceDate, int termsDays,
                              LocalDate dueDate, BigDecimal subtotal, BigDecimal vatAmount, BigDecimal totalAmount,
-                             BigDecimal advanceApplied, BigDecimal amountPaid, String status) {
+                             BigDecimal amountPaid, String status) {
         this.id = id;
         this.invoiceNo = invoiceNo;
         this.orderId = orderId;
@@ -46,7 +43,6 @@ public class SalesInvoiceModel {
         this.subtotal = subtotal;
         this.vatAmount = vatAmount;
         this.totalAmount = totalAmount;
-        this.advanceApplied = advanceApplied == null ? BigDecimal.ZERO : advanceApplied;
         this.amountPaid = amountPaid == null ? BigDecimal.ZERO : amountPaid;
         this.status = status;
     }
@@ -64,18 +60,12 @@ public class SalesInvoiceModel {
     public BigDecimal getSubtotal() { return subtotal; }
     public BigDecimal getVatAmount() { return vatAmount; }
     public BigDecimal getTotalAmount() { return totalAmount; }
-    public BigDecimal getAdvanceApplied() { return advanceApplied; }
     public BigDecimal getAmountPaid() { return amountPaid; }
     public String getStatus() { return status; }
 
-    /** Total less the customer's advance that was deducted. */
-    public BigDecimal getAmountDue() {
-        return totalAmount.subtract(advanceApplied);
-    }
-
     /** What the customer still owes on this invoice. */
     public BigDecimal getBalance() {
-        return "Void".equals(status) ? BigDecimal.ZERO : getAmountDue().subtract(amountPaid);
+        return "Void".equals(status) ? BigDecimal.ZERO : totalAmount.subtract(amountPaid);
     }
 
     /** Unpaid or Partially Paid and past its due date. */

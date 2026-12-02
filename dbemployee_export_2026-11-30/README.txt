@@ -40,6 +40,10 @@ Overpayments: if the amount entered is more than the invoice balance, only the
 balance is recorded as the payment. The difference is shown to the user as
 change to give back to the customer; tblsales_payment has no excess_amount column.
 
+Advance balance was removed. tblcustomer.advance_balance and
+tblsales_invoice.advance_applied no longer exist. An invoice balance is simply
+total_amount minus its Posted payments.
+
 dbemployee_FULL.sql contains "CREATE DATABASE IF NOT EXISTS dbemployee" and
 "USE dbemployee", so importing it recreates the dbemployee database and replaces
 its tables with the exported versions. Back up anything you need first.

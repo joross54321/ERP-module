@@ -661,7 +661,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         historyPanel.repaint();
     }
 
-    /** Customer, invoice date, payment type, amount due (total less the advance) and balance of the picked invoice. */
+    /** Customer, invoice date, payment type, invoice total and balance of the picked invoice. */
     public void setInvoiceInfo(String customer, String invoiceDate, String paymentType,
                                BigDecimal amountDue, BigDecimal balance) {
         txtCustomer.setText(customer);

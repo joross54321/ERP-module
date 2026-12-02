@@ -65,12 +65,6 @@ public class PaymentService {
 
     public List<Object[]> getModeReport() { return dao.getModeSummary(); }
 
-    /** The customer's excess payments on account (deducted from their next invoice). */
-    public BigDecimal getCustomerAdvance(String customerCode) {
-        BigDecimal a = registry.getCustomerAdvance(customerCode);
-        return a == null ? BigDecimal.ZERO : a;
-    }
-
     /** Non-cash payments need a reference (card approval code, GCash/Maya ref no., bank reference). */
     public boolean needsReference(String mode) {
         return mode != null && !CASH.equals(mode);

@@ -24,8 +24,8 @@ import java.util.List;
 public class SalesInvoiceService {
 
     public static final String UNPAID = "Unpaid";
-    public static final String PARTIALLY_PAID = "Partially Paid"; // set by Payments (or a partial advance)
-    public static final String PAID = "Paid";                     // set by Payments (or a full advance)
+    public static final String PARTIALLY_PAID = "Partially Paid"; // set by Payments
+    public static final String PAID = "Paid";                     // set by Payments
     public static final String VOID = "Void";
 
     // Business rules: prices are VAT-exclusive; 12% VAT is added on the invoice
@@ -75,13 +75,6 @@ public class SalesInvoiceService {
         return new BigDecimal[]{subtotal, vat, subtotal.add(vat)};
     }
 
-    /** Business rule: the customer's excess payments are deducted from the next invoice, up to its total. */
-    public BigDecimal advanceToApply(String customerCode, BigDecimal invoiceTotal) {
-        BigDecimal advance = registry.getCustomerAdvance(customerCode);
-        if (advance == null || advance.signum() <= 0) return BigDecimal.ZERO;
-        return advance.min(invoiceTotal);
-    }
-
     /** Credit orders use the chosen terms; Cash and Bank Transfer are always due on the invoice date. */
     public int termsFor(SalesOrderModel o, Option chosen) {
         if (!o.isCredit()) return 0;
@@ -95,7 +88,7 @@ public class SalesInvoiceService {
         return invoiceDate.plusDays(termsDays);
     }
 
-    /** Bills a Confirmed order, takes its items out of stock, deducts the customer's advance, returns the new id. */
+    /** Bills a Confirmed order, takes its items out of stock, returns the new id. */
     public int createInvoice(Option orderOption, LocalDate invoiceDate, Option terms) {
         if (orderOption == null) throw new IllegalArgumentException("Select a Confirmed sales order to invoice.");
         SalesOrderModel o = orderDao.getOrder(orderOption.getId());
@@ -120,14 +113,12 @@ public class SalesInvoiceService {
         if (shortages.length() > 0) throw new IllegalArgumentException("Not enough stock to bill this order:" + shortages);
 
         BigDecimal[] amounts = computeAmounts(o.getTotalAmount());
-        BigDecimal advance = advanceToApply(o.getCustomerCode(), amounts[2]);
-        String status = advance.compareTo(amounts[2]) >= 0 ? PAID : advance.signum() > 0 ? PARTIALLY_PAID : UNPAID;
 
         String no = dao.generateNextNo();
         if (no == null) throw new IllegalStateException("Could not generate an Invoice No. Please try again.");
         int id = dao.addInvoice(new SalesInvoiceModel(0, no, o.getId(), o.getOrderNo(), o.getCustomerCode(),
                 o.getCustomerName(), o.getPaymentMode(), invoiceDate, termsDays, computeDueDate(invoiceDate, termsDays),
-                amounts[0], amounts[1], amounts[2], advance, BigDecimal.ZERO, status), o.getItems());
+                amounts[0], amounts[1], amounts[2], BigDecimal.ZERO, UNPAID), o.getItems());
         if (id == 0) {
             throw new IllegalStateException("Could not create the invoice. The order may already be invoiced, "
                     + "or the stock changed. Please try again.");
@@ -135,7 +126,7 @@ public class SalesInvoiceService {
         return id;
     }
 
-    /** Cancels a wrong invoice: stock and the customer's advance come back, and the order can be invoiced again. */
+    /** Cancels a wrong invoice: stock comes back, and the order can be invoiced again. */
     public void voidInvoice(SalesInvoiceModel inv) {
         if (VOID.equals(inv.getStatus())) throw new IllegalArgumentException("This invoice is already Void.");
         // Business rule: an invoice with payments can't be voided; void its payments first

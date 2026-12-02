@@ -103,7 +103,7 @@ public class Payment {
             return;
         }
         view.setInvoiceInfo(inv.getCustomerCode() + " - " + inv.getCustomerName(),
-                Fmt.date(inv.getInvoiceDate()), paymentType(inv), inv.getAmountDue(), inv.getBalance());
+                Fmt.date(inv.getInvoiceDate()), paymentType(inv), inv.getTotalAmount(), inv.getBalance());
         view.setAmountText(inv.getBalance().toPlainString()); // full payment by default; can be lowered
         view.showInvoicePayments(inv.getInvoiceNo(), service.getPaymentsByInvoice(inv.getId()));
     }
@@ -141,7 +141,7 @@ public class Payment {
         if (p == null) return;
         SalesInvoiceModel inv = service.getInvoice(p.getInvoiceId());
         view.setFormData(p, inv == null ? null : Fmt.date(inv.getInvoiceDate()), paymentType(inv),
-                inv == null ? null : inv.getAmountDue(), inv == null ? null : inv.getBalance());
+                inv == null ? null : inv.getTotalAmount(), inv == null ? null : inv.getBalance());
         view.showInvoicePayments(p.getInvoiceNo(), service.getPaymentsByInvoice(p.getInvoiceId()));
     }
 

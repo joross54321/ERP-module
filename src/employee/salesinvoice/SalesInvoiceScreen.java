@@ -50,6 +50,15 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         // Wide enough that customer names and "Unpaid (overdue)" are not cut off.
         int[] widths = {80, 195, 75, 75, 65, 80, 80, 120};
         for (int i = 0; i < widths.length; i++) invoiceTable.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
+        // Center every cell (including Total and Balance) and the column headers.
+        javax.swing.table.DefaultTableCellRenderer centered = new javax.swing.table.DefaultTableCellRenderer();
+        centered.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        for (int i = 0; i < invoiceTable.getColumnCount(); i++) {
+            invoiceTable.getColumnModel().getColumn(i).setCellRenderer(centered);
+        }
+        javax.swing.table.DefaultTableCellRenderer centeredHeader = new javax.swing.table.DefaultTableCellRenderer();
+        centeredHeader.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        invoiceTable.getTableHeader().setDefaultRenderer(centeredHeader);
         for (javax.swing.JTextField t : new javax.swing.JTextField[]{txtSubtotal, txtVat, txtTotal, txtAdvance, txtPaid, txtBalance}) {
             t.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         }

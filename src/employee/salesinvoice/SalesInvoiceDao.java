@@ -15,9 +15,9 @@ public class SalesInvoiceDao {
         this.dataSource = dataSource;
     }
 
-    // Payments received on an invoice, not counting the part that was excess (kept as the customer's advance)
+    // Payments received on an invoice (the stored amount is already capped at the balance)
     static final String PAYMENTS =
-            "COALESCE((SELECT SUM(p.amount - p.excess_amount) FROM tblsales_payment p "
+            "COALESCE((SELECT SUM(p.amount) FROM tblsales_payment p "
           + "WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0)";
 
     private static final String SELECT =

@@ -221,7 +221,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         titles.add(lblTitle);
 
         lblSubtitle.setForeground(new java.awt.Color(120, 128, 140));
-        lblSubtitle.setText("Invoice  →  Payment (Cash, Card, Online or Bank Transfer)  →  Partially Paid / Paid; excess becomes customer advance");
+        lblSubtitle.setText("Invoice  →  Payment (Cash, Card, Online or Bank Transfer)  →  Partially Paid / Paid; overpayment is given back as change");
         titles.add(lblSubtitle);
 
         header.add(titles, java.awt.BorderLayout.WEST);
@@ -489,7 +489,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblAmount, gridBagConstraints);
 
-        txtAmount.setToolTipText("Less than the balance = partial payment; more = the excess becomes customer advance");
+        txtAmount.setToolTipText("Less than the balance = partial payment; more = the difference is given back as change");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 10;
@@ -594,11 +594,11 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
             },
             new String [] {
-                "OR No", "Date", "Mode of Payment", "Reference No", "Received By", "Amount", "Excess", "Status"
+                "OR No", "Date", "Mode of Payment", "Reference No", "Received By", "Amount", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -653,7 +653,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         for (PaymentModel p : payments) {
             rows.add(new Object[]{p.getPaymentNo(), Fmt.date(p.getPaymentDate()), p.getPaymentMode(),
                     p.getReferenceNo() == null ? "" : p.getReferenceNo(), p.getEmployeeName(),
-                    Fmt.money(p.getAmount()), Fmt.money(p.getExcessAmount()), p.getStatus()});
+                    Fmt.money(p.getAmount()), p.getStatus()});
         }
         SalesUi.fillTable(historyTable, rows);
         historyPanel.setBorder(SalesUi.sectionBorder(invoiceNo == null

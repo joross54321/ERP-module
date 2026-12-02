@@ -17,8 +17,7 @@ public class PaymentModel {
     private final LocalDate paymentDate;
     private final String paymentMode;
     private final String referenceNo;
-    private final BigDecimal amount;
-    private final BigDecimal excessAmount; // part above the invoice balance, kept as the customer's advance
+    private final BigDecimal amount;       // amount applied to the invoice (change is not stored)
     private final int employeeId;
     private final String employeeName;
     private final String status;
@@ -26,7 +25,7 @@ public class PaymentModel {
 
     public PaymentModel(int id, String paymentNo, int invoiceId, String invoiceNo, String customerCode,
                         String customerName, LocalDate paymentDate, String paymentMode, String referenceNo,
-                        BigDecimal amount, BigDecimal excessAmount, int employeeId, String employeeName,
+                        BigDecimal amount, int employeeId, String employeeName,
                         String status, String remarks) {
         this.id = id;
         this.paymentNo = paymentNo;
@@ -38,7 +37,6 @@ public class PaymentModel {
         this.paymentMode = paymentMode;
         this.referenceNo = referenceNo;
         this.amount = amount;
-        this.excessAmount = excessAmount == null ? BigDecimal.ZERO : excessAmount;
         this.employeeId = employeeId;
         this.employeeName = employeeName;
         this.status = status;
@@ -55,9 +53,6 @@ public class PaymentModel {
     public String getPaymentMode() { return paymentMode; }
     public String getReferenceNo() { return referenceNo; }
     public BigDecimal getAmount() { return amount; }
-    public BigDecimal getExcessAmount() { return excessAmount; }
-    /** The part of the payment that went to the invoice. */
-    public BigDecimal getAppliedAmount() { return amount.subtract(excessAmount); }
     public int getEmployeeId() { return employeeId; }
     public String getEmployeeName() { return employeeName; }
     public String getStatus() { return status; }

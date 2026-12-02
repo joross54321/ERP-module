@@ -18,8 +18,8 @@ import java.util.List;
  *   PaymentScreen (UI) -> Payment (controller) -> PaymentService -> PaymentDao -> Database
  *
  * Input: an Unpaid or Partially Paid Sales Invoice. Each payment (official receipt, OR) lowers its balance:
- * Unpaid -> Partially Paid -> Paid. Paying more than the balance is allowed: the excess is kept as the
- * customer's advance and deducted from their next invoice.
+ * Unpaid -> Partially Paid -> Paid. Paying more than the balance is allowed: the amount above the balance
+ * is returned as change to the customer and is not stored.
  */
 public class PaymentService {
 
@@ -89,9 +89,9 @@ public class PaymentService {
         }
     }
 
-    /** Records a payment and returns its id. */
-    public int postPayment(Option invoiceOption, LocalDate date, String mode, String referenceNo,
-                           BigDecimal amount, Option employee, String remarks) {
+    /** Records a payment; returns its id and any change to give the customer. */
+    public PaymentResult postPayment(Option invoiceOption, LocalDate date, String mode, String referenceNo,
+                                     BigDecimal amount, Option employee, String remarks) {
         if (invoiceOption == null) throw new IllegalArgumentException("Select the invoice being paid.");
         SalesInvoiceModel inv = invoiceDao.getInvoice(invoiceOption.getId());
         if (inv == null || !(inv.getStatus().equals("Unpaid") || inv.getStatus().equals("Partially Paid"))) {
@@ -107,8 +107,8 @@ public class PaymentService {
         }
         if (ref.length() > 50) throw new IllegalArgumentException("Reference No can have at most 50 characters.");
 
-        // Business rule on the amount: positive. More than the balance is allowed; the excess becomes the
-        // customer's advance (kept on their account and deducted from their next invoice).
+        // Business rule on the amount: positive. More than the balance is allowed; the difference is
+        // given back to the customer as change (the DAO applies only the balance).
         if (amount.signum() <= 0) throw new IllegalArgumentException("Amount must be greater than 0.");
 
         // Business rules on the date
@@ -121,14 +121,14 @@ public class PaymentService {
 
         String no = dao.generateNextNo();
         if (no == null) throw new IllegalStateException("Could not generate an OR No. Please try again.");
-        int id = dao.postPayment(new PaymentModel(0, no, inv.getId(), inv.getInvoiceNo(), inv.getCustomerCode(),
-                inv.getCustomerName(), date, mode, ref.isEmpty() ? null : ref, amount, BigDecimal.ZERO, employee.getId(),
-                employee.getLabel(), POSTED, remarks));
-        if (id == 0) {
+        PaymentResult result = dao.postPayment(new PaymentModel(0, no, inv.getId(), inv.getInvoiceNo(),
+                inv.getCustomerCode(), inv.getCustomerName(), date, mode, ref.isEmpty() ? null : ref, amount,
+                employee.getId(), employee.getLabel(), POSTED, remarks));
+        if (result == null) {
             throw new IllegalStateException("Could not post the payment. The invoice may have been paid or "
                     + "changed by another user. Please refresh and try again.");
         }
-        return id;
+        return result;
     }
 
     /** Cancels a wrong or bounced payment; the invoice balance goes back up. */

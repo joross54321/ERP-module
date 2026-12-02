@@ -117,7 +117,7 @@ public class CustomerDao {
         }
     }
 
-    /** Excess payments kept on the customer's account (deducted from their next invoice), or null on error. */
+    /** The customer's advance balance (legacy amount deducted from the next invoice), or null on error. */
     public BigDecimal getAdvanceBalance(String customerCode) {
         String sql = "SELECT advance_balance FROM tblcustomer WHERE customer_code = ?";
         try (Connection conn = dataSource.getConnection();

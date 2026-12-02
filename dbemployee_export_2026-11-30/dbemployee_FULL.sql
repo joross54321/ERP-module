@@ -288,7 +288,6 @@ CREATE TABLE `tblsales_payment` (
   `payment_mode` varchar(30) NOT NULL,
   `reference_no` varchar(50) DEFAULT NULL,
   `amount` decimal(12,2) NOT NULL,
-  `excess_amount` decimal(12,2) NOT NULL DEFAULT 0.00,
   `employee_id` int(11) NOT NULL,
   `status` varchar(20) NOT NULL DEFAULT 'Posted',
   `remarks` varchar(255) DEFAULT NULL,
@@ -307,7 +306,7 @@ CREATE TABLE `tblsales_payment` (
 
 LOCK TABLES `tblsales_payment` WRITE;
 /*!40000 ALTER TABLE `tblsales_payment` DISABLE KEYS */;
-INSERT INTO `tblsales_payment` VALUES (1,'PY-0001',1,'2026-11-08','GCash','GC-1020345678',2000.00,0.00,2,'Posted','Partial payment'),(2,'PY-0002',1,'2026-11-15','Cash',NULL,2200.00,0.00,2,'Posted','Full settlement'),(3,'PY-0003',2,'2026-11-20','Bank Transfer','BDO-778812',3000.00,0.00,2,'Posted',NULL),(4,'PY-0004',3,'2026-11-12','Check','CHK-004512',5768.00,0.00,2,'Void','Check bounced');
+INSERT INTO `tblsales_payment` VALUES (1,'PY-0001',1,'2026-11-08','GCash','GC-1020345678',2000.00,2,'Posted','Partial payment'),(2,'PY-0002',1,'2026-11-15','Cash',NULL,2200.00,2,'Posted','Full settlement'),(3,'PY-0003',2,'2026-11-20','Bank Transfer','BDO-778812',3000.00,2,'Posted',NULL),(4,'PY-0004',3,'2026-11-12','Check','CHK-004512',5768.00,2,'Void','Check bounced');
 /*!40000 ALTER TABLE `tblsales_payment` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -328,4 +327,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-02 10:14:54
+-- Dump completed on 2026-12-03  0:45:44

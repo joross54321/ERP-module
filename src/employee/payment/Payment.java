@@ -47,9 +47,9 @@ public class Payment {
 
     private void postPayment() {
         Option invoice = view.getSelectedInvoiceOption();
-        int[] id = new int[1];
+        PaymentResult result;
         try {
-            id[0] = service.postPayment(invoice, Fmt.parseDate(view.getDateText(), "Payment Date"), view.getMode(),
+            result = service.postPayment(invoice, Fmt.parseDate(view.getDateText(), "Payment Date"), view.getMode(),
                     view.getReferenceNo(), service.parseAmount(view.getAmountText()), view.getSelectedEmployee(),
                     view.getRemarks().isEmpty() ? null : view.getRemarks());
         } catch (IllegalArgumentException ex) {
@@ -60,15 +60,14 @@ public class Payment {
             return;
         }
         SalesInvoiceModel inv = service.getInvoice(invoice.getId());
-        PaymentModel saved = service.getPayment(id[0]);
+        PaymentModel saved = service.getPayment(result.getId());
         view.showMessage("Payment posted - " + (saved == null ? "" : saved.getPaymentNo()) + "."
                 + (inv == null ? "" : "\nInvoice " + inv.getInvoiceNo() + " is now " + inv.getStatus()
                     + " (balance " + Fmt.money(inv.getBalance()) + ").")
-                + (saved != null && saved.getExcessAmount().signum() > 0
-                    ? "\nExcess of " + Fmt.money(saved.getExcessAmount()) + " was kept as the customer's advance;"
-                      + "\nit will be deducted from their next invoice." : ""));
+                + (result.getChange().signum() > 0
+                    ? "\nChange to give the customer: " + Fmt.money(result.getChange()) : ""));
         loadPayments();
-        view.selectPaymentById(id[0]);
+        view.selectPaymentById(result.getId());
     }
 
     private void voidPayment() {
@@ -78,9 +77,8 @@ public class Payment {
             return;
         }
         if (!view.confirm("Void payment " + p.getPaymentNo() + " (" + p.getPaymentMode() + ", "
-                + Fmt.money(p.getAmount()) + ")?\nThe amount goes back to the balance of invoice " + p.getInvoiceNo()
-                + (p.getExcessAmount().signum() > 0 ? "\nand its excess of " + Fmt.money(p.getExcessAmount())
-                    + " is taken back from the customer's advance." : ".")) ) return;
+                + Fmt.money(p.getAmount()) + ")?\nThe amount goes back to the balance of invoice "
+                + p.getInvoiceNo() + ".")) return;
         try {
             service.voidPayment(p);
             view.showMessage("Payment " + p.getPaymentNo() + " voided.");
@@ -104,9 +102,7 @@ public class Payment {
             view.showInvoicePayments(null, new ArrayList<>());
             return;
         }
-        BigDecimal advance = service.getCustomerAdvance(inv.getCustomerCode());
-        view.setInvoiceInfo(inv.getCustomerCode() + " - " + inv.getCustomerName()
-                + (advance.signum() > 0 ? "  (advance on account: " + Fmt.money(advance) + ")" : ""),
+        view.setInvoiceInfo(inv.getCustomerCode() + " - " + inv.getCustomerName(),
                 Fmt.date(inv.getInvoiceDate()), paymentType(inv), inv.getAmountDue(), inv.getBalance());
         view.setAmountText(inv.getBalance().toPlainString()); // full payment by default; can be lowered
         view.showInvoicePayments(inv.getInvoiceNo(), service.getPaymentsByInvoice(inv.getId()));

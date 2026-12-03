@@ -89,15 +89,24 @@ public final class SalesUi {
                 t.getColumnModel().getColumn(i).setCellRenderer(center);
             }
         }
-        DefaultTableCellRenderer header = new DefaultTableCellRenderer();
-        header.setHorizontalAlignment(SwingConstants.CENTER);
         java.awt.Color line = new java.awt.Color(100, 116, 139);
+        DefaultTableCellRenderer header = new DefaultTableCellRenderer() {
+            @Override protected void paintComponent(java.awt.Graphics g) {
+                super.paintComponent(g);
+                java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+                g2.setColor(line);
+                g2.drawLine(0, getHeight() - 1, getWidth(), getHeight() - 1);
+                g2.drawLine(getWidth() - 1, 0, getWidth() - 1, getHeight());
+                g2.dispose();
+            }
+        };
+        header.setHorizontalAlignment(SwingConstants.CENTER);
         header.setOpaque(true);
         header.setBackground(new java.awt.Color(243, 246, 250));
-        header.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 1, line));
+        header.setBorder(null);
         t.getTableHeader().setDefaultRenderer(header);
         t.getTableHeader().setOpaque(true);
-        t.getTableHeader().setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, line));
+        t.getTableHeader().setBorder(null);
     }
 
     /** A read-only table made in code (line items, reports). */

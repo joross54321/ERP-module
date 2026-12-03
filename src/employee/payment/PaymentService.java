@@ -63,8 +63,6 @@ public class PaymentService {
 
     public PaymentModel getPayment(int id) { return dao.getPayment(id); }
 
-    public List<Object[]> getModeReport() { return dao.getModeSummary(); }
-
     /** Non-cash payments need a reference (card approval code, GCash/Maya ref no., bank reference). */
     public boolean needsReference(String mode) {
         return mode != null && !CASH.equals(mode);

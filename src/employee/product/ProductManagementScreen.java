@@ -236,7 +236,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 0.6;
+        gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 12);
         body.add(listPanel, gridBagConstraints);
@@ -244,6 +244,8 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         detailPanel.setBackground(new java.awt.Color(255, 255, 255));
         detailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Product Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
         detailPanel.setLayout(new java.awt.BorderLayout(8, 8));
+        detailPanel.setPreferredSize(new java.awt.Dimension(340, 0));
+        detailPanel.setMinimumSize(new java.awt.Dimension(320, 0));
         detailTop.setOpaque(false);
         detailTop.setLayout(new java.awt.BorderLayout(0, 12));
         detailForm.setOpaque(false);
@@ -369,7 +371,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 0.4;
+        gridBagConstraints.weightx = 0.0;
         gridBagConstraints.weighty = 1.0;
         body.add(detailPanel, gridBagConstraints);
 

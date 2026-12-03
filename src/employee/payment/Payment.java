@@ -3,16 +3,13 @@ package employee.payment;
 import employee.common.Fmt;
 import employee.common.Option;
 import employee.common.RegistryLookup;
-import employee.common.ReportDialog;
 import employee.common.SalesNavigator;
 import employee.salesinvoice.SalesInvoiceDao;
 import employee.salesinvoice.SalesInvoiceModel;
 
 import com.zaxxer.hikari.HikariDataSource;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Payment - the Main Controller Class of the Payment / Collection screen.
@@ -34,7 +31,6 @@ public class Payment {
         view.addPostListener(e -> postPayment());
         view.addVoidListener(e -> voidPayment());
         view.addClearListener(e -> newPayment());
-        view.addReportListener(e -> showReport());
         view.addInvoicePickedListener(e -> previewInvoice());
         view.addSearchListener(e -> loadPayments());
         view.addSearchTypingListener(this::loadPayments);
@@ -106,21 +102,6 @@ public class Payment {
                 Fmt.date(inv.getInvoiceDate()), paymentType(inv), inv.getTotalAmount(), inv.getBalance());
         view.setAmountText(inv.getBalance().toPlainString()); // full payment by default; can be lowered
         view.showInvoicePayments(inv.getInvoiceNo(), service.getPaymentsByInvoice(inv.getId()));
-    }
-
-    private void showReport() {
-        List<Object[]> rows = new ArrayList<>();
-        int count = 0;
-        BigDecimal total = BigDecimal.ZERO;
-        for (Object[] r : service.getModeReport()) {
-            rows.add(new Object[]{r[0], r[1], r[2], r[3], Fmt.money((BigDecimal) r[4])});
-            count += (Integer) r[1];
-            total = total.add((BigDecimal) r[4]);
-        }
-        new ReportDialog(view, "Payment Report - Collections by Mode of Payment",
-                new String[]{"Payment Type", "No. of Payments", "First Payment", "Last Payment", "Amount Collected"}, rows,
-                "Total Collected: " + Fmt.money(total) + " from " + count + " payment(s)  (voided payments excluded)")
-                .setVisible(true);
     }
 
     // --- Controller helper methods ---

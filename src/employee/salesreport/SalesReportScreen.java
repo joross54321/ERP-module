@@ -28,6 +28,14 @@ public class SalesReportScreen extends javax.swing.JFrame implements SalesScreen
     private Map<String, JLabel> menu;
     private String reportTitle = "Sales Report";
 
+    // Date inputs are split into year / month / day.
+    private final javax.swing.JTextField fromYear = new javax.swing.JTextField();
+    private final javax.swing.JTextField fromMonth = new javax.swing.JTextField();
+    private final javax.swing.JTextField fromDay = new javax.swing.JTextField();
+    private final javax.swing.JTextField toYear = new javax.swing.JTextField();
+    private final javax.swing.JTextField toMonth = new javax.swing.JTextField();
+    private final javax.swing.JTextField toDay = new javax.swing.JTextField();
+
     /** Creates new form SalesReportScreen. The buttons are handled by SalesReport.java. */
     public SalesReportScreen() {
         initComponents();
@@ -39,9 +47,72 @@ public class SalesReportScreen extends javax.swing.JFrame implements SalesScreen
         menu = SalesUi.menuMap(lblMenuCustomers, lblMenuProducts, lblMenuOrders,
                 lblMenuPayments, lblMenuInvoices, lblMenuReports);
         SalesUi.setupTable(reportTable);
+        setupDateFields();
         setSize(1280, 800);
         setMinimumSize(new java.awt.Dimension(1100, 720));
         setLocationRelativeTo(null);
+    }
+
+    /** Replaces the single yyyy-MM-dd boxes with separate Year / Month / Day boxes. */
+    private void setupDateFields() {
+        optionsPanel.remove(txtFrom);
+        optionsPanel.remove(txtTo);
+
+        java.awt.GridBagConstraints gc = new java.awt.GridBagConstraints();
+        gc.gridx = 3;
+        gc.gridy = 0;
+        gc.anchor = java.awt.GridBagConstraints.WEST;
+        gc.insets = new java.awt.Insets(4, 0, 6, 16);
+        optionsPanel.add(datePanel(fromYear, fromMonth, fromDay), gc);
+
+        gc = new java.awt.GridBagConstraints();
+        gc.gridx = 5;
+        gc.gridy = 0;
+        gc.anchor = java.awt.GridBagConstraints.WEST;
+        gc.insets = new java.awt.Insets(4, 0, 6, 16);
+        optionsPanel.add(datePanel(toYear, toMonth, toDay), gc);
+    }
+
+    private static javax.swing.JPanel datePanel(javax.swing.JTextField year,
+                                                javax.swing.JTextField month,
+                                                javax.swing.JTextField day) {
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 0));
+        panel.setOpaque(false);
+        styleDateField(year, 5, "Year (yyyy)");
+        styleDateField(month, 2, "Month (1-12)");
+        styleDateField(day, 2, "Day (1-31)");
+        panel.add(year);
+        panel.add(dash());
+        panel.add(month);
+        panel.add(dash());
+        panel.add(day);
+        return panel;
+    }
+
+    private static void styleDateField(javax.swing.JTextField field, int columns, String tip) {
+        field.setColumns(columns);
+        field.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        field.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        field.setToolTipText(tip);
+        field.setPreferredSize(new java.awt.Dimension(columns == 5 ? 58 : 38, 28));
+    }
+
+    private static javax.swing.JLabel dash() {
+        javax.swing.JLabel label = new javax.swing.JLabel("-");
+        label.setForeground(new java.awt.Color(100, 116, 139));
+        return label;
+    }
+
+    private static String dateText(javax.swing.JTextField year,
+                                   javax.swing.JTextField month,
+                                   javax.swing.JTextField day) {
+        String y = year.getText().trim();
+        String m = month.getText().trim();
+        String d = day.getText().trim();
+        if (y.isEmpty() || m.isEmpty() || d.isEmpty()) return "";
+        if (m.length() == 1) m = "0" + m;
+        if (d.length() == 1) d = "0" + d;
+        return y + "-" + m + "-" + d;
     }
 
     @SuppressWarnings("unchecked")
@@ -384,8 +455,12 @@ public class SalesReportScreen extends javax.swing.JFrame implements SalesScreen
     }
 
     public void setPeriod(LocalDate from, LocalDate to) {
-        txtFrom.setText(Fmt.date(from));
-        txtTo.setText(Fmt.date(to));
+        fromYear.setText(String.format("%04d", from.getYear()));
+        fromMonth.setText(String.format("%02d", from.getMonthValue()));
+        fromDay.setText(String.format("%02d", from.getDayOfMonth()));
+        toYear.setText(String.format("%04d", to.getYear()));
+        toMonth.setText(String.format("%02d", to.getMonthValue()));
+        toDay.setText(String.format("%02d", to.getDayOfMonth()));
     }
 
     /** Shows a generated report: its columns and rows change with the report picked. */
@@ -421,14 +496,16 @@ public class SalesReportScreen extends javax.swing.JFrame implements SalesScreen
 
     // ---------- Data out ----------
     public String getReportType() { return (String) cboReport.getSelectedItem(); }
-    public String getFromText() { return txtFrom.getText(); }
-    public String getToText() { return txtTo.getText(); }
+    public String getFromText() { return dateText(fromYear, fromMonth, fromDay); }
+    public String getToText() { return dateText(toYear, toMonth, toDay); }
 
     // ---------- Events (handled by the controller) ----------
     public void addGenerateListener(ActionListener l) {
         btnGenerate.addActionListener(l);
-        txtFrom.addActionListener(l);
-        txtTo.addActionListener(l);
+        for (javax.swing.JTextField f : new javax.swing.JTextField[]{
+                fromYear, fromMonth, fromDay, toYear, toMonth, toDay}) {
+            f.addActionListener(l);
+        }
     }
     public void addReportPickedListener(ActionListener l) { cboReport.addActionListener(l); }
     public void addPrintListener(ActionListener l) { btnPrint.addActionListener(l); }

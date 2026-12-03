@@ -120,7 +120,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         btnPost = new javax.swing.JButton();
         btnVoid = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
-        btnReport = new javax.swing.JButton();
         historyPanel = new javax.swing.JPanel();
         historyScroll = new javax.swing.JScrollPane();
         historyTable = new javax.swing.JTable();
@@ -242,7 +241,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         body.setLayout(new java.awt.BorderLayout(0, 12));
 
         topRow.setOpaque(false);
-        topRow.setLayout(new java.awt.GridLayout(1, 2, 12, 0));
+        topRow.setLayout(new java.awt.BorderLayout(12, 0));
 
         listPanel.setBackground(new java.awt.Color(255, 255, 255));
         listPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payments", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
@@ -288,11 +287,13 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
         listPanel.add(listScroll, java.awt.BorderLayout.CENTER);
 
-        topRow.add(listPanel);
+        topRow.add(listPanel, java.awt.BorderLayout.CENTER);
 
         detailPanel.setBackground(new java.awt.Color(255, 255, 255));
         detailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payment Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
         detailPanel.setLayout(new java.awt.BorderLayout(8, 8));
+        detailPanel.setPreferredSize(new java.awt.Dimension(340, 0));
+        detailPanel.setMinimumSize(new java.awt.Dimension(320, 0));
 
         detailForm.setOpaque(false);
         detailForm.setLayout(new java.awt.GridBagLayout());
@@ -552,7 +553,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         detailPanel.add(detailForm, java.awt.BorderLayout.NORTH);
 
         detailButtons.setOpaque(false);
-        detailButtons.setLayout(new java.awt.GridLayout(0, 4, 6, 6));
+        detailButtons.setLayout(new java.awt.GridLayout(0, 3, 6, 6));
 
         btnPost.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnPost.setForeground(new java.awt.Color(0, 51, 102));
@@ -572,15 +573,10 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         btnClear.setFocusPainted(false);
         detailButtons.add(btnClear);
 
-        btnReport.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnReport.setForeground(new java.awt.Color(0, 51, 102));
-        btnReport.setText("Report");
-        btnReport.setFocusPainted(false);
-        detailButtons.add(btnReport);
 
         detailPanel.add(detailButtons, java.awt.BorderLayout.SOUTH);
 
-        topRow.add(detailPanel);
+        topRow.add(detailPanel, java.awt.BorderLayout.EAST);
 
         body.add(topRow, java.awt.BorderLayout.CENTER);
 
@@ -747,7 +743,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     public void addPostListener(ActionListener l) { btnPost.addActionListener(l); }
     public void addVoidListener(ActionListener l) { btnVoid.addActionListener(l); }
     public void addClearListener(ActionListener l) { btnClear.addActionListener(l); }
-    public void addReportListener(ActionListener l) { btnReport.addActionListener(l); }
     public void addInvoicePickedListener(ActionListener l) { cboInvoice.addActionListener(l); }
     public void addSearchListener(ActionListener l) {
         btnSearch.addActionListener(l);
@@ -766,7 +761,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     private javax.swing.JPanel body;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnPost;
-    private javax.swing.JButton btnReport;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnVoid;
     private javax.swing.JComboBox<employee.common.Option> cboEmployee;

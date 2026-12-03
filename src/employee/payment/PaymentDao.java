@@ -155,25 +155,6 @@ public class PaymentDao {
         }
     }
 
-    /** Report: collections per payment type (Posted payments only). */
-    public List<Object[]> getModeSummary() {
-        List<Object[]> rows = new ArrayList<>();
-        String sql = "SELECT payment_mode, COUNT(*) AS cnt, MIN(payment_date) AS first_date, "
-                   + "MAX(payment_date) AS last_date, COALESCE(SUM(amount), 0) AS total "
-                   + "FROM tblsales_payment WHERE status = 'Posted' GROUP BY payment_mode ORDER BY total DESC";
-        try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-            while (rs.next()) {
-                rows.add(new Object[]{rs.getString("payment_mode"), rs.getInt("cnt"),
-                        rs.getDate("first_date").toString(), rs.getDate("last_date").toString(), rs.getBigDecimal("total")});
-            }
-        } catch (SQLException e) {
-            System.err.println("Error loading payment report: " + e.getMessage());
-        }
-        return rows;
-    }
-
     private List<PaymentModel> query(String sql, Object... params) {
         List<PaymentModel> list = new ArrayList<>();
         try (Connection conn = dataSource.getConnection();

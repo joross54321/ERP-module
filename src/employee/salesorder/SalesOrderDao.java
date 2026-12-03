@@ -102,26 +102,6 @@ public class SalesOrderDao {
         }
     }
 
-    /** Report: orders per customer (cancelled orders not counted). */
-    public List<Object[]> getCustomerSummary() {
-        List<Object[]> rows = new ArrayList<>();
-        String sql = "SELECT c.customer_code, c.customer_name, COUNT(*) AS cnt, "
-                   + "SUM(o.status = 'Confirmed') AS pending, COALESCE(SUM(o.total_amount), 0) AS total "
-                   + "FROM tblsales_order o JOIN tblcustomer c ON c.customer_code = o.customer_code "
-                   + "WHERE o.status <> 'Cancelled' GROUP BY c.customer_code, c.customer_name ORDER BY total DESC";
-        try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-            while (rs.next()) {
-                rows.add(new Object[]{rs.getString("customer_code"), rs.getString("customer_name"),
-                        rs.getInt("cnt"), rs.getInt("pending"), rs.getBigDecimal("total")});
-            }
-        } catch (SQLException e) {
-            System.err.println("Error loading sales order report: " + e.getMessage());
-        }
-        return rows;
-    }
-
     private List<SalesOrderModel> query(String sql, Object... params) {
         List<SalesOrderModel> list = new ArrayList<>();
         try (Connection conn = dataSource.getConnection();

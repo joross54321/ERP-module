@@ -58,10 +58,6 @@ public class SalesOrderService {
         return dao.getOrder(id);
     }
 
-    public List<Object[]> getCustomerReport() {
-        return dao.getCustomerSummary();
-    }
-
     // ---------- Line items ----------
     /** Builds a line item from the picker row; the price always comes from the Product registry. */
     public LineItemModel makeItem(ProductModel product, String qtyText, String discountText, List<LineItemModel> current) {

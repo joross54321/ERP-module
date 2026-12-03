@@ -4,11 +4,9 @@ import employee.common.Fmt;
 import employee.common.LineItemModel;
 import employee.common.Option;
 import employee.common.RegistryLookup;
-import employee.common.ReportDialog;
 import employee.common.SalesNavigator;
 
 import com.zaxxer.hikari.HikariDataSource;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +35,6 @@ public class SalesOrder {
         view.addCreateListener(e -> createOrder());
         view.addCancelListener(e -> cancelOrder());
         view.addClearListener(e -> newOrder());
-        view.addReportListener(e -> showReport());
         view.addSearchListener(e -> loadOrders());
         view.addSearchTypingListener(this::loadOrders);
         view.addTableSelectionListener(this::showSelectedOrder);
@@ -100,20 +97,6 @@ public class SalesOrder {
         }
         items.remove(index);
         view.getItemsPanel().showItems(items);
-    }
-
-    private void showReport() {
-        List<Object[]> rows = new ArrayList<>();
-        int count = 0;
-        BigDecimal total = BigDecimal.ZERO;
-        for (Object[] r : service.getCustomerReport()) {
-            rows.add(new Object[]{r[0], r[1], r[2], r[3], Fmt.money((BigDecimal) r[4])});
-            count += (Integer) r[2];
-            total = total.add((BigDecimal) r[4]);
-        }
-        new ReportDialog(view, "Sales Order Report - Orders per Customer",
-                new String[]{"Customer Code", "Customer", "Orders", "Awaiting Invoice", "Total Amount"}, rows,
-                "Grand Total: " + count + " order(s), " + Fmt.money(total) + "  (cancelled orders excluded)").setVisible(true);
     }
 
     // --- Controller helper methods ---

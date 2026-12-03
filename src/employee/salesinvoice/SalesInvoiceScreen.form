@@ -451,7 +451,7 @@
                           <Properties>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="8" rowCount="0">
-                                <Column editable="false" title="Invoice No" type="java.lang.Object"/>
+                                <Column editable="false" title="SIN" type="java.lang.Object"/>
                                 <Column editable="false" title="Customer" type="java.lang.Object"/>
                                 <Column editable="false" title="Date" type="java.lang.Object"/>
                                 <Column editable="false" title="Due Date" type="java.lang.Object"/>
@@ -517,7 +517,7 @@
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                               <Font name="Segoe UI" size="12" style="1"/>
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Invoice No:"/>
+                            <Property name="text" type="java.lang.String" value="SIN:"/>
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">

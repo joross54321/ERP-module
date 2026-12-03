@@ -59,7 +59,7 @@ public class InvoicePrintDialog extends JDialog {
         center(b, "SALES INVOICE");
         b.append('\n');
 
-        row(b, "Invoice No", inv.getInvoiceNo());
+        row(b, "SIN", inv.getInvoiceNo());
         row(b, "Order No", inv.getOrderNo());
         row(b, "Invoice Date", Fmt.date(inv.getInvoiceDate()));
         row(b, "Due Date", Fmt.date(inv.getDueDate()));

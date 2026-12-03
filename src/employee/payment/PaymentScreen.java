@@ -270,7 +270,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
             },
             new String [] {
-                "OR No", "Date", "Invoice No", "Customer", "Mode", "Amount", "Status"
+                "OR No", "Date", "SIN", "Customer", "Mode", "Amount", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -318,7 +318,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         detailForm.add(txtNo, gridBagConstraints);
 
         lblInvoice.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblInvoice.setText("Invoice (SI No):");
+        lblInvoice.setText("SIN:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -590,11 +590,11 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
             },
             new String [] {
-                "OR No", "Date", "Mode of Payment", "Reference No", "Received By", "Amount", "Status"
+                "OR No", "SIN", "Date", "Mode of Payment", "Reference No", "Received By", "Amount", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -647,7 +647,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     public void showInvoicePayments(String invoiceNo, List<PaymentModel> payments) {
         List<Object[]> rows = new ArrayList<>();
         for (PaymentModel p : payments) {
-            rows.add(new Object[]{p.getPaymentNo(), Fmt.date(p.getPaymentDate()), p.getPaymentMode(),
+            rows.add(new Object[]{p.getPaymentNo(), p.getInvoiceNo(), Fmt.date(p.getPaymentDate()), p.getPaymentMode(),
                     p.getReferenceNo() == null ? "" : p.getReferenceNo(), p.getEmployeeName(),
                     Fmt.money(p.getAmount()), p.getStatus()});
         }

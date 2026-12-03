@@ -50,15 +50,6 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         // Wide enough that customer names and "Unpaid (overdue)" are not cut off.
         int[] widths = {80, 195, 75, 75, 65, 80, 80, 120};
         for (int i = 0; i < widths.length; i++) invoiceTable.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
-        // Center every cell (including Total and Balance) and the column headers.
-        javax.swing.table.DefaultTableCellRenderer centered = new javax.swing.table.DefaultTableCellRenderer();
-        centered.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        for (int i = 0; i < invoiceTable.getColumnCount(); i++) {
-            invoiceTable.getColumnModel().getColumn(i).setCellRenderer(centered);
-        }
-        javax.swing.table.DefaultTableCellRenderer centeredHeader = new javax.swing.table.DefaultTableCellRenderer();
-        centeredHeader.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        invoiceTable.getTableHeader().setDefaultRenderer(centeredHeader);
         for (javax.swing.JTextField t : new javax.swing.JTextField[]{txtSubtotal, txtVat, txtTotal, txtPaid, txtBalance}) {
             t.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         }
@@ -288,7 +279,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
 
             },
             new String [] {
-                "Invoice No", "Customer", "Date", "Due Date", "Mode", "Total", "Balance", "Status"
+                "SIN", "Customer", "Date", "Due Date", "Mode", "Total", "Balance", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -317,7 +308,7 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         detailForm.setLayout(new java.awt.GridBagLayout());
 
         lblNo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblNo.setText("Invoice No:");
+        lblNo.setText("SIN:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;

@@ -42,6 +42,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         customerTable.getColumnModel().getColumn(0).setPreferredWidth(50);
         customerTable.getColumnModel().getColumn(1).setPreferredWidth(90);
         customerTable.getColumnModel().getColumn(2).setPreferredWidth(300);
+        employee.common.SalesUi.centerTable(customerTable);
 
         setMinimumSize(new java.awt.Dimension(1100, 720)); // full size (1280 x 800) comes from the form
         setLocationRelativeTo(null);

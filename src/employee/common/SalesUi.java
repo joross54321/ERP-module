@@ -68,21 +68,26 @@ public final class SalesUi {
     }
 
     // ---------- Tables ----------
-    /** Single selection, fixed columns, bold header; money/quantity columns right-aligned. */
+    /** Single selection, fixed columns, bold centered header, all text centered. */
     public static void setupTable(JTable t) {
         t.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         t.getTableHeader().setReorderingAllowed(false);
         t.getTableHeader().setFont(BOLD);
-        DefaultTableCellRenderer right = new DefaultTableCellRenderer();
-        right.setHorizontalAlignment(SwingConstants.RIGHT);
+        centerTable(t);
+    }
+
+    /** Centers every text column and the header; Boolean columns keep their checkbox. */
+    public static void centerTable(JTable t) {
+        DefaultTableCellRenderer center = new DefaultTableCellRenderer();
+        center.setHorizontalAlignment(SwingConstants.CENTER);
         for (int i = 0; i < t.getColumnCount(); i++) {
-            String c = t.getColumnName(i);
-            if (c.contains("Total") || c.contains("Amount") || c.contains("Price") || c.contains("Qty")
-                    || c.contains("VAT") || c.contains("Subtotal") || c.contains("Disc") || c.contains("Balance")
-                    || c.contains("Collected") || c.contains("Overdue") || c.contains("Billed")) {
-                t.getColumnModel().getColumn(i).setCellRenderer(right);
+            if (t.getColumnClass(i) != Boolean.class) {
+                t.getColumnModel().getColumn(i).setCellRenderer(center);
             }
         }
+        DefaultTableCellRenderer header = new DefaultTableCellRenderer();
+        header.setHorizontalAlignment(SwingConstants.CENTER);
+        t.getTableHeader().setDefaultRenderer(header);
     }
 
     /** A read-only table made in code (line items, reports). */

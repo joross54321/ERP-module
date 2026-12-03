@@ -74,6 +74,7 @@ public class CustomerContactPanel extends JPanel {
         table.getColumnModel().getColumn(1).setPreferredWidth(110);
         table.getColumnModel().getColumn(2).setPreferredWidth(170);
         table.getColumnModel().getColumn(3).setPreferredWidth(60);
+        employee.common.SalesUi.centerTable(table);
         JScrollPane scroll = new JScrollPane(table);
         scroll.setPreferredSize(new Dimension(300, 80)); // small hint; the layout gives it the extra space
         card.add(scroll, BorderLayout.CENTER);

@@ -95,7 +95,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         btnUpdate = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
-        btnReport = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("ERP System - Product Registry");
@@ -362,11 +361,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         btnClear.setText("Clear");
         btnClear.setFocusPainted(false);
         detailButtons.add(btnClear);
-        btnReport.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnReport.setForeground(new java.awt.Color(0, 51, 102));
-        btnReport.setText("Report");
-        btnReport.setFocusPainted(false);
-        detailButtons.add(btnReport);
         detailTop.add(detailButtons, java.awt.BorderLayout.SOUTH);
 
         detailPanel.add(detailTop, java.awt.BorderLayout.NORTH);
@@ -447,7 +441,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
     public void addUpdateListener(ActionListener l) { btnUpdate.addActionListener(l); }
     public void addDeleteListener(ActionListener l) { btnDelete.addActionListener(l); }
     public void addClearListener(ActionListener l) { btnClear.addActionListener(l); }
-    public void addReportListener(ActionListener l) { btnReport.addActionListener(l); }
     public void addSearchListener(ActionListener l) {
         btnSearch.addActionListener(l);
         txtSearch.addActionListener(l);
@@ -465,7 +458,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
     private javax.swing.JPanel body;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnDelete;
-    private javax.swing.JButton btnReport;
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;

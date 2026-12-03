@@ -18,7 +18,6 @@ public class ProductService {
     public static final List<String> UNITS = Arrays.asList("pc", "box", "pack", "ream", "set", "unit", "kg", "liter");
     public static final BigDecimal MAX_PRICE = new BigDecimal("1000000.00");
     public static final int MAX_STOCK = 1000000;
-    public static final int LOW_STOCK_LEVEL = 10; // flagged in the report
 
     private final ProductDao dao;
 

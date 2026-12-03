@@ -1,13 +1,8 @@
 package employee.product;
 
-import employee.common.Fmt;
-import employee.common.ReportDialog;
 import employee.common.SalesNavigator;
 
 import com.zaxxer.hikari.HikariDataSource;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Product - the Main Controller Class of the Product registry screen.
@@ -29,7 +24,6 @@ public class Product {
         view.addUpdateListener(e -> update());
         view.addDeleteListener(e -> delete());
         view.addClearListener(e -> view.clearForm());
-        view.addReportListener(e -> showReport());
         view.addSearchListener(e -> searchProducts());
         view.addSearchTypingListener(this::searchProducts);
         view.addTableSelectionListener(this::showSelectedProduct);
@@ -70,25 +64,6 @@ public class Product {
             view.clearForm();
             loadProducts();
         }
-    }
-
-    /** Inventory report: stock value per product, low stock flagged. */
-    private void showReport() {
-        List<Object[]> rows = new ArrayList<>();
-        BigDecimal totalValue = BigDecimal.ZERO;
-        int low = 0;
-        for (ProductModel p : service.getAllProducts()) {
-            BigDecimal value = p.getUnitPrice().multiply(BigDecimal.valueOf(p.getStockQty()));
-            boolean isLow = p.getStockQty() <= ProductService.LOW_STOCK_LEVEL;
-            if (isLow) low++;
-            totalValue = totalValue.add(value);
-            rows.add(new Object[]{p.getProductCode(), p.getProductName(), p.getUnit(), p.getStockQty(),
-                    Fmt.money(p.getUnitPrice()), Fmt.money(value), isLow ? "LOW STOCK" : ""});
-        }
-        new ReportDialog(view, "Product Report - Inventory Value",
-                new String[]{"Code", "Product", "Unit", "Stock Qty", "Unit Price", "Stock Value (Total)", "Remark"}, rows,
-                "Inventory Value: " + Fmt.money(totalValue) + "  |  Low stock (<= " + ProductService.LOW_STOCK_LEVEL
-                        + "): " + low + " product(s)").setVisible(true);
     }
 
     // --- Controller helper methods ---

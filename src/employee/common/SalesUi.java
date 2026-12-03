@@ -27,7 +27,7 @@ public final class SalesUi {
     public static final String INVOICES = "Sales Invoices";
     public static final String PAYMENTS = "Payments";
     public static final String REPORTS = "Sales Reports";
-    public static final String[] MENU = {CUSTOMERS, PRODUCTS, ORDERS, INVOICES, PAYMENTS, REPORTS};
+    public static final String[] MENU = {CUSTOMERS, PRODUCTS, ORDERS, PAYMENTS, INVOICES, REPORTS};
 
     public static final Color NAVY = new Color(0, 51, 102);
     public static final Color ACTIVE = new Color(123, 136, 191);

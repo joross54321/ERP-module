@@ -41,7 +41,7 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
     /** Details the Design view can't set: table behaviour, column widths, window size. */
     private void initCustom() {
         menu = SalesUi.menuMap(lblMenuCustomers, lblMenuProducts, lblMenuOrders,
-                lblMenuInvoices, lblMenuPayments, lblMenuReports);
+                lblMenuPayments, lblMenuInvoices, lblMenuReports);
         SalesUi.setupTable(orderTable);
         orderTable.getColumnModel().getColumn(2).setPreferredWidth(200);
         setSize(1280, 800);
@@ -148,14 +148,14 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         lblMenuInvoices.setText("  Sales Invoices");
         lblMenuInvoices.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblMenuInvoices.setPreferredSize(new java.awt.Dimension(138, 30));
-        sidebarTop.add(lblMenuInvoices);
+        sidebarTop.add(lblMenuPayments);
         lblMenuPayments.setBackground(new java.awt.Color(123, 136, 191));
         lblMenuPayments.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblMenuPayments.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuPayments.setText("  Payments");
         lblMenuPayments.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblMenuPayments.setPreferredSize(new java.awt.Dimension(138, 30));
-        sidebarTop.add(lblMenuPayments);
+        sidebarTop.add(lblMenuInvoices);
         lblMenuReports.setBackground(new java.awt.Color(123, 136, 191));
         lblMenuReports.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblMenuReports.setForeground(new java.awt.Color(255, 255, 255));

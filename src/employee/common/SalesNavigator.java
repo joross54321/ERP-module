@@ -23,7 +23,7 @@ import javax.swing.JOptionPane;
 
 /**
  * Opens a sales sub-module screen (with its controller) from the sidebar menu,
- * replacing the current window:  Customers -> Products -> Orders -> Invoices -> Payments -> Sales Reports.
+ * replacing the current window:  Customers -> Products -> Orders -> Payments -> Invoices -> Sales Reports.
  */
 public final class SalesNavigator {
 

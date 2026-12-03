@@ -335,7 +335,8 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
 
         btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnClear.setForeground(new java.awt.Color(102, 102, 102));
-        btnClear.setText("Clear");
+        btnClear.setText("New / Clear");
+        btnClear.setToolTipText("Unhighlights the selected customer and clears the form");
         btnClear.setFocusPainted(false);
         detailButtons.add(btnClear);
 
@@ -457,6 +458,14 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         txtCode.setText(AUTO_CODE_HINT);
         txtName.setText("");
         customerTable.clearSelection();
+        txtName.requestFocus();
+    }
+
+    /** Used by Save New: remove the highlight and the old ID/Code but keep the typed name. */
+    public void clearSelectionForNew() {
+        customerTable.clearSelection();
+        txtId.setText("");
+        txtCode.setText(AUTO_CODE_HINT);
         txtName.requestFocus();
     }
 

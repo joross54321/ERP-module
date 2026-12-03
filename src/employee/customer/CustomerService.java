@@ -69,7 +69,8 @@ public class CustomerService {
             throw new IllegalArgumentException("Customer Name must be 150 characters or less.");
         }
         if (dao.nameExists(name, c.getId())) {
-            throw new IllegalArgumentException("A customer named \"" + name + "\" already exists.");
+            throw new IllegalArgumentException("A customer named \"" + name + "\" already exists.\n"
+                    + "Type a different Customer Name, or click New / Clear to start a new customer.");
         }
     }
 }

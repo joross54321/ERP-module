@@ -94,7 +94,7 @@ public final class SalesUi {
         java.awt.Color line = new java.awt.Color(100, 116, 139);
         header.setOpaque(true);
         header.setBackground(new java.awt.Color(243, 246, 250));
-        header.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, line));
+        header.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 1, line));
         t.getTableHeader().setDefaultRenderer(header);
         t.getTableHeader().setOpaque(true);
         t.getTableHeader().setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, line));

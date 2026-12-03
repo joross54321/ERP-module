@@ -87,7 +87,10 @@ public final class SalesUi {
         }
         DefaultTableCellRenderer header = new DefaultTableCellRenderer();
         header.setHorizontalAlignment(SwingConstants.CENTER);
+        java.awt.Color line = new java.awt.Color(165, 178, 194);
+        header.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, line));
         t.getTableHeader().setDefaultRenderer(header);
+        t.getTableHeader().setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, line));
     }
 
     /** A read-only table made in code (line items, reports). */

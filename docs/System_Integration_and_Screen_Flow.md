@@ -738,6 +738,140 @@ Each module uses the previous module’s output, keeps the same keys, and enforc
 
 ---
 
+## Appendix A — Table Interconnection and Screen Usage
+
+### A.1 Full database map
+
+```
+                         tblemployee
+                              |
+        +---------------------+----------------------+
+        |                     |                      |
+        v                     v                      v
+tblsales_order        tblsales_invoice       tblsales_payment
+  customer_code          order_id               invoice_id
+  employee_id            employee_id            employee_id
+        |                     |                      |
+        v                     v                      |
+tblsales_order_item   tblsales_invoice_track         |
+  order_id               invoice_id                  |
+  product_code           employee_id                 |
+        |                                            |
+        v                                            |
+   tblproduct <--------------------------------------+
+
+tblcustomer ---< tblsales_order
+     |
+     +---< tblcustomer_contact
+     |
+     +---< tblcustomer_address
+```
+
+### A.2 Actual join paths
+
+| From | To | Key |
+|---|---|---|
+| `tblsales_order` | `tblcustomer` | `customer_code` |
+| `tblsales_order` | `tblemployee` | `employee_id` |
+| `tblsales_order_item` | `tblsales_order` | `order_id` |
+| `tblsales_order_item` | `tblproduct` | `product_code` |
+| `tblsales_invoice` | `tblsales_order` | `order_id` |
+| `tblsales_invoice` | `tblemployee` | `employee_id` |
+| `tblsales_invoice_track` | `tblsales_invoice` | `invoice_id` |
+| `tblsales_invoice_track` | `tblemployee` | `employee_id` |
+| `tblsales_payment` | `tblsales_invoice` | `invoice_id` |
+| `tblsales_payment` | `tblemployee` | `employee_id` |
+| `tblcustomer_contact` | `tblcustomer` | `customer_code` |
+| `tblcustomer_address` | `tblcustomer` | `customer_code` |
+
+**Indirect paths**
+
+```
+payment → invoice → order → customer
+payment → invoice → order → order_item → product
+invoice → order → order_item → product
+```
+
+Payment does not store customer or product directly. It reaches them through the invoice and order.
+
+### A.3 Screen-to-table usage
+
+| Screen | Reads | Writes / Updates |
+|---|---|---|
+| Login | `tblemployee` | — |
+| Customer Management | `tblcustomer`, `tblcustomer_contact`, `tblcustomer_address` | same tables |
+| Product Registry | `tblproduct` | `tblproduct` |
+| Sales Orders | `tblcustomer`, `tblemployee`, `tblproduct`, `tblsales_order`, `tblsales_order_item` | `tblsales_order`, `tblsales_order_item` |
+| Sales Invoices | `tblsales_order`, `tblsales_order_item`, `tblproduct`, `tblcustomer`, `tblemployee`, `tblsales_invoice_track` | `tblsales_invoice`, `tblsales_invoice_track`, order status, product stock |
+| Payments | `tblsales_invoice`, `tblsales_order`, `tblcustomer`, `tblemployee`, `tblsales_payment` | `tblsales_payment`, invoice status |
+| Sales Reports | invoices, orders, order items, payments, customers, products | none (read-only) |
+| Print Invoice | invoice, order, order items, product, customer, employee | none |
+| Document Track | `tblsales_invoice_track`, `tblemployee` | none |
+
+### A.4 Complete data flow
+
+```
+tblemployee ------------------+
+                              |
+tblcustomer ------------------+--> SALES ORDER
+                              |        |
+tblproduct -------------------+        v
+                              |  tblsales_order_item
+                              |        |
+                              |        v
+                              |  SALES INVOICE
+                              |        |
+                              |   +----+------------------+
+                              |   |                       |
+                              |   v                       v
+                              | tblsales_invoice_track  tblsales_payment
+                              |   (who/what/when)            |
+                              |                              v
+                              +----------------------> SALES REPORTS
+                                                    (read-only queries)
+```
+
+### A.5 Status flow
+
+```
+Sales Order:
+Confirmed → Invoiced
+     |
+     +-----> Cancelled
+
+Sales Invoice:
+Draft → Unpaid → Partially Paid → Paid
+  |        |
+  +--------+------------------------> Void
+
+Payment:
+Posted → Void
+```
+
+### A.6 Stock flow
+
+| Action | Stock effect |
+|---|---|
+| Create Sales Order | Checked, not deducted |
+| Save Draft Invoice | Not deducted |
+| Finalize Draft | Deducted |
+| Create Invoice directly | Deducted |
+| Void Invoice | Returned |
+| Cancel Draft | Unchanged |
+
+### A.7 Integration rules
+
+- Registry data is selected by code, never typed again into sales transactions.
+- Order lines keep the product price at the time of ordering.
+- Invoice creation and Draft finalization are all-or-nothing transactions.
+- Payments only accept `Unpaid` or `Partially Paid` invoices.
+- Overpayment becomes change; it is not stored as excess or advance.
+- Processed By / Received By come from the logged-in employee.
+- Draft / Finalized / Voided actions are recorded in `tblsales_invoice_track`.
+- Reports read the same transaction rows, so their totals match the modules.
+
+---
+
 | Prepared by | Checked by |
 |---|---|
 | ______________________________ | ______________________________ |

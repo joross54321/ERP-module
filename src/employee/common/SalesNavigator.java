@@ -94,6 +94,7 @@ public final class SalesNavigator {
     }
 
     public static void logout(JFrame from, HikariDataSource ds) {
+        Session.logout();
         from.dispose();
         frmLogin loginView = new frmLogin();
         new Employee(loginView, new EmployeeDao(ds), ds);

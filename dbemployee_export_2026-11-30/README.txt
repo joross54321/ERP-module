@@ -6,22 +6,23 @@ Database : dbemployee
 CONTENTS
 --------
 dbemployee_FULL.sql   <- THE FINAL DATABASE. Complete export: CREATE DATABASE,
-                         all 9 tables, all data, indexes, foreign keys,
+                         all 10 tables, all data, indexes, foreign keys,
                          AUTO_INCREMENT values, triggers/routines/events.
 
 No other SQL files are needed. This folder contains only this final export.
 
 TABLES AND ROW COUNTS
 ---------------------
-tblemployee            3
-tblcustomer            3
-tblcustomer_contact    4
-tblcustomer_address    4
-tblproduct             6
-tblsales_order         5
-tblsales_order_item    8
-tblsales_invoice       3
-tblsales_payment       4
+tblemployee                3
+tblcustomer                4
+tblcustomer_contact        4
+tblcustomer_address        4
+tblproduct                 7
+tblsales_order             5
+tblsales_order_item        8
+tblsales_invoice           3
+tblsales_payment           4
+tblsales_invoice_track     0
 
 HOW TO RESTORE (command line)
 -----------------------------
@@ -49,6 +50,11 @@ orders are no longer checked against a limit.
 
 Duplicate names are blocked: tblproduct.product_name and tblcustomer.customer_name
 have unique indexes, and the app also checks names (ignoring case and extra spaces).
+
+Sales invoices have Draft/Final handling. tblsales_invoice stores remarks and the
+employee who processed it (employee_id). tblsales_invoice_track records every
+Draft saved / Finalized / Voided action with the employee and timestamp.
+The employee recorded is taken automatically from the logged-in account.
 
 dbemployee_FULL.sql contains "CREATE DATABASE IF NOT EXISTS dbemployee" and
 "USE dbemployee", so importing it recreates the dbemployee database and replaces

@@ -36,6 +36,13 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
     // form would be dropped whenever the .form is regenerated.
     private employee.common.LineItemsPanel itemsPanel;
 
+    // Draft / finalization and document tracking (built in code).
+    private final javax.swing.JButton btnDraft = new javax.swing.JButton("Save as Draft");
+    private final javax.swing.JButton btnFinalize = new javax.swing.JButton("Finalize Draft");
+    private final javax.swing.JButton btnTrack = new javax.swing.JButton("Document Track");
+    private final javax.swing.JTextField txtEmployee = new javax.swing.JTextField();
+    private final javax.swing.JTextField txtRemarks = new javax.swing.JTextField();
+
     /** Creates new form SalesInvoiceScreen. The buttons are handled by SalesInvoice.java. */
     public SalesInvoiceScreen() {
         initComponents();
@@ -62,9 +69,56 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         itemsPanel.setPreferredSize(new java.awt.Dimension(0, 150));
         body.add(itemsPanel, java.awt.BorderLayout.SOUTH);
 
+        txtEmployee.setEditable(false);
+        txtEmployee.setBackground(new java.awt.Color(245, 246, 248));
+        addDetailRow("Processed By:", txtEmployee, 13);
+        addDetailRow("Remarks:", txtRemarks, 14);
+
+        // 15 rows now share the same vertical space as the old 13: tighten the row padding.
+        java.awt.GridBagLayout gbl = (java.awt.GridBagLayout) detailForm.getLayout();
+        for (java.awt.Component c : detailForm.getComponents()) {
+            java.awt.GridBagConstraints gc = gbl.getConstraints(c);
+            gc.insets = new java.awt.Insets(1, 6, 1, 6);
+            gbl.setConstraints(c, gc);
+        }
+        detailForm.revalidate();
+
+        detailButtons.setLayout(new java.awt.GridLayout(0, 2, 6, 4));
+        styleSmallButton(btnDraft);
+        styleSmallButton(btnFinalize);
+        styleSmallButton(btnTrack);
+        detailButtons.add(btnDraft);
+        detailButtons.add(btnFinalize);
+        detailButtons.add(btnTrack);
+        btnFinalize.setEnabled(false);
+
         setSize(1320, 800);
         setMinimumSize(new java.awt.Dimension(1150, 720));
         setLocationRelativeTo(null);
+    }
+
+    private void addDetailRow(String text, java.awt.Component field, int row) {
+        javax.swing.JLabel label = new javax.swing.JLabel(text);
+        label.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        java.awt.GridBagConstraints gc = new java.awt.GridBagConstraints();
+        gc.gridx = 0;
+        gc.gridy = row;
+        gc.anchor = java.awt.GridBagConstraints.WEST;
+        gc.insets = new java.awt.Insets(3, 6, 3, 6);
+        detailForm.add(label, gc);
+        gc = new java.awt.GridBagConstraints();
+        gc.gridx = 1;
+        gc.gridy = row;
+        gc.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gc.weightx = 1.0;
+        gc.insets = new java.awt.Insets(3, 6, 3, 6);
+        detailForm.add(field, gc);
+    }
+
+    private static void styleSmallButton(javax.swing.JButton button) {
+        button.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        button.setForeground(new java.awt.Color(0, 51, 102));
+        button.setFocusPainted(false);
     }
 
     @SuppressWarnings("unchecked")
@@ -643,7 +697,10 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
                 new BigDecimal[]{i.getSubtotal(), i.getVatAmount(), i.getTotalAmount()}, i.getDueDate());
         setMode(i.getPaymentMode());
         setPaymentInfo(i.getAmountPaid(), i.getBalance());
+        txtEmployee.setText(i.getEmployeeName() == null ? "" : i.getEmployeeName());
+        txtRemarks.setText(i.getRemarks() == null ? "" : i.getRemarks());
         txtStatus.setText(i.displayStatus(LocalDate.now()));
+        btnFinalize.setEnabled("Draft".equals(i.getStatus()));
         setEditable(false);
     }
 
@@ -657,7 +714,10 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         setAmounts("", null, null);
         setMode("");
         setPaymentInfo(null, null);
+        txtEmployee.setText(employee.common.Session.getEmployeeName());
+        txtRemarks.setText("");
         txtStatus.setText("(new)");
+        btnFinalize.setEnabled(false);
         setEditable(true);
     }
 
@@ -665,13 +725,18 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
         cboOrder.setEnabled(editable);
         txtDate.setEditable(editable);
         cboTerms.setEnabled(editable);
-        btnCreate.setEnabled(editable);
+        txtRemarks.setEditable(editable);
+        // Create / Save Draft stay clickable: clicking them while an old invoice is shown
+        // switches the form back to a new invoice.
+        btnCreate.setEnabled(true);
+        btnDraft.setEnabled(true);
     }
 
     // ---------- Data out ----------
     public int getInvoiceId() { return invoiceId; }
     public Option getSelectedOrderOption() { return (Option) cboOrder.getSelectedItem(); }
     public Option getSelectedTerms() { return (Option) cboTerms.getSelectedItem(); }
+    public String getRemarksText() { return txtRemarks.getText().trim(); }
     public String getDateText() { return txtDate.getText(); }
     public String getSearchKeyword() { return txtSearch.getText().trim(); }
 
@@ -688,6 +753,9 @@ public class SalesInvoiceScreen extends javax.swing.JFrame implements SalesScree
 
     // ---------- Events (handled by the controller) ----------
     public void addCreateListener(ActionListener l) { btnCreate.addActionListener(l); }
+    public void addDraftListener(ActionListener l) { btnDraft.addActionListener(l); }
+    public void addFinalizeListener(ActionListener l) { btnFinalize.addActionListener(l); }
+    public void addTrackListener(ActionListener l) { btnTrack.addActionListener(l); }
     public void addVoidListener(ActionListener l) { btnVoid.addActionListener(l); }
     public void addClearListener(ActionListener l) { btnClear.addActionListener(l); }
     public void addPrintListener(ActionListener l) { btnPrint.addActionListener(l); }

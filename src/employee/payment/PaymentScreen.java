@@ -44,6 +44,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
                 lblMenuPayments, lblMenuInvoices, lblMenuReports);
         SalesUi.setupTable(paymentTable);
         SalesUi.setupTable(historyTable);
+        cboEmployee.setEnabled(false);
         paymentTable.getColumnModel().getColumn(3).setPreferredWidth(170);
         for (javax.swing.JTextField t : new javax.swing.JTextField[]{txtInvoiceTotal, txtBalance, txtAmount}) {
             t.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
@@ -700,7 +701,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         cboMode.setSelectedItem(PaymentService.CASH);
         txtReference.setText("");
         txtAmount.setText("");
-        cboEmployee.setSelectedIndex(-1);
+        SalesUi.selectOption(cboEmployee, employee.common.Session.getEmployeeId(), null);
         txtStatus.setText("(new)");
         txtRemarks.setText("");
         setEditable(true);
@@ -712,7 +713,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         cboMode.setEnabled(editable);
         txtReference.setEditable(editable);
         txtAmount.setEditable(editable);
-        cboEmployee.setEnabled(editable);
         txtRemarks.setEditable(editable);
         btnPost.setEnabled(editable);
     }

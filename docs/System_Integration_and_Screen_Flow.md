@@ -149,22 +149,31 @@ Each line stores:
 
 Tables:
 - `tblsales_invoice`
+- `tblsales_invoice_track` — document track (who did what and when)
 
 An invoice is created from a **Confirmed** sales order.
 
 It stores:
-- generated `invoice_no`
+- generated `invoice_no` (SIN)
 - `order_id` — the source order
 - invoice date, terms, due date
 - subtotal (order total, VAT-exclusive)
 - VAT (12%)
 - total amount
-- status: `Unpaid`, `Partially Paid`, `Paid`, `Void`
+- status: `Draft`, `Unpaid`, `Partially Paid`, `Paid`, `Void`
+- remarks
+- `employee_id` — the logged-in user who processed it
+- the document track records `Draft saved`, `Finalized`, and `Voided` actions
 
-One transaction does all of this:
+An invoice can be saved as **Draft** first:
+- stock is not deducted
+- the order stays `Confirmed`
+- it cannot receive payments yet
+
+**Finalize Draft** does the real transaction:
 1. change the order from `Confirmed` to `Invoiced`
 2. deduct each order item from product stock
-3. insert the invoice
+3. set the invoice from `Draft` to `Unpaid`
 
 If anything fails, the transaction rolls back.
 
@@ -172,6 +181,7 @@ Voiding an invoice:
 - is allowed only when it has no Posted payments
 - returns the items to stock
 - sets the order back to `Confirmed`
+- a Draft can be cancelled without touching stock or the order
 
 ### 4.3 Payments — collecting against an invoice
 
@@ -235,6 +245,7 @@ Rules:
 | `tblsales_order` | Sales transaction |
 | `tblsales_order_item` | Sales transaction child |
 | `tblsales_invoice` | Sales transaction |
+| `tblsales_invoice_track` | Invoice document track / audit |
 | `tblsales_payment` | Sales transaction |
 
 ### 5.2 Relationships
@@ -266,6 +277,9 @@ tblsales_invoice (1) ──────────< tblsales_payment >───
 | `order_item.order_id → order` | items belong to one order; cascade delete |
 | `order_item.product_code → product` | items must use a registered product |
 | `invoice.order_id → order` | invoice must come from an order |
+| `invoice.employee_id → employee` | invoice records who processed it |
+| `track.invoice_id → invoice` | document track belongs to one invoice |
+| `track.employee_id → employee` | track records who performed the action |
 | `payment.invoice_id → invoice` | payment must belong to an invoice |
 | `payment.employee_id → employee` | receiver must be a valid employee |
 
@@ -440,7 +454,7 @@ tblsales_order + tblsales_order_item
 ```
 
 **Integration points:**
-- customer, employee, and products come from the registries
+- customer and products come from the registries; **Processed By is the logged-in employee automatically**
 - the product’s current unit price is copied into the order line
 - stock is checked when the order is created
 - the order is saved with status `Confirmed`
@@ -460,7 +474,7 @@ Confirmed  ──▶ Invoiced
 
 ![Sales Invoice screen](screenshots/sales_invoices.png)
 
-**What the user does:** selects a Confirmed order, sets invoice date and payment terms, and creates the invoice.
+**What the user does:** selects a Confirmed order, sets invoice date and payment terms, enters remarks, then clicks **Create Invoice** or **Save as Draft**.
 
 **What the system does:**
 
@@ -480,22 +494,27 @@ tblsales_invoice (+ update order, deduct stock)
 - reads the Confirmed order and its items
 - reads customer and payment mode through the order
 - computes 12% VAT
-- one transaction:
+- **Processed By is automatic** — it is the employee who logged in, not a user input
+- **Remarks** are saved with the invoice
+- **Save as Draft** only saves the invoice; stock and order are untouched
+- **Finalize Draft** performs one transaction:
   1. order `Confirmed → Invoiced`
   2. stock deducted for each item
-  3. invoice inserted as `Unpaid`
+  3. invoice status `Draft → Unpaid`
+- **Document Track** shows every Draft saved / Finalized / Voided action, with employee and timestamp
 - the invoice becomes the input of the Payment module
 - voiding:
   - only if no Posted payments
   - returns stock
   - reopens the order as `Confirmed`
+  - cancels a Draft without changing stock
 
 **Status flow:**
 
 ```
-Unpaid ──▶ Partially Paid ──▶ Paid
-   │
-   └────────────────────────▶ Void
+Draft ──▶ Unpaid ──▶ Partially Paid ──▶ Paid
+  │          │
+  └──────────┴───────────────────────▶ Void
 ```
 
 ---
@@ -523,7 +542,7 @@ tblsales_payment (+ update invoice)
 **Integration points:**
 - invoice list comes from `tblsales_invoice`
 - customer and invoice details come through invoice → order
-- receiver comes from `tblemployee`
+- **Received By is the logged-in employee automatically** (from `tblemployee`)
 - one transaction:
   1. lock the invoice and compute its balance
   2. save the payment
@@ -585,8 +604,12 @@ These rules keep the data consistent across modules.
 | Orders can only use registered customers, employees, and products | Foreign keys |
 | Order lines keep the price at the time of ordering | `tblsales_order_item.unit_price` |
 | Only Confirmed orders can be invoiced | Invoice service + conditional UPDATE |
+| Draft invoice does not deduct stock yet | Invoice DAO transaction |
+| Finalize Draft deducts stock and marks order Invoiced | Invoice DAO transaction |
 | Invoice creation deducts stock | Invoice DAO transaction |
 | Invoice void returns stock and reopens the order | Invoice DAO transaction |
+| Processed By comes from the logged-in user | `Session` + login |
+| Draft / Finalized / Voided actions are tracked | `tblsales_invoice_track` |
 | Only Unpaid/Partially Paid invoices can receive payments | Payment service + invoice lock |
 | Payment amount above balance becomes change | Payment DAO |
 | Invoice status always reflects posted payments | Payment transaction |
@@ -699,7 +722,7 @@ The same numbers appear in every module because they all refer to the same rows.
 | Sales Invoices | `SalesInvoiceScreen`, `SalesInvoice`, `SalesInvoiceService`, `SalesInvoiceDao`, `SalesInvoiceModel` |
 | Payments | `PaymentScreen`, `Payment`, `PaymentService`, `PaymentDao`, `PaymentModel`, `PaymentResult` |
 | Sales Reports | `SalesReportScreen`, `SalesReport`, `SalesReportService`, `SalesReportDao`, `SalesReportModel` |
-| Shared | `SalesUi`, `SalesNavigator`, `Fmt`, `DocNumbers`, `Option`, `RegistryLookup`, `LineItemsPanel` |
+| Shared | `SalesUi`, `SalesNavigator`, `Session`, `Fmt`, `DocNumbers`, `Option`, `RegistryLookup`, `LineItemsPanel` |
 
 ---
 

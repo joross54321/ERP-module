@@ -25,11 +25,15 @@ public class SalesInvoiceModel {
     private final BigDecimal totalAmount;
     private final BigDecimal amountPaid;       // Posted payments
     private final String status;
+    private final int employeeId;              // who processed the invoice
+    private final String employeeName;
+    private final String remarks;
 
     public SalesInvoiceModel(int id, String invoiceNo, int orderId, String orderNo, String customerCode,
                              String customerName, String paymentMode, LocalDate invoiceDate, int termsDays,
                              LocalDate dueDate, BigDecimal subtotal, BigDecimal vatAmount, BigDecimal totalAmount,
-                             BigDecimal amountPaid, String status) {
+                             BigDecimal amountPaid, String status, int employeeId, String employeeName,
+                             String remarks) {
         this.id = id;
         this.invoiceNo = invoiceNo;
         this.orderId = orderId;
@@ -45,6 +49,9 @@ public class SalesInvoiceModel {
         this.totalAmount = totalAmount;
         this.amountPaid = amountPaid == null ? BigDecimal.ZERO : amountPaid;
         this.status = status;
+        this.employeeId = employeeId;
+        this.employeeName = employeeName;
+        this.remarks = remarks;
     }
 
     public int getId() { return id; }
@@ -62,6 +69,9 @@ public class SalesInvoiceModel {
     public BigDecimal getTotalAmount() { return totalAmount; }
     public BigDecimal getAmountPaid() { return amountPaid; }
     public String getStatus() { return status; }
+    public int getEmployeeId() { return employeeId; }
+    public String getEmployeeName() { return employeeName; }
+    public String getRemarks() { return remarks; }
 
     /** What the customer still owes on this invoice. */
     public BigDecimal getBalance() {

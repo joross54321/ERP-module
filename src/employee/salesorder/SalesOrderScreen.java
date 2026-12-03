@@ -44,6 +44,7 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
                 lblMenuPayments, lblMenuInvoices, lblMenuReports);
         SalesUi.setupTable(orderTable);
         orderTable.getColumnModel().getColumn(2).setPreferredWidth(200);
+        cboEmployee.setEnabled(false);
         setSize(1280, 800);
         setMinimumSize(new java.awt.Dimension(1100, 720));
         setLocationRelativeTo(null);
@@ -434,7 +435,7 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         txtNo.setText(AUTO);
         cboCustomer.setSelectedIndex(-1);
         cboMode.setSelectedItem(SalesOrderService.CASH);
-        cboEmployee.setSelectedIndex(-1);
+        SalesUi.selectOption(cboEmployee, employee.common.Session.getEmployeeId(), null);
         txtOrderDate.setText(Fmt.date(orderDate));
         txtRequiredDate.setText(Fmt.date(requiredDate));
         txtStatus.setText("(new)");
@@ -446,7 +447,6 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
     private void setEditable(boolean editable) {
         cboCustomer.setEnabled(editable);
         cboMode.setEnabled(editable);
-        cboEmployee.setEnabled(editable);
         txtOrderDate.setEditable(editable);
         txtRequiredDate.setEditable(editable);
         btnCreate.setEnabled(editable);

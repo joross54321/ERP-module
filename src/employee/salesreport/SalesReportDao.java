@@ -22,7 +22,7 @@ public class SalesReportDao {
     private static final String PAID =
             "COALESCE((SELECT SUM(p.amount) FROM tblsales_payment p "
           + "WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0)";
-    private static final String IN_PERIOD = "i.status <> 'Void' AND i.invoice_date BETWEEN ? AND ? ";
+    private static final String IN_PERIOD = "i.status NOT IN ('Void', 'Draft') AND i.invoice_date BETWEEN ? AND ? ";
 
     /** Date, invoices, subtotal, VAT, total sales - one row per day. */
     public List<Object[]> dailySales(LocalDate from, LocalDate to) {

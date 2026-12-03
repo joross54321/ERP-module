@@ -1,6 +1,8 @@
 package employee.employees;
 
 import employee.DatabaseConfig;
+import employee.common.Option;
+import employee.common.Session;
 import employee.customer.Customer;
 import employee.customer.CustomerDao;
 import employee.customer.CustomerManagementScreen;
@@ -39,9 +41,10 @@ public class Employee { // The Main Controller Class
             }
 
             // Calls the isolated database access layer
-            boolean isSuccess = dao.validateLogin(username, password);
+            Option loggedIn = dao.authenticate(username, password);
 
-            if (isSuccess) {
+            if (loggedIn != null) {
+                Session.login(loggedIn);
                 JOptionPane.showMessageDialog(view, "Login Successful!", "Welcome", JOptionPane.INFORMATION_MESSAGE);
                 view.dispose(); // Close login window
 

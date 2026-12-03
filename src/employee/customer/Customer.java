@@ -168,6 +168,7 @@ public class Customer {
 
     private void logout() {
         if (view.confirm("Do you want to log out?")) {
+            employee.common.Session.logout();
             view.dispose();
             frmLogin loginView = new frmLogin();
             new Employee(loginView, new EmployeeDao(ds), ds);

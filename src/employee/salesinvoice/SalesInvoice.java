@@ -3,7 +3,9 @@ package employee.salesinvoice;
 import employee.common.Fmt;
 import employee.common.Option;
 import employee.common.RegistryLookup;
+import employee.common.ReportDialog;
 import employee.common.SalesNavigator;
+import employee.common.Session;
 import employee.salesorder.SalesOrderDao;
 import employee.salesorder.SalesOrderModel;
 
@@ -29,6 +31,9 @@ public class SalesInvoice {
         view.setTerms(service.getTerms());
 
         view.addCreateListener(e -> createInvoice());
+        view.addDraftListener(e -> saveDraft());
+        view.addFinalizeListener(e -> finalizeDraft());
+        view.addTrackListener(e -> showTrack());
         view.addVoidListener(e -> voidInvoice());
         view.addClearListener(e -> newInvoice());
         view.addPrintListener(e -> printInvoice());
@@ -43,10 +48,27 @@ public class SalesInvoice {
         newInvoice();
     }
 
+    /** If an old invoice is highlighted, switch back to a fresh form first. */
+    private boolean ensureNewForm() {
+        if (view.getInvoiceId() != 0) {
+            newInvoice();
+            view.showWarning("Select a Confirmed sales order, then click Create Invoice or Save as Draft.");
+            return false;
+        }
+        return true;
+    }
+
     private void createInvoice() {
+        if (!ensureNewForm()) return;
+        Option user = Session.getUser();
+        if (user == null) {
+            view.showWarning("Login session expired. Please log in again.");
+            return;
+        }
         int[] id = new int[1];
         if (run(() -> id[0] = service.createInvoice(view.getSelectedOrderOption(),
-                        Fmt.parseDate(view.getDateText(), "Invoice Date"), view.getSelectedTerms()), null)) {
+                        Fmt.parseDate(view.getDateText(), "Invoice Date"), view.getSelectedTerms(),
+                        user, view.getRemarksText()), null)) {
             SalesInvoiceModel inv = service.getInvoice(id[0]);
             view.showMessage("Invoice " + (inv == null ? "" : inv.getInvoiceNo()) + " created. The items were taken out of stock."
                     + (inv != null && inv.getBalance().signum() > 0
@@ -56,15 +78,75 @@ public class SalesInvoice {
         }
     }
 
+    private void saveDraft() {
+        if (!ensureNewForm()) return;
+        Option user = Session.getUser();
+        if (user == null) {
+            view.showWarning("Login session expired. Please log in again.");
+            return;
+        }
+        int[] id = new int[1];
+        if (run(() -> id[0] = service.createDraft(view.getSelectedOrderOption(),
+                        Fmt.parseDate(view.getDateText(), "Invoice Date"), view.getSelectedTerms(),
+                        user, view.getRemarksText()), null)) {
+            SalesInvoiceModel inv = service.getInvoice(id[0]);
+            view.showMessage("Draft " + (inv == null ? "" : inv.getInvoiceNo()) + " saved."
+                    + "\nStock is not deducted yet. Click Finalize Draft when ready.");
+            loadInvoices();
+            view.selectInvoiceById(id[0]);
+        }
+    }
+
+    private void finalizeDraft() {
+        SalesInvoiceModel selected = view.getSelectedInvoice();
+        if (selected == null) {
+            view.showWarning("Select a Draft invoice from the table to finalize.");
+            return;
+        }
+        SalesInvoiceModel inv = service.getInvoice(selected.getId());
+        if (inv == null || !SalesInvoiceService.DRAFT.equals(inv.getStatus())) {
+            view.showWarning("Only a Draft invoice can be finalized.");
+            return;
+        }
+        if (!view.confirm("Finalize draft " + inv.getInvoiceNo() + "?\n"
+                + "This will deduct stock and mark order " + inv.getOrderNo() + " as Invoiced.")) return;
+        if (run(() -> service.finalizeDraft(inv), "Draft " + inv.getInvoiceNo() + " finalized.")) {
+            loadInvoices();
+            view.selectInvoiceById(inv.getId());
+        }
+    }
+
+    private void showTrack() {
+        SalesInvoiceModel selected = view.getSelectedInvoice();
+        if (selected == null) {
+            view.showWarning("Select an invoice from the table to view its document track.");
+            return;
+        }
+        SalesInvoiceModel inv = service.getInvoice(selected.getId());
+        if (inv == null) return;
+        java.util.List<Object[]> rows = new ArrayList<>();
+        for (Object[] r : service.getInvoiceTrack(inv.getId())) {
+            rows.add(new Object[]{r[0], r[1] == null ? "—" : r[1], r[2], r[3] == null ? "" : r[3]});
+        }
+        new ReportDialog(view, "Document Track - " + inv.getInvoiceNo(),
+                new String[]{"Action", "Processed By", "Date & Time", "Remarks"}, rows,
+                "SIN " + inv.getInvoiceNo() + "  |  Status: " + inv.getStatus()
+                        + "  |  Processed by: " + (inv.getEmployeeName() == null ? "—" : inv.getEmployeeName()))
+                .setVisible(true);
+    }
+
     private void voidInvoice() {
         SalesInvoiceModel inv = view.getSelectedInvoice();
         if (inv == null) {
             view.showWarning("Select an invoice from the table to void.");
             return;
         }
-        if (!view.confirm("Void invoice " + inv.getInvoiceNo() + " (" + Fmt.money(inv.getTotalAmount()) + ")?\n"
-                + "The items go back to stock, and order " + inv.getOrderNo() + " can be invoiced again.")) return;
-        if (run(() -> service.voidInvoice(inv), "Invoice " + inv.getInvoiceNo() + " voided.")) {
+        boolean draft = SalesInvoiceService.DRAFT.equals(inv.getStatus());
+        if (!view.confirm((draft ? "Cancel draft " : "Void invoice ") + inv.getInvoiceNo()
+                + " (" + Fmt.money(inv.getTotalAmount()) + ")?\n"
+                + (draft ? "No stock was deducted, so the order stays ready to invoice again."
+                         : "The items go back to stock, and order " + inv.getOrderNo() + " can be invoiced again."))) return;
+        if (run(() -> service.voidInvoice(inv), (draft ? "Draft " : "Invoice ") + inv.getInvoiceNo() + (draft ? " cancelled." : " voided."))) {
             loadInvoices();
             view.selectInvoiceById(inv.getId());
         }

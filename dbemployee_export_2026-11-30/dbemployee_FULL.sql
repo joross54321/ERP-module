@@ -37,7 +37,7 @@ CREATE TABLE `tblcustomer` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `customer_code` (`customer_code`),
   UNIQUE KEY `uq_customer_name` (`customer_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -46,7 +46,7 @@ CREATE TABLE `tblcustomer` (
 
 LOCK TABLES `tblcustomer` WRITE;
 /*!40000 ALTER TABLE `tblcustomer` DISABLE KEYS */;
-INSERT INTO `tblcustomer` VALUES (1,'C-0001','Aling Nena Sari-Sari Store'),(2,'C-0002','Mang Tonyo Grocery'),(3,'C-0003','Kainan ni Juan');
+INSERT INTO `tblcustomer` VALUES (1,'C-0001','Aling Nena Sari-Sari Store'),(2,'C-0002','Mang Tonyo Grocery'),(3,'C-0003','Kainan ni Juan'),(5,'C-0004','jabe');
 /*!40000 ALTER TABLE `tblcustomer` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -68,7 +68,7 @@ CREATE TABLE `tblcustomer_address` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_customer_address_type` (`customer_code`,`address_type`),
   CONSTRAINT `fk_address_customer` FOREIGN KEY (`customer_code`) REFERENCES `tblcustomer` (`customer_code`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -77,7 +77,7 @@ CREATE TABLE `tblcustomer_address` (
 
 LOCK TABLES `tblcustomer_address` WRITE;
 /*!40000 ALTER TABLE `tblcustomer_address` DISABLE KEYS */;
-INSERT INTO `tblcustomer_address` VALUES (1,'C-0001','Home','12 Rizal St., Brgy. San Jose','Iloilo City','Iloilo',1),(2,'C-0002','Office','45 Delgado St.','Iloilo City','Iloilo',1),(3,'C-0002','Delivery','Warehouse 3, Diversion Road','Mandurriao','Iloilo',0),(4,'C-0003','Office','8 Quezon St.','Jaro','Iloilo',1);
+INSERT INTO `tblcustomer_address` VALUES (1,'C-0001','Home','12 Rizal St., Brgy. San Jose','Iloilo City','Iloilo',1),(2,'C-0002','Office','45 Delgado St.','Iloilo City','Iloilo',1),(3,'C-0002','Delivery','Warehouse 3, Diversion Road','Mandurriao','Iloilo',0),(4,'C-0003','Office','8 Quezon St.','Jaro','Iloilo',1),(5,'C-0004','Home','burgos st.','iloilo','iloilo',1);
 /*!40000 ALTER TABLE `tblcustomer_address` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -98,7 +98,7 @@ CREATE TABLE `tblcustomer_contact` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_customer_contact_type` (`customer_code`,`contact_type`),
   CONSTRAINT `fk_contact_customer` FOREIGN KEY (`customer_code`) REFERENCES `tblcustomer` (`customer_code`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -107,7 +107,7 @@ CREATE TABLE `tblcustomer_contact` (
 
 LOCK TABLES `tblcustomer_contact` WRITE;
 /*!40000 ALTER TABLE `tblcustomer_contact` DISABLE KEYS */;
-INSERT INTO `tblcustomer_contact` VALUES (1,'C-0001','Mobile','09171234567','nena.store@gmail.com',1),(2,'C-0002','Mobile','09181112233','tonyo.grocery@gmail.com',1),(3,'C-0002','Office','0332345678','orders@tonyogrocery.ph',0),(4,'C-0003','Mobile','09209876543','kainannijuan@gmail.com',1);
+INSERT INTO `tblcustomer_contact` VALUES (1,'C-0001','Mobile','09171234567','nena.store@gmail.com',1),(2,'C-0002','Mobile','09181112233','tonyo.grocery@gmail.com',1),(3,'C-0002','Office','0332345678','orders@tonyogrocery.ph',0),(4,'C-0003','Mobile','09209876543','kainannijuan@gmail.com',1),(5,'C-0004','Mobile','09677812832','jabe@gmail.com',1);
 /*!40000 ALTER TABLE `tblcustomer_contact` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -155,7 +155,7 @@ CREATE TABLE `tblproduct` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `product_code` (`product_code`),
   UNIQUE KEY `uq_product_name` (`product_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -164,7 +164,7 @@ CREATE TABLE `tblproduct` (
 
 LOCK TABLES `tblproduct` WRITE;
 /*!40000 ALTER TABLE `tblproduct` DISABLE KEYS */;
-INSERT INTO `tblproduct` VALUES (1,'P-0001','Rice 25kg','pack',1350.00,48),(2,'P-0002','Canned Sardines (box of 50)','box',950.00,38),(3,'P-0003','Cooking Oil 1L (case of 12)','box',1020.00,27),(4,'P-0004','Instant Noodles (box of 72)','box',780.00,56),(5,'P-0005','White Sugar 50kg','pack',3250.00,19),(6,'P-0006','Coffee 3-in-1 (pack of 30)','pack',210.00,95);
+INSERT INTO `tblproduct` VALUES (1,'P-0001','Rice 25kg','pack',1350.00,48),(2,'P-0002','Canned Sardines (box of 50)','box',950.00,35),(3,'P-0003','Cooking Oil 1L (case of 12)','box',1020.00,27),(4,'P-0004','Instant Noodles (box of 72)','box',780.00,56),(5,'P-0005','White Sugar 50kg','pack',3250.00,19),(6,'P-0006','Coffee 3-in-1 (pack of 30)','pack',210.00,95),(9,'P-0007','noodles','pack',50.00,27);
 /*!40000 ALTER TABLE `tblproduct` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -186,9 +186,13 @@ CREATE TABLE `tblsales_invoice` (
   `vat_amount` decimal(12,2) NOT NULL,
   `total_amount` decimal(12,2) NOT NULL,
   `status` varchar(20) NOT NULL DEFAULT 'Unpaid',
+  `remarks` varchar(255) DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `invoice_no` (`invoice_no`),
   KEY `ix_invoice_order` (`order_id`),
+  KEY `fk_invoice_employee` (`employee_id`),
+  CONSTRAINT `fk_invoice_employee` FOREIGN KEY (`employee_id`) REFERENCES `tblemployee` (`id`),
   CONSTRAINT `fk_invoice_order` FOREIGN KEY (`order_id`) REFERENCES `tblsales_order` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -199,8 +203,39 @@ CREATE TABLE `tblsales_invoice` (
 
 LOCK TABLES `tblsales_invoice` WRITE;
 /*!40000 ALTER TABLE `tblsales_invoice` DISABLE KEYS */;
-INSERT INTO `tblsales_invoice` VALUES (1,'SI-0001',1,'2026-11-03',15,'2026-11-18',3750.00,450.00,4200.00,'Paid'),(2,'SI-0002',2,'2026-11-06',30,'2026-12-06',6027.00,723.24,6750.24,'Partially Paid'),(3,'SI-0003',3,'2026-11-11',0,'2026-11-11',5150.00,618.00,5768.00,'Unpaid');
+INSERT INTO `tblsales_invoice` VALUES (1,'SI-0001',1,'2026-11-03',15,'2026-11-18',3750.00,450.00,4200.00,'Paid',NULL,NULL),(2,'SI-0002',2,'2026-11-06',30,'2026-12-06',6027.00,723.24,6750.24,'Partially Paid',NULL,NULL),(3,'SI-0003',3,'2026-11-11',0,'2026-11-11',5150.00,618.00,5768.00,'Unpaid',NULL,NULL);
 /*!40000 ALTER TABLE `tblsales_invoice` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tblsales_invoice_track`
+--
+
+DROP TABLE IF EXISTS `tblsales_invoice_track`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tblsales_invoice_track` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `invoice_id` int(11) NOT NULL,
+  `action` varchar(30) NOT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `action_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `remarks` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ix_track_invoice` (`invoice_id`),
+  KEY `fk_track_employee` (`employee_id`),
+  CONSTRAINT `fk_track_employee` FOREIGN KEY (`employee_id`) REFERENCES `tblemployee` (`id`),
+  CONSTRAINT `fk_track_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `tblsales_invoice` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tblsales_invoice_track`
+--
+
+LOCK TABLES `tblsales_invoice_track` WRITE;
+/*!40000 ALTER TABLE `tblsales_invoice_track` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tblsales_invoice_track` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -326,4 +361,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04  4:33:42
+-- Dump completed on 2026-12-04  6:50:16

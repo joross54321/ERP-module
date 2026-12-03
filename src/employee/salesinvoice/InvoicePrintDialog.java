@@ -68,7 +68,10 @@ public class InvoicePrintDialog extends JDialog {
         if ("Credit".equals(mode)) mode += " (" + inv.getTermsDays() + " days)";
         row(b, "Mode of Payment", mode);
         row(b, "Status", inv.getStatus());
-        if (order != null) row(b, "Prepared By", order.getEmployeeName());
+        String processedBy = inv.getEmployeeName();
+        if (processedBy == null && order != null) processedBy = order.getEmployeeName();
+        if (processedBy != null) row(b, "Processed By", processedBy);
+        if (inv.getRemarks() != null && !inv.getRemarks().isEmpty()) row(b, "Remarks", inv.getRemarks());
         b.append('\n');
 
         b.append(String.format("%-8s %-32s %-5s %5s %12s %7s %13s%n",
@@ -91,8 +94,7 @@ public class InvoicePrintDialog extends JDialog {
         moneyRow(b, "Balance", inv.getBalance());
         b.append('\n');
 
-        b.append("Prepared by: ").append(order == null || order.getEmployeeName() == null
-                ? "________________" : order.getEmployeeName());
+        b.append("Prepared by: ").append(processedBy == null ? "________________" : processedBy);
         b.append("                    Received by: ____________________\n");
         b.append('\n');
         center(b, "This document is system-generated.");

@@ -18,9 +18,14 @@ public class EmployeeDao {
     }
 
     public boolean validateLogin(String username, String password) {
-        String query = "SELECT COUNT(*) FROM tblemployee WHERE Username = ? AND Password = ?;";
+        return authenticate(username, password) != null;
+    }
 
-        try (Connection conn = dataSource.getConnection(); 
+    /** Returns the logged-in employee, or null when the username/password is wrong. */
+    public Option authenticate(String username, String password) {
+        String query = "SELECT ID, EmployeeName FROM tblemployee WHERE Username = ? AND Password = ?";
+
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setString(1, username);
@@ -28,13 +33,14 @@ public class EmployeeDao {
 
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    return rs.getInt(1) > 0;
+                    int id = rs.getInt("ID");
+                    return new Option(id, String.valueOf(id), rs.getString("EmployeeName"));
                 }
             }
         } catch (SQLException e) {
             System.err.println("Database execution failure: " + e.getMessage());
         }
-        return false;
+        return null;
     }
 
     /** Employee registry for the sales screens' "Prepared / Processed / Delivered by" pickers. */

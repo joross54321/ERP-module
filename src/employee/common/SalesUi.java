@@ -78,6 +78,10 @@ public final class SalesUi {
 
     /** Centers every text column and the header; Boolean columns keep their checkbox. */
     public static void centerTable(JTable t) {
+        t.setShowGrid(true);
+        t.setShowHorizontalLines(true);
+        t.setShowVerticalLines(true);
+        t.setGridColor(new java.awt.Color(200, 209, 220));
         DefaultTableCellRenderer center = new DefaultTableCellRenderer();
         center.setHorizontalAlignment(SwingConstants.CENTER);
         for (int i = 0; i < t.getColumnCount(); i++) {

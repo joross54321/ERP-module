@@ -173,11 +173,8 @@ public class Customer {
         }
     }
 
-    /** Reads the form; a bad Credit Limit throws IllegalArgumentException, shown as a warning by run(). */
+    /** Reads the customer form. */
     private CustomerModel readForm(int id) {
-        return new CustomerModel(id,
-                view.getCustomerCode(),
-                view.getCustomerName(),
-                service.parseCreditLimit(view.getCreditLimitText()));
+        return new CustomerModel(id, view.getCustomerCode(), view.getCustomerName());
     }
 }

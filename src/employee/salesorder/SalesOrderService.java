@@ -1,6 +1,5 @@
 package employee.salesorder;
 
-import employee.common.Fmt;
 import employee.common.LineItemModel;
 import employee.common.Option;
 import employee.common.RegistryLookup;
@@ -25,7 +24,7 @@ public class SalesOrderService {
     public static final String INVOICED = "Invoiced";   // set by Sales Invoice
     public static final String CANCELLED = "Cancelled";
 
-    // Mode of payment: only Credit purchases go on the customer's account (and need credit limit room)
+    // Mode of payment: only Credit purchases go on the customer's account
     public static final String CASH = "Cash";
     public static final String CREDIT = "Credit";
     public static final String BANK_TRANSFER = "Bank Transfer";
@@ -61,14 +60,6 @@ public class SalesOrderService {
 
     public List<Object[]> getCustomerReport() {
         return dao.getCustomerSummary();
-    }
-
-    /** "Limit 50,000.00 | Open 12,000.00 | Available 38,000.00" for the form. */
-    public String describeCredit(String customerCode) {
-        BigDecimal limit = dao.getCreditLimit(customerCode);
-        BigDecimal open = dao.getOpenBalance(customerCode);
-        if (limit == null || open == null) return "";
-        return "Limit " + Fmt.money(limit) + "  |  Owed " + Fmt.money(open) + "  |  Available " + Fmt.money(limit.subtract(open));
     }
 
     // ---------- Line items ----------
@@ -142,21 +133,6 @@ public class SalesOrderService {
                 employee.getLabel(), orderDate, requiredDate, CONFIRMED, null);
         o.setItems(items);
         BigDecimal total = o.computeTotal();
-
-        // Business rule: a CREDIT purchase must fit the customer's credit limit
-        // (what they already owe on credit + this order). Cash and Bank Transfer are paid right away.
-        if (CREDIT.equals(paymentMode)) {
-            BigDecimal limit = dao.getCreditLimit(customer.getCode());
-            BigDecimal open = dao.getOpenBalance(customer.getCode());
-            if (limit == null || open == null) throw new IllegalStateException("Could not read the customer's credit data.");
-            if (open.add(total).compareTo(limit) > 0) {
-                throw new IllegalArgumentException("Credit limit exceeded for " + customer.getLabel() + ".\n"
-                        + "Credit Limit: " + Fmt.money(limit) + "\nOwed on Credit: " + Fmt.money(open)
-                        + "\nThis Order: " + Fmt.money(total)
-                        + "\nAvailable: " + Fmt.money(limit.subtract(open))
-                        + "\n\nAsk the customer to pay in Cash or Bank Transfer, or settle their balance first.");
-            }
-        }
 
         String no = dao.generateNextNo();
         if (no == null) throw new IllegalStateException("Could not generate an Order No. Please try again.");

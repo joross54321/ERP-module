@@ -1,5 +1,5 @@
 dbemployee - FINAL database export
-Exported : 2026-12-03
+Exported : 2026-12-04
 Source   : MySQL/MariaDB 10.4.32 (XAMPP) at localhost:3306, user root
 Database : dbemployee
 
@@ -43,6 +43,9 @@ change to give back to the customer; tblsales_payment has no excess_amount colum
 Advance balance was removed. tblcustomer.advance_balance and
 tblsales_invoice.advance_applied no longer exist. An invoice balance is simply
 total_amount minus its Posted payments.
+
+Credit limit was removed. tblcustomer.credit_limit no longer exists, and Credit
+orders are no longer checked against a limit.
 
 dbemployee_FULL.sql contains "CREATE DATABASE IF NOT EXISTS dbemployee" and
 "USE dbemployee", so importing it recreates the dbemployee database and replaces

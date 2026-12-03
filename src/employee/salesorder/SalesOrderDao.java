@@ -5,7 +5,6 @@ import employee.common.LineItemDao;
 import employee.common.LineItemModel;
 
 import com.zaxxer.hikari.HikariDataSource;
-import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -103,26 +102,6 @@ public class SalesOrderDao {
         }
     }
 
-    public BigDecimal getCreditLimit(String customerCode) {
-        return scalar("SELECT credit_limit FROM tblcustomer WHERE customer_code = ?", customerCode);
-    }
-
-    /**
-     * What the customer owes on CREDIT: Confirmed credit orders + the unpaid balance of credit invoices.
-     * Cash and Bank Transfer purchases are paid right away, so they never count against the credit limit.
-     */
-    public BigDecimal getOpenBalance(String customerCode) {
-        return scalar("SELECT "
-                + "COALESCE((SELECT SUM(total_amount) FROM tblsales_order "
-                + "          WHERE customer_code = ? AND status = 'Confirmed' AND payment_mode = 'Credit'), 0) + "
-                + "COALESCE((SELECT SUM(i.total_amount - COALESCE((SELECT SUM(p.amount) "
-                + "          FROM tblsales_payment p WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0)) "
-                + "          FROM tblsales_invoice i JOIN tblsales_order o ON o.id = i.order_id "
-                + "          WHERE o.customer_code = ? AND o.payment_mode = 'Credit' "
-                + "            AND i.status IN ('Unpaid', 'Partially Paid')), 0)",
-                customerCode, customerCode);
-    }
-
     /** Report: orders per customer (cancelled orders not counted). */
     public List<Object[]> getCustomerSummary() {
         List<Object[]> rows = new ArrayList<>();
@@ -141,19 +120,6 @@ public class SalesOrderDao {
             System.err.println("Error loading sales order report: " + e.getMessage());
         }
         return rows;
-    }
-
-    private BigDecimal scalar(String sql, Object... params) {
-        try (Connection conn = dataSource.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            for (int i = 0; i < params.length; i++) stmt.setObject(i + 1, params[i]);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) return rs.getBigDecimal(1);
-            }
-        } catch (SQLException e) {
-            System.err.println("Error reading credit data: " + e.getMessage());
-        }
-        return null;
     }
 
     private List<SalesOrderModel> query(String sql, Object... params) {

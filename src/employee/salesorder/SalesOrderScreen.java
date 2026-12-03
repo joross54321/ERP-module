@@ -89,8 +89,6 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         cboCustomer = new javax.swing.JComboBox<>();
         lblMode = new javax.swing.JLabel();
         cboMode = new javax.swing.JComboBox<>();
-        lblCredit = new javax.swing.JLabel();
-        txtCredit = new javax.swing.JTextField();
         lblEmployee = new javax.swing.JLabel();
         cboEmployee = new javax.swing.JComboBox<>();
         lblOrderDate = new javax.swing.JLabel();
@@ -187,7 +185,7 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         lblTitle.setText("Sales Orders");
         titles.add(lblTitle);
         lblSubtitle.setForeground(new java.awt.Color(120, 128, 140));
-        lblSubtitle.setText("Customer + products  →  Cash, Credit or Bank Transfer (Credit is checked against the credit limit)  →  Sales Invoice");
+        lblSubtitle.setText("Customer + products  →  Cash, Credit or Bank Transfer  →  Sales Invoice");
         titles.add(lblSubtitle);
         header.add(titles, java.awt.BorderLayout.WEST);
 
@@ -298,34 +296,17 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(cboMode, gridBagConstraints);
-        lblCredit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblCredit.setText("Customer Credit:");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
-        detailForm.add(lblCredit, gridBagConstraints);
-        txtCredit.setBackground(new java.awt.Color(245, 246, 248));
-        txtCredit.setEditable(false);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
-        detailForm.add(txtCredit, gridBagConstraints);
         lblEmployee.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblEmployee.setText("Processed By:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridy = 3;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblEmployee, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridy = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -334,14 +315,14 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         lblOrderDate.setText("Order Date:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblOrderDate, gridBagConstraints);
         txtOrderDate.setToolTipText("yyyy-MM-dd");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -350,14 +331,14 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         lblRequiredDate.setText("Required Date:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 5;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblRequiredDate, gridBagConstraints);
         txtRequiredDate.setToolTipText("yyyy-MM-dd - when the customer needs the goods");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 5;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -366,7 +347,7 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         lblStatus.setText("Status:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblStatus, gridBagConstraints);
@@ -374,7 +355,7 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         txtStatus.setEditable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
@@ -438,15 +419,12 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         lblTotal.setText("Total Orders: " + list.size());
     }
 
-    public void setCredit(String credit) { txtCredit.setText(credit); }
-
     /** Shows an existing order (read-only). */
-    public void setFormData(SalesOrderModel o, String credit) {
+    public void setFormData(SalesOrderModel o) {
         orderId = o.getId();
         txtNo.setText(o.getOrderNo());
         SalesUi.selectOption(cboCustomer, 0, o.getCustomerCode());
         cboMode.setSelectedItem(o.getPaymentMode());
-        setCredit(credit);
         SalesUi.selectOption(cboEmployee, o.getEmployeeId(), null);
         txtOrderDate.setText(Fmt.date(o.getOrderDate()));
         txtRequiredDate.setText(Fmt.date(o.getRequiredDate()));
@@ -460,7 +438,6 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
         txtNo.setText(AUTO);
         cboCustomer.setSelectedIndex(-1);
         cboMode.setSelectedItem(SalesOrderService.CASH);
-        setCredit("");
         cboEmployee.setSelectedIndex(-1);
         txtOrderDate.setText(Fmt.date(orderDate));
         txtRequiredDate.setText(Fmt.date(requiredDate));
@@ -536,7 +513,6 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
     private javax.swing.JPanel header;
     private employee.common.LineItemsPanel itemsPanel;
     private javax.swing.JLabel lblApp;
-    private javax.swing.JLabel lblCredit;
     private javax.swing.JLabel lblCustomer;
     private javax.swing.JLabel lblEmployee;
     private javax.swing.JLabel lblLogout;
@@ -565,7 +541,6 @@ public class SalesOrderScreen extends javax.swing.JFrame implements SalesScreen 
     private javax.swing.JPanel sidebarTop;
     private javax.swing.JPanel titles;
     private javax.swing.JPanel topRow;
-    private javax.swing.JTextField txtCredit;
     private javax.swing.JTextField txtNo;
     private javax.swing.JTextField txtOrderDate;
     private javax.swing.JTextField txtRequiredDate;

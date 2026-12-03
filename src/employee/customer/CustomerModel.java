@@ -2,7 +2,6 @@ package employee.customer;
 
 import employee.customeraddress.CustomerAddressModel;
 import employee.customercontact.CustomerContactModel;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +14,6 @@ public class CustomerModel {
     private int id;
     private String customerCode;
     private String customerName;
-    private BigDecimal creditLimit;
 
     // ===== Child records (the "many" side) =====
     private List<CustomerContactModel> contacts = new ArrayList<>();
@@ -28,16 +26,15 @@ public class CustomerModel {
     private int addressCount;     // rows in tblcustomer_address
 
     /** Used when reading the form (no child summary yet). */
-    public CustomerModel(int id, String customerCode, String customerName, BigDecimal creditLimit) {
-        this(id, customerCode, customerName, creditLimit, null, null, 0, 0);
+    public CustomerModel(int id, String customerCode, String customerName) {
+        this(id, customerCode, customerName, null, null, 0, 0);
     }
 
-    public CustomerModel(int id, String customerCode, String customerName, BigDecimal creditLimit,
+    public CustomerModel(int id, String customerCode, String customerName,
                          String defaultPhone, String defaultEmail, int contactCount, int addressCount) {
         this.id = id;
         this.customerCode = customerCode;
         this.customerName = customerName;
-        this.creditLimit = creditLimit;
         this.defaultPhone = defaultPhone;
         this.defaultEmail = defaultEmail;
         this.contactCount = contactCount;
@@ -47,7 +44,6 @@ public class CustomerModel {
     public int getId() { return id; }
     public String getCustomerCode() { return customerCode; }
     public String getCustomerName() { return customerName; }
-    public BigDecimal getCreditLimit() { return creditLimit; }
     public String getDefaultPhone() { return defaultPhone; }
     public String getDefaultEmail() { return defaultEmail; }
     public int getContactCount() { return contactCount; }

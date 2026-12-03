@@ -34,7 +34,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
 
     /** Table details the Design view can't set: selection mode, header, column widths. */
     private void initCustom() {
-        // The columns (ID, Code, Name, Credit Limit) and read-only cells are set in the Design view
+        // The columns (ID, Code, Name) and read-only cells are set in the Design view
         tableModel = (javax.swing.table.DefaultTableModel) customerTable.getModel();
         customerTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         customerTable.getTableHeader().setReorderingAllowed(false);
@@ -42,10 +42,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         customerTable.getColumnModel().getColumn(0).setPreferredWidth(50);
         customerTable.getColumnModel().getColumn(1).setPreferredWidth(90);
         customerTable.getColumnModel().getColumn(2).setPreferredWidth(300);
-        customerTable.getColumnModel().getColumn(3).setPreferredWidth(120);
-        javax.swing.table.DefaultTableCellRenderer right = new javax.swing.table.DefaultTableCellRenderer();
-        right.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        customerTable.getColumnModel().getColumn(3).setCellRenderer(right);
 
         setMinimumSize(new java.awt.Dimension(1100, 720)); // full size (1280 x 800) comes from the form
         setLocationRelativeTo(null);
@@ -105,9 +101,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         txtCode = new javax.swing.JTextField();
         lblCustomerName = new javax.swing.JLabel();
         txtName = new javax.swing.JTextField();
-        lblCreditLimit = new javax.swing.JLabel();
-        txtCreditLimit = new javax.swing.JTextField();
-        lblCreditHint = new javax.swing.JLabel();
         detailButtons = new javax.swing.JPanel();
         btnSave = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
@@ -223,11 +216,11 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Code", "Name", "Credit Limit"
+                "ID", "Code", "Name"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -311,34 +304,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
         detailForm.add(txtName, gridBagConstraints);
-
-        lblCreditLimit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblCreditLimit.setText("Credit Limit:");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 8);
-        detailForm.add(lblCreditLimit, gridBagConstraints);
-
-        txtCreditLimit.setToolTipText("Leave blank for a new customer to use the default (10,000.00)");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
-        detailForm.add(txtCreditLimit, gridBagConstraints);
-
-        lblCreditHint.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
-        lblCreditHint.setForeground(new java.awt.Color(120, 128, 140));
-        lblCreditHint.setText("Blank on a new customer = 10,000.00");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        detailForm.add(lblCreditHint, gridBagConstraints);
 
         customerDetailPanel.add(detailForm, java.awt.BorderLayout.NORTH);
 
@@ -429,7 +394,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
     public String getCustomerId()      { return txtId.getText().trim(); }
     public String getCustomerCode()    { return txtCode.getText().trim(); }
     public String getCustomerName()    { return txtName.getText().trim(); }
-    public String getCreditLimitText() { return txtCreditLimit.getText().trim(); }
     public String getSearchKeyword()   { return txtSearch.getText().trim(); }
 
     /** The two child sections, so the controller can give them their own controllers. */
@@ -450,7 +414,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         tableModel.setRowCount(0);
         for (CustomerModel c : list) {
             tableModel.addRow(new Object[]{
-                c.getId(), c.getCustomerCode(), c.getCustomerName(), money(c.getCreditLimit())
+                c.getId(), c.getCustomerCode(), c.getCustomerName()
             });
         }
     }
@@ -486,23 +450,17 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         txtId.setText(String.valueOf(c.getId()));
         txtCode.setText(nz(c.getCustomerCode()));
         txtName.setText(nz(c.getCustomerName()));
-        txtCreditLimit.setText(c.getCreditLimit() == null ? "" : c.getCreditLimit().toPlainString());
     }
 
     public void clearForm() {
         txtId.setText("");
         txtCode.setText(AUTO_CODE_HINT);
         txtName.setText("");
-        txtCreditLimit.setText("");
         customerTable.clearSelection();
         txtName.requestFocus();
     }
 
     private static String nz(String s) { return s == null ? "" : s; }
-
-    private static String money(java.math.BigDecimal value) {
-        return value == null ? "" : String.format("%,.2f", value);
-    }
 
     // ---------- Listener registration: buttons -> controller ----------
     public void addSaveListener(java.awt.event.ActionListener l)   { btnSave.addActionListener(l); }
@@ -574,8 +532,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
     private javax.swing.JPanel header;
     private javax.swing.JLabel lblApp;
     private javax.swing.JLabel lblChildHeader;
-    private javax.swing.JLabel lblCreditHint;
-    private javax.swing.JLabel lblCreditLimit;
     private javax.swing.JLabel lblCustomerCode;
     private javax.swing.JLabel lblCustomerId;
     private javax.swing.JLabel lblCustomerName;
@@ -592,7 +548,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
     private javax.swing.JPanel sidebarTop;
     private javax.swing.JPanel titles;
     private javax.swing.JTextField txtCode;
-    private javax.swing.JTextField txtCreditLimit;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtSearch;

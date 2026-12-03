@@ -34,10 +34,9 @@ CREATE TABLE `tblcustomer` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `customer_code` varchar(50) NOT NULL,
   `customer_name` varchar(150) NOT NULL,
-  `credit_limit` decimal(10,2) DEFAULT 0.00,
   PRIMARY KEY (`id`),
   UNIQUE KEY `customer_code` (`customer_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -46,7 +45,7 @@ CREATE TABLE `tblcustomer` (
 
 LOCK TABLES `tblcustomer` WRITE;
 /*!40000 ALTER TABLE `tblcustomer` DISABLE KEYS */;
-INSERT INTO `tblcustomer` VALUES (1,'C-0001','Aling Nena Sari-Sari Store',20000.00),(2,'C-0002','Mang Tonyo Grocery',30000.00),(3,'C-0003','Kainan ni Juan',15000.00);
+INSERT INTO `tblcustomer` VALUES (1,'C-0001','Aling Nena Sari-Sari Store'),(2,'C-0002','Mang Tonyo Grocery'),(3,'C-0003','Kainan ni Juan'),(4,'C-0004','Aling Nena Sari-Sari Store');
 /*!40000 ALTER TABLE `tblcustomer` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -154,7 +153,7 @@ CREATE TABLE `tblproduct` (
   `stock_qty` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   UNIQUE KEY `product_code` (`product_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -163,7 +162,7 @@ CREATE TABLE `tblproduct` (
 
 LOCK TABLES `tblproduct` WRITE;
 /*!40000 ALTER TABLE `tblproduct` DISABLE KEYS */;
-INSERT INTO `tblproduct` VALUES (1,'P-0001','Rice 25kg','pack',1350.00,48),(2,'P-0002','Canned Sardines (box of 50)','box',950.00,38),(3,'P-0003','Cooking Oil 1L (case of 12)','box',1020.00,27),(4,'P-0004','Instant Noodles (box of 72)','box',780.00,56),(5,'P-0005','White Sugar 50kg','pack',3250.00,19),(6,'P-0006','Coffee 3-in-1 (pack of 30)','pack',210.00,95);
+INSERT INTO `tblproduct` VALUES (1,'P-0001','Rice 25kg','pack',1350.00,48),(2,'P-0002','Canned Sardines (box of 50)','box',950.00,38),(3,'P-0003','Cooking Oil 1L (case of 12)','box',1020.00,27),(4,'P-0004','Instant Noodles (box of 72)','box',780.00,56),(5,'P-0005','White Sugar 50kg','pack',3250.00,19),(6,'P-0006','Coffee 3-in-1 (pack of 30)','pack',210.00,95),(8,'P-0007','Cooking Oil 1L (case of 12)','box',1020.00,27);
 /*!40000 ALTER TABLE `tblproduct` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -325,4 +324,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03  2:44:18
+-- Dump completed on 2026-12-04  4:27:35

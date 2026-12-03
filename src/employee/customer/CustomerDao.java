@@ -13,12 +13,11 @@ public class CustomerDao {
     }
 
     public boolean addCustomer(CustomerModel customer) {
-        String sql = "INSERT INTO tblcustomer (customer_code, customer_name, credit_limit) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO tblcustomer (customer_code, customer_name) VALUES (?, ?)";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, customer.getCustomerCode());
             stmt.setString(2, customer.getCustomerName());
-            stmt.setBigDecimal(3, customer.getCreditLimit());
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error adding customer: " + e.getMessage());
@@ -28,12 +27,11 @@ public class CustomerDao {
 
     public boolean updateCustomer(CustomerModel customer) {
         // customer_code is not updated: it is generated once by the system and never changes
-        String sql = "UPDATE tblcustomer SET customer_name = ?, credit_limit = ? WHERE id = ?";
+        String sql = "UPDATE tblcustomer SET customer_name = ? WHERE id = ?";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, customer.getCustomerName());
-            stmt.setBigDecimal(2, customer.getCreditLimit());
-            stmt.setInt(3, customer.getId());
+            stmt.setInt(2, customer.getId());
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error updating customer: " + e.getMessage());
@@ -150,7 +148,6 @@ public class CustomerDao {
                 rs.getInt("id"),
                 rs.getString("customer_code"),
                 rs.getString("customer_name"),
-                rs.getBigDecimal("credit_limit"),
                 rs.getString("default_phone"),
                 rs.getString("default_email"),
                 rs.getInt("contact_count"),

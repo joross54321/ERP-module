@@ -38,7 +38,6 @@ public class SalesOrder {
         view.addCancelListener(e -> cancelOrder());
         view.addClearListener(e -> newOrder());
         view.addReportListener(e -> showReport());
-        view.addCustomerPickedListener(e -> showCredit());
         view.addSearchListener(e -> loadOrders());
         view.addSearchTypingListener(this::loadOrders);
         view.addTableSelectionListener(this::showSelectedOrder);
@@ -103,13 +102,6 @@ public class SalesOrder {
         view.getItemsPanel().showItems(items);
     }
 
-    /** Picking a customer shows their credit limit, open balance and what is still available. */
-    private void showCredit() {
-        if (view.getOrderId() != 0) return; // showing an existing order
-        Option c = view.getSelectedCustomer();
-        view.setCredit(c == null ? "" : service.describeCredit(c.getCode()));
-    }
-
     private void showReport() {
         List<Object[]> rows = new ArrayList<>();
         int count = 0;
@@ -156,7 +148,7 @@ public class SalesOrder {
         if (selected == null) return;
         SalesOrderModel o = service.getOrder(selected.getId());
         if (o == null) return;
-        view.setFormData(o, service.describeCredit(o.getCustomerCode()));
+        view.setFormData(o);
         items = new ArrayList<>(o.getItems());
         view.getItemsPanel().showItems(items);
     }

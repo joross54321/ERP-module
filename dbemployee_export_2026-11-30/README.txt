@@ -47,6 +47,9 @@ total_amount minus its Posted payments.
 Credit limit was removed. tblcustomer.credit_limit no longer exists, and Credit
 orders are no longer checked against a limit.
 
+Duplicate names are blocked: tblproduct.product_name and tblcustomer.customer_name
+have unique indexes, and the app also checks names (ignoring case and extra spaces).
+
 dbemployee_FULL.sql contains "CREATE DATABASE IF NOT EXISTS dbemployee" and
 "USE dbemployee", so importing it recreates the dbemployee database and replaces
 its tables with the exported versions. Back up anything you need first.

@@ -114,6 +114,22 @@ public class CustomerDao {
         }
     }
 
+    /** True if another customer (id != excludeId) already has this name, ignoring case. */
+    public boolean nameExists(String name, int excludeId) {
+        String sql = "SELECT COUNT(*) FROM tblcustomer WHERE LOWER(TRIM(customer_name)) = LOWER(?) AND id <> ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, name.trim());
+            stmt.setInt(2, excludeId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            System.err.println("Error checking customer name: " + e.getMessage());
+            return false;
+        }
+    }
+
     /** True if another customer (id != excludeId) already uses this code. */
     public boolean codeExists(String code, int excludeId) {
         String sql = "SELECT COUNT(*) FROM tblcustomer WHERE customer_code = ? AND id <> ?";

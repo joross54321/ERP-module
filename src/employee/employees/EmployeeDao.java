@@ -21,7 +21,6 @@ public class EmployeeDao {
         return authenticate(username, password) != null;
     }
 
-    /** Returns the logged-in employee, or null when the username/password is wrong. */
     public Option authenticate(String username, String password) {
         String query = "SELECT ID, EmployeeName FROM tblemployee WHERE Username = ? AND Password = ?";
 
@@ -43,7 +42,6 @@ public class EmployeeDao {
         return null;
     }
 
-    /** Employee registry for the sales screens' "Prepared / Processed / Delivered by" pickers. */
     public List<Option> getAllEmployees() {
         List<Option> list = new ArrayList<>();
         String query = "SELECT ID, EmployeeName FROM tblemployee ORDER BY EmployeeName";

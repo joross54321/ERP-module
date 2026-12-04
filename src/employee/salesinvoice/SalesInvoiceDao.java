@@ -15,7 +15,6 @@ public class SalesInvoiceDao {
         this.dataSource = dataSource;
     }
 
-    // Payments received on an invoice (the stored amount is already capped at the balance)
     static final String PAYMENTS =
             "COALESCE((SELECT SUM(p.amount) FROM tblsales_payment p "
           + "WHERE p.invoice_id = i.id AND p.status = 'Posted'), 0)";
@@ -28,7 +27,6 @@ public class SalesInvoiceDao {
           + "JOIN tblcustomer c ON c.customer_code = o.customer_code "
           + "LEFT JOIN tblemployee e ON e.id = i.employee_id ";
 
-    /** Empty keyword = all invoices; otherwise matches invoice no, order no, customer, mode or status. */
     public List<SalesInvoiceModel> getInvoices(String keyword) {
         String like = "%" + keyword + "%";
         return query(SELECT + "WHERE ? = '' OR i.invoice_no LIKE ? OR o.order_no LIKE ? "
@@ -36,7 +34,6 @@ public class SalesInvoiceDao {
                 keyword, like, like, like, like, keyword + "%");
     }
 
-    /** Invoices that can still receive payments (for the Payments screen). */
     public List<SalesInvoiceModel> getOpenInvoices() {
         return query(SELECT + "WHERE i.status IN ('Unpaid', 'Partially Paid') ORDER BY i.due_date, i.id");
     }
@@ -46,7 +43,6 @@ public class SalesInvoiceDao {
         return list.isEmpty() ? null : list.get(0);
     }
 
-    /** True when this order already has a Draft invoice waiting to be finalized or cancelled. */
     public boolean hasDraftForOrder(int orderId) {
         String sql = "SELECT COUNT(*) FROM tblsales_invoice WHERE order_id = ? AND status = 'Draft'";
         try (Connection conn = dataSource.getConnection();
@@ -65,12 +61,6 @@ public class SalesInvoiceDao {
         return DocNumbers.next(dataSource, "tblsales_invoice", "invoice_no", "SI");
     }
 
-    /**
-     * In ONE transaction: saves the invoice. When {@code finalize} is true it also marks the order
-     * Invoiced (only if still Confirmed) and takes the sold quantities out of stock. A Draft only
-     * saves the invoice, so stock and the order are untouched until Finalize is clicked.
-     * Returns the id, or 0 if anything fails (nothing is saved then).
-     */
     public int addInvoice(SalesInvoiceModel inv, List<LineItemModel> items, boolean finalize) {
         String invoiced = "UPDATE tblsales_order SET status = 'Invoiced' WHERE id = ? AND status = 'Confirmed'";
         String deduct = "UPDATE tblproduct SET stock_qty = stock_qty - ? WHERE product_code = ? AND stock_qty >= ?";
@@ -87,7 +77,7 @@ public class SalesInvoiceDao {
                  PreparedStatement tr = conn.prepareStatement(track)) {
                 if (finalize) {
                     o.setInt(1, inv.getOrderId());
-                    if (o.executeUpdate() == 0) { // already invoiced or cancelled by someone else
+                    if (o.executeUpdate() == 0) {
                         conn.rollback();
                         return 0;
                     }
@@ -95,7 +85,7 @@ public class SalesInvoiceDao {
                         d.setInt(1, i.getQuantity());
                         d.setString(2, i.getProductCode());
                         d.setInt(3, i.getQuantity());
-                        if (d.executeUpdate() == 0) { // stock ran out since the check
+                        if (d.executeUpdate() == 0) {
                             conn.rollback();
                             return 0;
                         }
@@ -135,11 +125,6 @@ public class SalesInvoiceDao {
         }
     }
 
-    /**
-     * In ONE transaction: turns a Draft invoice into a real invoice. It marks the order Invoiced,
-     * deducts the stock, and sets the invoice status to Unpaid. Returns false if the draft is no
-     * longer Draft or the order is not Confirmed.
-     */
     public boolean finalizeDraft(SalesInvoiceModel inv, List<LineItemModel> items) {
         int invoiceId = inv.getId();
         int orderId = inv.getOrderId();
@@ -198,7 +183,6 @@ public class SalesInvoiceDao {
         }
     }
 
-    /** Cancels a Draft without touching stock or the order. */
     public boolean voidDraft(int invoiceId) {
         String sql = "UPDATE tblsales_invoice SET status = 'Void' WHERE id = ? AND status = 'Draft'";
         String track = "INSERT INTO tblsales_invoice_track (invoice_id, action, employee_id, remarks) "
@@ -226,10 +210,6 @@ public class SalesInvoiceDao {
         }
     }
 
-    /**
-     * In ONE transaction (only when the invoice has no Posted payments): the invoice becomes Void,
-     * the stock comes back, and the order goes back to Confirmed so it can be invoiced again.
-     */
     public boolean voidInvoice(int invoiceId, int orderId) {
         String voidIt = "UPDATE tblsales_invoice SET status = 'Void' WHERE id = ? AND status <> 'Void' "
                       + "AND NOT EXISTS (SELECT 1 FROM tblsales_payment p WHERE p.invoice_id = ? AND p.status = 'Posted')";
@@ -267,7 +247,6 @@ public class SalesInvoiceDao {
         }
     }
 
-    /** Report: billed, paid and unpaid amounts per customer (Void invoices excluded). */
     public List<Object[]> getCustomerBalances() {
         List<Object[]> rows = new ArrayList<>();
         String paid = PAYMENTS;
@@ -294,7 +273,6 @@ public class SalesInvoiceDao {
         return rows;
     }
 
-    /** Document track: every action recorded for this invoice, oldest first. */
     public List<Object[]> getInvoiceTrack(int invoiceId) {
         List<Object[]> rows = new ArrayList<>();
         String sql = "SELECT t.action, e.EmployeeName, t.action_at, t.remarks "

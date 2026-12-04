@@ -12,21 +12,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Service layer for payments / collections: all validation and business rules live here.
- *
- *   PaymentScreen (UI) -> Payment (controller) -> PaymentService -> PaymentDao -> Database
- *
- * Input: an Unpaid or Partially Paid Sales Invoice. Each payment (official receipt, OR) lowers its balance:
- * Unpaid -> Partially Paid -> Paid. Paying more than the balance is allowed: the amount above the balance
- * is returned as change to the customer and is not stored.
- */
 public class PaymentService {
 
     public static final String POSTED = "Posted";
     public static final String VOID = "Void";
 
-    // Business rule: the modes of payment the store accepts (as on the whiteboard: Cash / Card / Online / Bank)
     public static final String CASH = "Cash";
     public static final String CARD = "Card";
     public static final String ONLINE = "Online (GCash/Maya)";
@@ -45,7 +35,6 @@ public class PaymentService {
 
     public List<Option> getEmployees() { return registry.getEmployees(); }
 
-    /** Invoices that still have a balance (the input of this module). */
     public List<Option> getOpenInvoices() {
         List<Option> list = new ArrayList<>();
         for (SalesInvoiceModel i : invoiceDao.getOpenInvoices()) {
@@ -63,12 +52,10 @@ public class PaymentService {
 
     public PaymentModel getPayment(int id) { return dao.getPayment(id); }
 
-    /** Non-cash payments need a reference (card approval code, GCash/Maya ref no., bank reference). */
     public boolean needsReference(String mode) {
         return mode != null && !CASH.equals(mode);
     }
 
-    /** Turns the Amount text box into a number. */
     public BigDecimal parseAmount(String text) {
         String t = text.replace(",", "").trim();
         if (t.isEmpty()) throw new IllegalArgumentException("Amount is required.");
@@ -81,7 +68,6 @@ public class PaymentService {
         }
     }
 
-    /** Records a payment; returns its id and any change to give the customer. */
     public PaymentResult postPayment(Option invoiceOption, LocalDate date, String mode, String referenceNo,
                                      BigDecimal amount, Option employee, String remarks) {
         if (invoiceOption == null) throw new IllegalArgumentException("Select the invoice being paid.");
@@ -91,7 +77,6 @@ public class PaymentService {
         }
         if (mode == null || !MODES.contains(mode)) throw new IllegalArgumentException("Select the mode of payment.");
 
-        // Business rule: non-cash payments must be traceable
         String ref = referenceNo == null ? "" : referenceNo.trim();
         if (needsReference(mode) && ref.isEmpty()) {
             throw new IllegalArgumentException("Reference No is required for " + mode + " payments\n"
@@ -99,11 +84,8 @@ public class PaymentService {
         }
         if (ref.length() > 50) throw new IllegalArgumentException("Reference No can have at most 50 characters.");
 
-        // Business rule on the amount: positive. More than the balance is allowed; the difference is
-        // given back to the customer as change (the DAO applies only the balance).
         if (amount.signum() <= 0) throw new IllegalArgumentException("Amount must be greater than 0.");
 
-        // Business rules on the date
         if (date.isAfter(LocalDate.now())) throw new IllegalArgumentException("Payment Date cannot be in the future.");
         if (date.isBefore(inv.getInvoiceDate())) {
             throw new IllegalArgumentException("Payment Date cannot be before the invoice date (" + inv.getInvoiceDate() + ").");
@@ -123,7 +105,6 @@ public class PaymentService {
         return result;
     }
 
-    /** Cancels a wrong or bounced payment; the invoice balance goes back up. */
     public void voidPayment(PaymentModel p) {
         if (!POSTED.equals(p.getStatus())) {
             throw new IllegalArgumentException("Only Posted payments can be voided (this one is " + p.getStatus() + ").");

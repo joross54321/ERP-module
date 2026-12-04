@@ -8,13 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
-/**
- * The "Items" section (child records) of a sales order, placed on the
- * screens from the NetBeans palette (like CustomerContactPanel). Set its "title" and
- * "entryRowVisible" in the Properties window.
- * The editable mode shows the product picker row (registry products only, never typed);
- * read-only mode just lists the items copied from the previous document.
- */
 public class LineItemsPanel extends JPanel {
 
     private final JComboBox<ProductModel> cboProduct = new JComboBox<>();
@@ -62,7 +55,6 @@ public class LineItemsPanel extends JPanel {
         return l;
     }
 
-    // ---------- Design-view properties ----------
     public String getTitle() { return title; }
 
     public void setTitle(String title) {
@@ -72,10 +64,8 @@ public class LineItemsPanel extends JPanel {
 
     public boolean isEntryRowVisible() { return entryRow.isVisible(); }
 
-    /** true = product picker row (new orders); false = read-only list (invoices). */
     public void setEntryRowVisible(boolean visible) { entryRow.setVisible(visible); }
 
-    // ---------- Data in ----------
     public void setProducts(List<ProductModel> products) {
         SalesUi.fillCombo(cboProduct, products);
     }
@@ -93,7 +83,6 @@ public class LineItemsPanel extends JPanel {
         lblTotal.setText("Total: " + Fmt.money(total));
     }
 
-    /** Enables/disables the product picker row (e.g. only a new order can be edited). */
     public void setEntryEnabled(boolean enabled) {
         for (Component c : entryRow.getComponents()) c.setEnabled(enabled);
     }
@@ -104,13 +93,11 @@ public class LineItemsPanel extends JPanel {
         txtDiscount.setText("");
     }
 
-    // ---------- Data out ----------
     public ProductModel getSelectedProduct() { return (ProductModel) cboProduct.getSelectedItem(); }
     public String getQtyText() { return txtQty.getText().trim(); }
     public String getDiscountText() { return txtDiscount.getText().trim(); }
     public int getSelectedItemIndex() { return table.getSelectedRow(); }
 
-    // ---------- Events ----------
     public void addAddItemListener(ActionListener l) { btnAdd.addActionListener(l); }
     public void addRemoveItemListener(ActionListener l) { btnRemove.addActionListener(l); }
 }

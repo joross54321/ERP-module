@@ -3,10 +3,6 @@ package employee.payment;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * One customer payment (official receipt) against a sales invoice (tblsales_payment).
- *   tblsales_invoice (1) --< tblsales_payment (many)   an invoice can be paid in parts
- */
 public class PaymentModel {
     private final int id;
     private final String paymentNo;
@@ -17,7 +13,7 @@ public class PaymentModel {
     private final LocalDate paymentDate;
     private final String paymentMode;
     private final String referenceNo;
-    private final BigDecimal amount;       // amount applied to the invoice (change is not stored)
+    private final BigDecimal amount;
     private final int employeeId;
     private final String employeeName;
     private final String status;

@@ -5,7 +5,6 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Database access for tblcustomer_contact (the "many" side of Customer -> Contacts). */
 public class CustomerContactDao {
     private final HikariDataSource dataSource;
 
@@ -13,7 +12,6 @@ public class CustomerContactDao {
         this.dataSource = dataSource;
     }
 
-    /** All contacts that belong to one customer, default contact first. */
     public List<CustomerContactModel> getContactsByCustomer(String customerCode) {
         String sql = "SELECT * FROM tblcustomer_contact WHERE customer_code = ? ORDER BY is_default DESC, contact_type";
         List<CustomerContactModel> list = new ArrayList<>();
@@ -43,7 +41,6 @@ public class CustomerContactDao {
         }
     }
 
-    /** True if another contact (id != excludeId) of the same customer already has this type. */
     public boolean typeExists(String customerCode, String contactType, int excludeId) {
         String sql = "SELECT COUNT(*) FROM tblcustomer_contact WHERE customer_code = ? AND contact_type = ? AND id <> ?";
         try (Connection conn = dataSource.getConnection();
@@ -60,10 +57,6 @@ public class CustomerContactDao {
         }
     }
 
-    /**
-     * Inserts the contact. If it is the default, the customer's other contacts are
-     * un-marked in the same transaction so there is only one default contact.
-     */
     public boolean addContact(CustomerContactModel c) {
         String sql = "INSERT INTO tblcustomer_contact (customer_code, contact_type, phone, email, is_default) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = dataSource.getConnection()) {
@@ -88,7 +81,6 @@ public class CustomerContactDao {
         }
     }
 
-    /** Updates the contact; same one-default rule as addContact. */
     public boolean updateContact(CustomerContactModel c) {
         String sql = "UPDATE tblcustomer_contact SET contact_type = ?, phone = ?, email = ?, is_default = ? WHERE id = ? AND customer_code = ?";
         try (Connection conn = dataSource.getConnection()) {

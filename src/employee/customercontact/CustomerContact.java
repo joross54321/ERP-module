@@ -5,17 +5,11 @@ import employee.customer.CustomerModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-/**
- * CustomerContact - controller of the Contacts section of the Customer Management screen
- * (same pattern as Customer for the customer section).
- *
- *   CustomerContactPanel (UI) -> CustomerContact (controller) -> CustomerContactService -> CustomerContactDao -> Database
- */
 public class CustomerContact {
 
     private final CustomerContactPanel view;
     private final CustomerContactService service;
-    private CustomerModel customer; // the selected parent record, or null
+    private CustomerModel customer;
 
     public CustomerContact(CustomerContactPanel view, CustomerContactService service) {
         this.view = view;
@@ -28,7 +22,6 @@ public class CustomerContact {
         this.view.addTableSelectionListener(this::showSelectedContact);
     }
 
-    /** Called by Customer.java when a different customer is selected (null = none). */
     public void setCustomer(CustomerModel customer) {
         this.customer = customer;
         view.setCustomerSelected(customer != null);
@@ -38,7 +31,6 @@ public class CustomerContact {
         }
     }
 
-    // --- Controller Inner Classes for Action Redirection ---
     private class AddButtonListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -73,8 +65,6 @@ public class CustomerContact {
         }
     }
 
-    // --- Controller helper methods ---
-    /** Runs a service call and shows the result; business-rule messages come from the service. */
     private void run(Runnable action, String successMessage) {
         if (customer == null) return;
         try {
@@ -89,7 +79,6 @@ public class CustomerContact {
         }
     }
 
-    /** Loads the contacts INTO the parent customer, then shows the parent's list (1 customer -> many contacts). */
     private void loadContacts() {
         customer.setContacts(service.getContacts(customer.getCustomerCode()));
         view.showContacts(customer.getContacts());
@@ -102,7 +91,7 @@ public class CustomerContact {
 
     private CustomerContactModel readForm(int id) {
         return new CustomerContactModel(id,
-                customer.getCustomerCode(),   // link to the parent
+                customer.getCustomerCode(),
                 view.getContactType(),
                 view.getPhone(),
                 view.getEmail(),

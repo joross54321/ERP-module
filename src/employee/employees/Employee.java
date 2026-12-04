@@ -13,11 +13,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 
-public class Employee { // The Main Controller Class
+public class Employee {
 
     private final frmLogin view;
     private final EmployeeDao dao;
-    private final HikariDataSource ds; // Stored so the login listener can pass it
+    private final HikariDataSource ds;
 
     public Employee(frmLogin view, EmployeeDao dao, HikariDataSource ds) {
         this.view = view;
@@ -28,7 +28,6 @@ public class Employee { // The Main Controller Class
         this.view.addCloseButtonListener(new CloseButtonListener());
     }
 
-    // --- Controller Inner Classes for Action Redirection ---
     private class OkButtonListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -40,15 +39,13 @@ public class Employee { // The Main Controller Class
                 return;
             }
 
-            // Calls the isolated database access layer
             Option loggedIn = dao.authenticate(username, password);
 
             if (loggedIn != null) {
                 Session.login(loggedIn);
                 JOptionPane.showMessageDialog(view, "Login Successful!", "Welcome", JOptionPane.INFORMATION_MESSAGE);
-                view.dispose(); // Close login window
+                view.dispose();
 
-                // Launch Customer Management Screen directly with CustomerDao
                 java.awt.EventQueue.invokeLater(() -> {
                     try {
                         CustomerManagementScreen screen = new CustomerManagementScreen();
@@ -73,17 +70,15 @@ public class Employee { // The Main Controller Class
         }
     }
 
-    // --- Main Bootstrapper Entry Point ---
     public static void main(String[] args) {
         HikariDataSource ds = DatabaseConfig.createDataSource();
         EmployeeDao employeeDao = new EmployeeDao(ds);
-        
+
         java.awt.EventQueue.invokeLater(() -> {
             frmLogin loginView = new frmLogin();
-            
-            // Pass ds into Employee controller
+
             new Employee(loginView, employeeDao, ds);
-            
+
             loginView.setVisible(true);
             System.out.println("System online: Combined MVC Layer Architecture active.");
         });

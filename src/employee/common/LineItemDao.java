@@ -8,10 +8,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Reads/writes the child line items of sales orders.
- * itemTable/parentColumn are fixed names from the DAOs (never user input).
- */
 public class LineItemDao {
     private final HikariDataSource dataSource;
 
@@ -40,7 +36,6 @@ public class LineItemDao {
         return list;
     }
 
-    /** Inserts the items inside the caller's transaction. */
     public static void insertItems(Connection conn, String itemTable, String parentColumn, int parentId,
                                    List<LineItemModel> items) throws SQLException {
         String sql = "INSERT INTO " + itemTable + " (" + parentColumn

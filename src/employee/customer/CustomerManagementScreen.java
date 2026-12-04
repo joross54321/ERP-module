@@ -3,38 +3,20 @@ package employee.customer;
 import employee.customeraddress.CustomerAddressPanel;
 import employee.customercontact.CustomerContactPanel;
 
-/**
- * Customer Management screen - ONE screen for the whole sub-module (NetBeans JFrame Form):
- *
- *   top    : Customers table (parent records) + Customer Detail form
- *   bottom : the selected customer's Contacts and Addresses (child records, 1-to-many)
- *
- * Only shows data and raises events; Customer.java (controller) handles the customer buttons,
- * CustomerContact.java and CustomerAddress.java handle the two bottom sections.
- *
- * Layout, texts, fonts, colors and borders are edited in the Design view (CustomerManagementScreen.form).
- * Table details the Design view can't set are applied in code by initCustom().
- */
 public class CustomerManagementScreen extends javax.swing.JFrame {
 
     private static final String AUTO_CODE_HINT = "(auto-generated)";
 
-    // ===== Data shown on the screen (NO database / NO DAO here) =====
     private java.util.List<CustomerModel> shownCustomers = new java.util.ArrayList<>();
     private javax.swing.table.DefaultTableModel tableModel;
 
-    /**
-     * Creates new form CustomerManagementScreen.
-     * The buttons are handled by Customer.java (same idea as frmLogin + Employee).
-     */
     public CustomerManagementScreen() {
         initComponents();
         initCustom();
     }
 
-    /** Table details the Design view can't set: selection mode, header, column widths. */
     private void initCustom() {
-        // The columns (ID, Code, Name) and read-only cells are set in the Design view
+
         tableModel = (javax.swing.table.DefaultTableModel) customerTable.getModel();
         customerTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         customerTable.getTableHeader().setReorderingAllowed(false);
@@ -44,14 +26,13 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         customerTable.getColumnModel().getColumn(2).setPreferredWidth(300);
         employee.common.SalesUi.centerTable(customerTable);
 
-        setMinimumSize(new java.awt.Dimension(1100, 720)); // full size (1280 x 800) comes from the form
+        setMinimumSize(new java.awt.Dimension(1100, 720));
         setLocationRelativeTo(null);
         clearForm();
         setSelectedCustomerHeader(null);
         addSalesMenus();
     }
 
-    // ===== Sidebar links to the other sales sub-modules (added in code, the Design view layout is unchanged) =====
     private final java.util.Map<String, javax.swing.JLabel> salesMenus = new java.util.LinkedHashMap<>();
 
     private void addSalesMenus() {
@@ -63,13 +44,12 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         }
     }
 
-    /** Clicking Sales Quotations / Orders / Deliveries / Invoices passes that name to the listener. */
     public void addNavigationListener(java.util.function.Consumer<String> listener) {
         salesMenus.forEach((name, label) -> employee.common.SalesUi.onClick(label, () -> listener.accept(name)));
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -123,7 +103,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         sidebarTop.setOpaque(false);
         sidebarTop.setLayout(new java.awt.GridLayout(0, 1, 0, 6));
 
-        lblApp.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblApp.setFont(new java.awt.Font("Segoe UI", 1, 20));
         lblApp.setForeground(new java.awt.Color(255, 255, 255));
         lblApp.setText("ERP System");
         sidebarTop.add(lblApp);
@@ -134,7 +114,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         sidebarTop.add(lblSpacer);
 
         lblMenuCustomers.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuCustomers.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuCustomers.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuCustomers.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuCustomers.setText("  Customers");
         lblMenuCustomers.setOpaque(true);
@@ -143,7 +123,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
 
         sidebar.add(sidebarTop, java.awt.BorderLayout.NORTH);
 
-        lblLogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblLogout.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblLogout.setForeground(new java.awt.Color(255, 255, 255));
         lblLogout.setText("Logout");
         lblLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -162,7 +142,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         titles.setOpaque(false);
         titles.setLayout(new java.awt.GridLayout(2, 1));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20));
         lblTitle.setForeground(new java.awt.Color(0, 51, 102));
         lblTitle.setText("Customer Management");
         titles.add(lblTitle);
@@ -174,7 +154,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         header.add(titles, java.awt.BorderLayout.WEST);
 
         lblTotal.setBackground(new java.awt.Color(255, 255, 255));
-        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14));
         lblTotal.setForeground(new java.awt.Color(0, 51, 102));
         lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotal.setText("Total Customers: 0");
@@ -189,20 +169,20 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         body.setLayout(new java.awt.GridBagLayout());
 
         customerListPanel.setBackground(new java.awt.Color(255, 255, 255));
-        customerListPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Customers", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        customerListPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Customers", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         customerListPanel.setLayout(new java.awt.BorderLayout(8, 8));
 
         searchBar.setOpaque(false);
         searchBar.setLayout(new java.awt.BorderLayout(8, 0));
 
-        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblSearch.setText("Search:");
         searchBar.add(lblSearch, java.awt.BorderLayout.WEST);
 
         txtSearch.setToolTipText("Search by ID, code, name, phone, email or address");
         searchBar.add(txtSearch, java.awt.BorderLayout.CENTER);
 
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnSearch.setForeground(new java.awt.Color(0, 51, 102));
         btnSearch.setText("Search");
         btnSearch.setFocusPainted(false);
@@ -244,7 +224,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         body.add(customerListPanel, gridBagConstraints);
 
         customerDetailPanel.setBackground(new java.awt.Color(255, 255, 255));
-        customerDetailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Customer Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        customerDetailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Customer Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         customerDetailPanel.setMinimumSize(new java.awt.Dimension(360, 240));
         customerDetailPanel.setPreferredSize(new java.awt.Dimension(360, 240));
         customerDetailPanel.setLayout(new java.awt.BorderLayout(8, 8));
@@ -252,7 +232,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         detailForm.setOpaque(false);
         detailForm.setLayout(new java.awt.GridBagLayout());
 
-        lblCustomerId.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCustomerId.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblCustomerId.setText("Customer ID:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -270,7 +250,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
         detailForm.add(txtId, gridBagConstraints);
 
-        lblCustomerCode.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCustomerCode.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblCustomerCode.setText("Customer Code:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -290,7 +270,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
         detailForm.add(txtCode, gridBagConstraints);
 
-        lblCustomerName.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCustomerName.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblCustomerName.setText("Customer Name: *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -311,7 +291,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         detailButtons.setOpaque(false);
         detailButtons.setLayout(new java.awt.GridLayout(2, 2, 8, 8));
 
-        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnSave.setForeground(new java.awt.Color(0, 51, 102));
         btnSave.setText("Save New");
         btnSave.setFocusPainted(false);
@@ -322,19 +302,19 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         });
         detailButtons.add(btnSave);
 
-        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnUpdate.setForeground(new java.awt.Color(51, 51, 255));
         btnUpdate.setText("Update");
         btnUpdate.setFocusPainted(false);
         detailButtons.add(btnUpdate);
 
-        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnDelete.setForeground(new java.awt.Color(204, 0, 41));
         btnDelete.setText("Delete");
         btnDelete.setFocusPainted(false);
         detailButtons.add(btnDelete);
 
-        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnClear.setForeground(new java.awt.Color(102, 102, 102));
         btnClear.setText("New / Clear");
         btnClear.setToolTipText("Unhighlights the selected customer and clears the form");
@@ -351,7 +331,7 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 12, 0);
         body.add(customerDetailPanel, gridBagConstraints);
 
-        lblChildHeader.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblChildHeader.setFont(new java.awt.Font("Segoe UI", 1, 14));
         lblChildHeader.setForeground(new java.awt.Color(120, 128, 140));
         lblChildHeader.setText("Contacts and addresses  -  select a customer above");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -382,27 +362,20 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
 
         pack();
         setLocationRelativeTo(null);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnSaveActionPerformed
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {
 
-    // =====================================================================
-    //  VIEW API - used by Customer.java (like frmLogin's getters)
-    // =====================================================================
+    }
 
-    // ---------- Getters: the controller reads the form ----------
     public String getCustomerId()      { return txtId.getText().trim(); }
     public String getCustomerCode()    { return txtCode.getText().trim(); }
     public String getCustomerName()    { return txtName.getText().trim(); }
     public String getSearchKeyword()   { return txtSearch.getText().trim(); }
 
-    /** The two child sections, so the controller can give them their own controllers. */
     public CustomerContactPanel getContactPanel() { return contactPanel; }
     public CustomerAddressPanel getAddressPanel() { return addressPanel; }
 
-    /** The customer in the selected table row, or null. */
     public CustomerModel getSelectedCustomer() {
         int row = customerTable.getSelectedRow();
         if (row < 0) return null;
@@ -410,7 +383,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         return modelRow < shownCustomers.size() ? shownCustomers.get(modelRow) : null;
     }
 
-    // ---------- Setters: the controller updates the screen ----------
     public void showCustomers(java.util.List<CustomerModel> list) {
         shownCustomers = new java.util.ArrayList<>(list);
         tableModel.setRowCount(0);
@@ -421,7 +393,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         }
     }
 
-    /** Selects the customer with this code in the table (e.g. right after it was added). */
     public void selectCustomerByCode(String code) {
         for (int i = 0; i < shownCustomers.size(); i++) {
             if (shownCustomers.get(i).getCustomerCode().equals(code)) {
@@ -437,13 +408,12 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         lblTotal.setText("Total Customers: " + total);
     }
 
-    /** Text above the Contacts/Addresses sections showing whose records they are. */
     public void setSelectedCustomerHeader(CustomerModel c) {
         if (c == null) {
-            lblChildHeader.setForeground(new java.awt.Color(120, 128, 140)); // gray
+            lblChildHeader.setForeground(new java.awt.Color(120, 128, 140));
             lblChildHeader.setText("Contacts and addresses  -  select a customer above");
         } else {
-            lblChildHeader.setForeground(new java.awt.Color(0, 51, 102));    // navy
+            lblChildHeader.setForeground(new java.awt.Color(0, 51, 102));
             lblChildHeader.setText("Contacts and addresses of:  " + c.getCustomerName() + "  (" + c.getCustomerCode() + ")");
         }
     }
@@ -462,7 +432,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         txtName.requestFocus();
     }
 
-    /** Used by Save New: remove the highlight and the old ID/Code but keep the typed name. */
     public void clearSelectionForNew() {
         customerTable.clearSelection();
         txtId.setText("");
@@ -472,19 +441,16 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
 
     private static String nz(String s) { return s == null ? "" : s; }
 
-    // ---------- Listener registration: buttons -> controller ----------
     public void addSaveListener(java.awt.event.ActionListener l)   { btnSave.addActionListener(l); }
     public void addUpdateListener(java.awt.event.ActionListener l) { btnUpdate.addActionListener(l); }
     public void addDeleteListener(java.awt.event.ActionListener l) { btnDelete.addActionListener(l); }
     public void addClearListener(java.awt.event.ActionListener l)  { btnClear.addActionListener(l); }
 
-    /** Search button click AND pressing Enter in the search field. */
     public void addSearchListener(java.awt.event.ActionListener l) {
         btnSearch.addActionListener(l);
         txtSearch.addActionListener(l);
     }
 
-    /** Live search while typing. */
     public void addSearchTypingListener(Runnable r) {
         txtSearch.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             @Override public void insertUpdate(javax.swing.event.DocumentEvent e)  { r.run(); }
@@ -493,21 +459,18 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
         });
     }
 
-    /** Clicking a row fills the form and shows that customer's contacts and addresses. */
     public void addTableSelectionListener(Runnable r) {
         customerTable.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) r.run();
         });
     }
 
-    /** Clicking "Logout" in the sidebar. */
     public void addLogoutListener(Runnable r) {
         lblLogout.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override public void mouseClicked(java.awt.event.MouseEvent e) { r.run(); }
         });
     }
 
-    // ---------- Message boxes ----------
     public void showMessage(String msg) {
         javax.swing.JOptionPane.showMessageDialog(this, msg, "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
@@ -522,7 +485,6 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
                 javax.swing.JOptionPane.YES_NO_OPTION) == javax.swing.JOptionPane.YES_OPTION;
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private employee.customeraddress.CustomerAddressPanel addressPanel;
     private javax.swing.JPanel body;
     private javax.swing.JButton btnClear;
@@ -561,5 +523,5 @@ public class CustomerManagementScreen extends javax.swing.JFrame {
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtSearch;
-    // End of variables declaration//GEN-END:variables
+
 }

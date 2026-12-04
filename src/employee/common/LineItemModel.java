@@ -3,11 +3,6 @@ package employee.common;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * One line item (the CHILD record) of a sales order:
- *   tblsales_order     (1) --< tblsales_order_item     (many)
- * Line Total = Quantity x Unit Price less Discount %.
- */
 public class LineItemModel {
     private final String productCode;
     private final String productName;

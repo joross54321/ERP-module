@@ -5,7 +5,6 @@ import java.awt.print.PrinterException;
 import java.util.List;
 import javax.swing.*;
 
-/** Shows a sub-module report as a table, with a Print button. */
 public class ReportDialog extends JDialog {
 
     public ReportDialog(Frame owner, String title, String[] columns, List<Object[]> rows, String footer) {

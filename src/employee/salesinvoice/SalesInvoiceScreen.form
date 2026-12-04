@@ -868,7 +868,7 @@
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="66" green="33" red="0" type="rgb"/>
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Create Invoice"/>
+                            <Property name="text" type="java.lang.String" value="Save as Final"/>
                             <Property name="focusPainted" type="boolean" value="false"/>
                           </Properties>
                         </Component>

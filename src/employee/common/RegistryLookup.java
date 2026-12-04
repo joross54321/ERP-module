@@ -10,10 +10,6 @@ import com.zaxxer.hikari.HikariDataSource;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Registry data the sales sub-modules pick from (customers, employees, products),
- * so nothing is typed in by hand.
- */
 public class RegistryLookup {
     private final CustomerDao customerDao;
     private final EmployeeDao employeeDao;
@@ -25,7 +21,6 @@ public class RegistryLookup {
         this.productDao = new ProductDao(ds);
     }
 
-    /** Customers as options: code = customer_code, label = "C-0001 - Name". */
     public List<Option> getCustomers() {
         List<Option> list = new ArrayList<>();
         for (CustomerModel c : customerDao.getAllCustomers()) {

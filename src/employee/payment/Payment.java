@@ -11,11 +11,6 @@ import com.zaxxer.hikari.HikariDataSource;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/**
- * Payment - the Main Controller Class of the Payment / Collection screen.
- *
- *   PaymentScreen (UI) -> Payment (controller) -> PaymentService -> PaymentDao -> Database
- */
 public class Payment {
 
     private final PaymentScreen view;
@@ -87,9 +82,8 @@ public class Payment {
         }
     }
 
-    /** Picking an invoice shows its balance (pre-filled as the amount) and its earlier payments. */
     private void previewInvoice() {
-        if (view.getPaymentId() != 0) return; // showing an existing payment
+        if (view.getPaymentId() != 0) return;
         Option picked = view.getSelectedInvoiceOption();
         SalesInvoiceModel inv = picked == null ? null : service.getInvoice(picked.getId());
         if (inv == null) {
@@ -100,18 +94,17 @@ public class Payment {
         }
         view.setInvoiceInfo(inv.getCustomerCode() + " - " + inv.getCustomerName(),
                 Fmt.date(inv.getInvoiceDate()), paymentType(inv), inv.getTotalAmount(), inv.getBalance());
-        view.setAmountText(inv.getBalance().toPlainString()); // full payment by default; can be lowered
+        view.setAmountText(inv.getBalance().toPlainString());
         view.showInvoicePayments(inv.getInvoiceNo(), service.getPaymentsByInvoice(inv.getId()));
     }
 
-    // --- Controller helper methods ---
     private void loadPayments() {
         view.showPayments(service.searchPayments(view.getSearchKeyword()));
     }
 
     private void newPayment() {
         view.clearForm(LocalDate.now());
-        view.setInvoices(service.getOpenInvoices()); // refreshed: fully paid invoices drop off
+        view.setInvoices(service.getOpenInvoices());
         view.showInvoicePayments(null, new ArrayList<>());
     }
 
@@ -126,7 +119,6 @@ public class Payment {
         view.showInvoicePayments(p.getInvoiceNo(), service.getPaymentsByInvoice(p.getInvoiceId()));
     }
 
-    /** The invoice's payment type from the order; Credit also shows its terms (e.g. "Credit (15 days)"). */
     private String paymentType(SalesInvoiceModel inv) {
         if (inv == null) return null;
         String mode = inv.getPaymentMode();

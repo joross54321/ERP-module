@@ -1,9 +1,5 @@
 package employee.common;
 
-/**
- * The employee who is currently logged in. Sales screens use this to record
- * "Processed By" / "Received By" automatically instead of asking for input.
- */
 public final class Session {
 
     private static Option user;

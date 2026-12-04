@@ -21,15 +21,10 @@ import com.zaxxer.hikari.HikariDataSource;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
-/**
- * Opens a sales sub-module screen (with its controller) from the sidebar menu,
- * replacing the current window:  Customers -> Products -> Orders -> Payments -> Invoices -> Sales Reports.
- */
 public final class SalesNavigator {
 
     private SalesNavigator() { }
 
-    /** Connects a sales screen's sidebar menu and Logout link. */
     public static <T extends JFrame & SalesScreen> void wire(T view, HikariDataSource ds) {
         view.addNavigationListener(module -> open(module, view, ds));
         view.addLogoutListener(() -> {
@@ -86,7 +81,7 @@ public final class SalesNavigator {
                     "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        // Same size and position as the window being replaced
+
         next.setBounds(from.getBounds());
         next.setExtendedState(from.getExtendedState());
         next.setVisible(true);

@@ -14,11 +14,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/**
- * SalesInvoice - the Main Controller Class of the Sales Invoice screen.
- *
- *   SalesInvoiceScreen (UI) -> SalesInvoice (controller) -> SalesInvoiceService -> SalesInvoiceDao -> Database
- */
 public class SalesInvoice {
 
     private final SalesInvoiceScreen view;
@@ -48,11 +43,10 @@ public class SalesInvoice {
         newInvoice();
     }
 
-    /** If an old invoice is highlighted, switch back to a fresh form first. */
     private boolean ensureNewForm() {
         if (view.getInvoiceId() != 0) {
             newInvoice();
-            view.showWarning("Select a Confirmed sales order, then click Create Invoice or Save as Draft.");
+            view.showWarning("Select a Confirmed sales order, then click Save as Final or Save as Draft.");
             return false;
         }
         return true;
@@ -70,7 +64,7 @@ public class SalesInvoice {
                         Fmt.parseDate(view.getDateText(), "Invoice Date"), view.getSelectedTerms(),
                         user, view.getRemarksText()), null)) {
             SalesInvoiceModel inv = service.getInvoice(id[0]);
-            view.showMessage("Invoice " + (inv == null ? "" : inv.getInvoiceNo()) + " created. The items were taken out of stock."
+            view.showMessage("Invoice " + (inv == null ? "" : inv.getInvoiceNo()) + " saved as final. The items were taken out of stock."
                     + (inv != null && inv.getBalance().signum() > 0
                         ? "\nBalance to collect: " + Fmt.money(inv.getBalance()) + " - record it in Payments." : "\nFully paid."));
             loadInvoices();
@@ -152,12 +146,8 @@ public class SalesInvoice {
         }
     }
 
-    /**
-     * Picking an order previews the mode of payment, amounts (subtotal + VAT), and the items.
-     * Only Credit orders can choose payment terms.
-     */
     private void previewOrder() {
-        if (view.getInvoiceId() != 0) return; // showing an existing invoice
+        if (view.getInvoiceId() != 0) return;
         Option picked = view.getSelectedOrderOption();
         SalesOrderModel o = picked == null ? null : service.getOrder(picked.getId());
         if (o == null) {
@@ -185,11 +175,10 @@ public class SalesInvoice {
             LocalDate date = Fmt.parseDate(view.getDateText(), "Invoice Date");
             view.setDueDate(terms == null ? null : service.computeDueDate(date, terms.getId()));
         } catch (IllegalArgumentException ex) {
-            view.setDueDate(null); // date still being typed
+            view.setDueDate(null);
         }
     }
 
-    /** Prints the invoice selected in the table. */
     private void printInvoice() {
         SalesInvoiceModel selected = view.getSelectedInvoice();
         if (selected == null) {
@@ -205,7 +194,6 @@ public class SalesInvoice {
         new InvoicePrintDialog(view, inv, order).setVisible(true);
     }
 
-    // --- Controller helper methods ---
     private boolean run(Runnable action, String successMessage) {
         try {
             action.run();

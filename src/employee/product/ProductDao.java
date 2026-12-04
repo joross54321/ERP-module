@@ -7,7 +7,6 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Product registry: CRUD for the Products screen, plus the picker and stock checks used by the sales screens. */
 public class ProductDao {
     private final HikariDataSource dataSource;
 
@@ -32,7 +31,7 @@ public class ProductDao {
     }
 
     public boolean updateProduct(ProductModel p) {
-        // product_code is not updated: it is generated once by the system and never changes
+
         String sql = "UPDATE tblproduct SET product_name = ?, unit = ?, unit_price = ?, stock_qty = ? WHERE id = ?";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -64,7 +63,6 @@ public class ProductDao {
         return query("SELECT * FROM tblproduct ORDER BY product_code");
     }
 
-    /** Matches code, name or unit. */
     public List<ProductModel> searchProducts(String keyword) {
         String like = "%" + keyword + "%";
         return query("SELECT * FROM tblproduct WHERE product_code LIKE ? OR product_name LIKE ? OR unit LIKE ? "
@@ -75,22 +73,18 @@ public class ProductDao {
         return count("SELECT COUNT(*) FROM tblproduct");
     }
 
-    /** True if another product (not excludeId) already has this name, ignoring case. */
     public boolean nameExists(String name, int excludeId) {
         return count("SELECT COUNT(*) FROM tblproduct WHERE LOWER(product_name) = LOWER(?) AND id <> ?", name, excludeId) > 0;
     }
 
-    /** How many order lines use this product (such a product can't be deleted). */
     public int countUsage(String productCode) {
         return count("SELECT COUNT(*) FROM tblsales_order_item WHERE product_code = ?", productCode);
     }
 
-    /** Next code in the P-0001, P-0002, ... sequence, or null on error. */
     public String generateNextCode() {
         return DocNumbers.next(dataSource, "tblproduct", "product_code", "P");
     }
 
-    /** Current stock of a product, or -1 when it can't be read. */
     public int getStock(String productCode) {
         String sql = "SELECT stock_qty FROM tblproduct WHERE product_code = ?";
         try (Connection conn = dataSource.getConnection();

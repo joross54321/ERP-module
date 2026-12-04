@@ -26,7 +26,6 @@ public class SalesOrderDao {
           + "JOIN tblcustomer c ON c.customer_code = o.customer_code "
           + "JOIN tblemployee e ON e.ID = o.employee_id ";
 
-    /** Empty keyword = all orders; otherwise matches order no, customer code/name or status. */
     public List<SalesOrderModel> getOrders(String keyword) {
         String sql = SELECT + "WHERE ? = '' OR o.order_no LIKE ? OR o.customer_code LIKE ? "
                    + "OR c.customer_name LIKE ? OR o.status LIKE ? ORDER BY o.id DESC";
@@ -34,7 +33,6 @@ public class SalesOrderDao {
         return query(sql, keyword, like, like, like, keyword + "%");
     }
 
-    /** Confirmed orders that are not invoiced yet (for the Sales Invoice screen). */
     public List<SalesOrderModel> getOrdersReadyForInvoice() {
         return query(SELECT + "WHERE o.status = 'Confirmed' ORDER BY o.id");
     }
@@ -55,7 +53,6 @@ public class SalesOrderDao {
         return DocNumbers.next(dataSource, "tblsales_order", "order_no", "SO");
     }
 
-    /** Saves the order and its items in ONE transaction; returns the new id, or 0 on failure. */
     public int addOrder(SalesOrderModel o) {
         String sql = "INSERT INTO tblsales_order (order_no, customer_code, payment_mode, employee_id, order_date, "
                    + "required_date, status, total_amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -89,7 +86,6 @@ public class SalesOrderDao {
         }
     }
 
-    /** Cancels a Confirmed order (not invoiced yet). */
     public boolean cancelOrder(int id) {
         String sql = "UPDATE tblsales_order SET status = 'Cancelled' WHERE id = ? AND status = 'Confirmed'";
         try (Connection conn = dataSource.getConnection();

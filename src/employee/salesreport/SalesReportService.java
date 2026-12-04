@@ -8,13 +8,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Service layer for Sales Reports: picks the report, checks the period, formats the rows and totals.
- *
- *   SalesReportScreen (UI) -> SalesReport (controller) -> SalesReportService -> SalesReportDao -> Database
- *
- * Reads what the other sub-modules recorded: Sales Invoices (sales) and Payments (collections).
- */
 public class SalesReportService {
 
     public static final String DAILY = "Daily Sales";
@@ -24,7 +17,6 @@ public class SalesReportService {
     public static final String BY_MODE = "Collections by Payment Type";
     public static final List<String> TYPES = Arrays.asList(DAILY, MONTHLY, BY_CUSTOMER, BY_PRODUCT, BY_MODE);
 
-    // Business rule: a report covers at most about two years
     public static final int MAX_PERIOD_DAYS = 731;
 
     private final SalesReportDao dao;
@@ -33,7 +25,6 @@ public class SalesReportService {
         this.dao = dao;
     }
 
-    /** Default period: the first day of this month until today. */
     public LocalDate defaultFrom() { return LocalDate.now().withDayOfMonth(1); }
     public LocalDate defaultTo() { return LocalDate.now(); }
 

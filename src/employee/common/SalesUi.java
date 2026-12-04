@@ -12,15 +12,10 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Shared look and small helpers for the sales screens (the screens themselves are
- * NetBeans JFrame Forms; this only holds what the Design view can't set).
- */
 public final class SalesUi {
 
     private SalesUi() { }
 
-    // ===== Sidebar menu, in display order =====
     public static final String CUSTOMERS = "Customers";
     public static final String PRODUCTS = "Products";
     public static final String ORDERS = "Sales Orders";
@@ -34,22 +29,18 @@ public final class SalesUi {
     public static final Color MUTED = new Color(120, 128, 140);
     public static final Font BOLD = new Font("Segoe UI", Font.BOLD, 12);
 
-    // ---------- Sidebar ----------
-    /** The menu labels of a screen, passed in MENU order. */
     public static Map<String, JLabel> menuMap(JLabel... labelsInMenuOrder) {
         Map<String, JLabel> map = new LinkedHashMap<>();
         for (int i = 0; i < MENU.length && i < labelsInMenuOrder.length; i++) map.put(MENU[i], labelsInMenuOrder[i]);
         return map;
     }
 
-    /** Clicking any menu item other than the current screen passes its name to the listener. */
     public static void wireMenu(Map<String, JLabel> menu, String current, Consumer<String> listener) {
         menu.forEach((name, label) -> {
             if (!name.equals(current)) onClick(label, () -> listener.accept(name));
         });
     }
 
-    /** A sidebar menu label made in code (used by CustomerManagementScreen for the newer modules). */
     public static JLabel menuLabel(String text, boolean active) {
         JLabel l = new JLabel("  " + text);
         l.setFont(BOLD);
@@ -67,8 +58,6 @@ public final class SalesUi {
         });
     }
 
-    // ---------- Tables ----------
-    /** Single selection, fixed columns, bold centered header, all text centered. */
     public static void setupTable(JTable t) {
         t.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         t.getTableHeader().setReorderingAllowed(false);
@@ -76,7 +65,6 @@ public final class SalesUi {
         centerTable(t);
     }
 
-    /** Centers every text column and the header; Boolean columns keep their checkbox. */
     public static void centerTable(JTable t) {
         t.setShowGrid(true);
         t.setShowHorizontalLines(true);
@@ -109,7 +97,6 @@ public final class SalesUi {
         t.getTableHeader().setBorder(null);
     }
 
-    /** A read-only table made in code (line items, reports). */
     public static JTable readOnlyTable(String... columns) {
         JTable t = new JTable(new DefaultTableModel(columns, 0) {
             @Override public boolean isCellEditable(int row, int col) { return false; }
@@ -137,7 +124,6 @@ public final class SalesUi {
         });
     }
 
-    // ---------- Inputs ----------
     public static void onTyping(JTextField field, Runnable r) {
         field.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { r.run(); }
@@ -146,7 +132,6 @@ public final class SalesUi {
         });
     }
 
-    /** Puts a combo's items back, keeping nothing selected. */
     public static <T> void fillCombo(JComboBox<T> combo, List<T> items) {
         DefaultComboBoxModel<T> m = new DefaultComboBoxModel<>();
         for (T item : items) m.addElement(item);
@@ -154,7 +139,6 @@ public final class SalesUi {
         combo.setSelectedIndex(-1);
     }
 
-    /** Selects the Option whose id (when id > 0) or code matches. */
     public static void selectOption(JComboBox<Option> combo, int id, String code) {
         for (int i = 0; i < combo.getItemCount(); i++) {
             Option o = combo.getItemAt(i);
@@ -166,12 +150,10 @@ public final class SalesUi {
         combo.setSelectedIndex(-1);
     }
 
-    /** Shows a single fixed choice (an existing document's order or invoice). */
     public static void showFixedOption(JComboBox<Option> combo, Option option) {
         combo.setModel(new DefaultComboBoxModel<>(new Option[]{option}));
     }
 
-    // ---------- Code-built pieces (LineItemsPanel, ReportDialog) ----------
     public static JButton button(String text) {
         JButton b = new JButton(text);
         b.setFont(BOLD);

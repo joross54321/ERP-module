@@ -14,31 +14,19 @@ import java.util.Map;
 import java.util.function.Consumer;
 import javax.swing.JLabel;
 
-/**
- * Payment / Collection screen (NetBeans JFrame Form):
- *   top-left  : Payments (official receipts) table + search
- *   top-right : Payment Detail form (OR No, invoice, payment type, amount) + buttons
- *   bottom    : all payments of the selected invoice (one invoice, many payments)
- *
- * Only shows data and raises events; Payment.java (controller) does the work.
- * Layout, texts, fonts, colors and borders are edited in the Design view (PaymentScreen.form).
- */
 public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
     private static final String AUTO = "(auto-generated)";
 
-    // ===== Data shown on the screen (NO database / NO DAO here) =====
     private List<PaymentModel> shown = new ArrayList<>();
     private Map<String, JLabel> menu;
-    private int paymentId; // 0 = new payment
+    private int paymentId;
 
-    /** Creates new form PaymentScreen. The buttons are handled by Payment.java. */
     public PaymentScreen() {
         initComponents();
         initCustom();
     }
 
-    /** Details the Design view can't set: table behaviour, column widths, alignment, window size. */
     private void initCustom() {
         menu = SalesUi.menuMap(lblMenuCustomers, lblMenuProducts, lblMenuOrders,
                 lblMenuPayments, lblMenuInvoices, lblMenuReports);
@@ -56,7 +44,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -136,7 +124,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.setOpaque(false);
         sidebarTop.setLayout(new java.awt.GridLayout(0, 1, 0, 6));
 
-        lblApp.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblApp.setFont(new java.awt.Font("Segoe UI", 1, 20));
         lblApp.setForeground(new java.awt.Color(255, 255, 255));
         lblApp.setText("ERP System");
         sidebarTop.add(lblApp);
@@ -147,7 +135,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.add(lblSpacer);
 
         lblMenuCustomers.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuCustomers.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuCustomers.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuCustomers.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuCustomers.setText("  Customers");
         lblMenuCustomers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -155,7 +143,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.add(lblMenuCustomers);
 
         lblMenuProducts.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuProducts.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuProducts.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuProducts.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuProducts.setText("  Products");
         lblMenuProducts.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -163,7 +151,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.add(lblMenuProducts);
 
         lblMenuOrders.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuOrders.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuOrders.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuOrders.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuOrders.setText("  Sales Orders");
         lblMenuOrders.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -171,7 +159,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.add(lblMenuOrders);
 
         lblMenuInvoices.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuInvoices.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuInvoices.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuInvoices.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuInvoices.setText("  Sales Invoices");
         lblMenuInvoices.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -179,7 +167,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.add(lblMenuPayments);
 
         lblMenuPayments.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuPayments.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuPayments.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuPayments.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuPayments.setText("  Payments");
         lblMenuPayments.setOpaque(true);
@@ -187,7 +175,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         sidebarTop.add(lblMenuInvoices);
 
         lblMenuReports.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuReports.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuReports.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuReports.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuReports.setText("  Sales Reports");
         lblMenuReports.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -196,7 +184,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
         sidebar.add(sidebarTop, java.awt.BorderLayout.NORTH);
 
-        lblLogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblLogout.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblLogout.setForeground(new java.awt.Color(255, 255, 255));
         lblLogout.setText("Logout");
         lblLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -215,7 +203,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         titles.setOpaque(false);
         titles.setLayout(new java.awt.GridLayout(2, 1));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20));
         lblTitle.setForeground(new java.awt.Color(0, 51, 102));
         lblTitle.setText("Payments");
         titles.add(lblTitle);
@@ -227,7 +215,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         header.add(titles, java.awt.BorderLayout.WEST);
 
         lblTotal.setBackground(new java.awt.Color(255, 255, 255));
-        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14));
         lblTotal.setForeground(new java.awt.Color(0, 51, 102));
         lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotal.setText("Collected: 0.00");
@@ -245,20 +233,20 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         topRow.setLayout(new java.awt.BorderLayout(12, 0));
 
         listPanel.setBackground(new java.awt.Color(255, 255, 255));
-        listPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payments", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        listPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payments", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         listPanel.setLayout(new java.awt.BorderLayout(8, 8));
 
         searchBar.setOpaque(false);
         searchBar.setLayout(new java.awt.BorderLayout(8, 0));
 
-        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblSearch.setText("Search:");
         searchBar.add(lblSearch, java.awt.BorderLayout.WEST);
 
         txtSearch.setToolTipText("Search by OR no, invoice no, customer, payment type, reference or status");
         searchBar.add(txtSearch, java.awt.BorderLayout.CENTER);
 
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnSearch.setForeground(new java.awt.Color(0, 51, 102));
         btnSearch.setText("Search");
         btnSearch.setFocusPainted(false);
@@ -291,7 +279,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         topRow.add(listPanel, java.awt.BorderLayout.CENTER);
 
         detailPanel.setBackground(new java.awt.Color(255, 255, 255));
-        detailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payment Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        detailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payment Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         detailPanel.setLayout(new java.awt.BorderLayout(8, 8));
         detailPanel.setPreferredSize(new java.awt.Dimension(340, 0));
         detailPanel.setMinimumSize(new java.awt.Dimension(320, 0));
@@ -299,7 +287,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         detailForm.setOpaque(false);
         detailForm.setLayout(new java.awt.GridBagLayout());
 
-        lblNo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblNo.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblNo.setText("OR No:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -318,7 +306,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtNo, gridBagConstraints);
 
-        lblInvoice.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblInvoice.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblInvoice.setText("SIN:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -334,7 +322,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(cboInvoice, gridBagConstraints);
 
-        lblCustomer.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCustomer.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblCustomer.setText("Customer:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -353,7 +341,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtCustomer, gridBagConstraints);
 
-        lblInvoiceDate.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblInvoiceDate.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblInvoiceDate.setText("Invoice Date:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -372,7 +360,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtInvoiceDate, gridBagConstraints);
 
-        lblPaymentType.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblPaymentType.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblPaymentType.setText("Payment Type:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -392,7 +380,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtPaymentType, gridBagConstraints);
 
-        lblInvoiceTotal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblInvoiceTotal.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblInvoiceTotal.setText("Amount Due:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -411,7 +399,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtInvoiceTotal, gridBagConstraints);
 
-        lblBalance.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblBalance.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblBalance.setText("Balance Due:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -430,7 +418,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtBalance, gridBagConstraints);
 
-        lblDate.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblDate.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblDate.setText("Payment Date:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -448,7 +436,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtDate, gridBagConstraints);
 
-        lblMode.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMode.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMode.setText("Mode of Payment:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -464,7 +452,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(cboMode, gridBagConstraints);
 
-        lblReference.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblReference.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblReference.setText("Reference No:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -482,7 +470,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtReference, gridBagConstraints);
 
-        lblAmount.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblAmount.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblAmount.setText("Amount:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -500,7 +488,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtAmount, gridBagConstraints);
 
-        lblEmployee.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblEmployee.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblEmployee.setText("Received By:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -516,7 +504,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(cboEmployee, gridBagConstraints);
 
-        lblStatus.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblStatus.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblStatus.setText("Status:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -535,7 +523,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtStatus, gridBagConstraints);
 
-        lblRemarks.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblRemarks.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblRemarks.setText("Remarks:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -556,24 +544,23 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         detailButtons.setOpaque(false);
         detailButtons.setLayout(new java.awt.GridLayout(0, 3, 6, 6));
 
-        btnPost.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPost.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnPost.setForeground(new java.awt.Color(0, 51, 102));
         btnPost.setText("Post Payment");
         btnPost.setFocusPainted(false);
         detailButtons.add(btnPost);
 
-        btnVoid.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnVoid.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnVoid.setForeground(new java.awt.Color(0, 51, 102));
         btnVoid.setText("Void Payment");
         btnVoid.setFocusPainted(false);
         detailButtons.add(btnVoid);
 
-        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnClear.setForeground(new java.awt.Color(0, 51, 102));
         btnClear.setText("New / Clear");
         btnClear.setFocusPainted(false);
         detailButtons.add(btnClear);
-
 
         detailPanel.add(detailButtons, java.awt.BorderLayout.SOUTH);
 
@@ -582,7 +569,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         body.add(topRow, java.awt.BorderLayout.CENTER);
 
         historyPanel.setBackground(new java.awt.Color(255, 255, 255));
-        historyPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payments of the Selected Invoice", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        historyPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Payments of the Selected Invoice", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         historyPanel.setPreferredSize(new java.awt.Dimension(0, 200));
         historyPanel.setLayout(new java.awt.BorderLayout(8, 8));
 
@@ -616,14 +603,12 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
 
         pack();
         setLocationRelativeTo(null);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    // ---------- Data in ----------
     public void setInvoices(List<Option> invoices) { SalesUi.fillCombo(cboInvoice, invoices); }
     public void setModes(List<String> modes) { SalesUi.fillCombo(cboMode, modes); }
     public void setEmployees(List<Option> employees) { SalesUi.fillCombo(cboEmployee, employees); }
 
-    /** True when the Mode of Payment list already offers this mode. */
     public boolean hasMode(String mode) {
         for (int i = 0; i < cboMode.getItemCount(); i++) {
             if (mode.equals(cboMode.getItemAt(i))) return true;
@@ -644,7 +629,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         lblTotal.setText("Collected: " + Fmt.money(collected));
     }
 
-    /** The bottom table: every payment of the invoice in the form. */
     public void showInvoicePayments(String invoiceNo, List<PaymentModel> payments) {
         List<Object[]> rows = new ArrayList<>();
         for (PaymentModel p : payments) {
@@ -658,7 +642,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         historyPanel.repaint();
     }
 
-    /** Customer, invoice date, payment type, invoice total and balance of the picked invoice. */
     public void setInvoiceInfo(String customer, String invoiceDate, String paymentType,
                                BigDecimal amountDue, BigDecimal balance) {
         txtCustomer.setText(customer);
@@ -678,7 +661,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         setInvoiceInfo(p.getCustomerCode() + " - " + p.getCustomerName(), invoiceDate, paymentType,
                 amountDue, invoiceBalance);
         txtDate.setText(Fmt.date(p.getPaymentDate()));
-        // Older receipts may hold a mode that is no longer offered (e.g. GCash, Check): show it, don't blank it.
+
         if (p.getPaymentMode() != null && !hasMode(p.getPaymentMode())) {
             cboMode.addItem(p.getPaymentMode());
         }
@@ -717,7 +700,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         btnPost.setEnabled(editable);
     }
 
-    // ---------- Data out ----------
     public int getPaymentId() { return paymentId; }
     public Option getSelectedInvoiceOption() { return (Option) cboInvoice.getSelectedItem(); }
     public String getMode() { return (String) cboMode.getSelectedItem(); }
@@ -739,7 +721,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         }
     }
 
-    // ---------- Events (handled by the controller) ----------
     public void addPostListener(ActionListener l) { btnPost.addActionListener(l); }
     public void addVoidListener(ActionListener l) { btnVoid.addActionListener(l); }
     public void addClearListener(ActionListener l) { btnClear.addActionListener(l); }
@@ -757,7 +738,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     @Override
     public void addLogoutListener(Runnable r) { SalesUi.onClick(lblLogout, r); }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel body;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnPost;
@@ -822,5 +802,5 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     private javax.swing.JTextField txtRemarks;
     private javax.swing.JTextField txtSearch;
     private javax.swing.JTextField txtStatus;
-    // End of variables declaration//GEN-END:variables
+
 }

@@ -22,12 +22,10 @@ public class PaymentDao {
           + "JOIN tblcustomer c ON c.customer_code = o.customer_code "
           + "JOIN tblemployee e ON e.id = p.employee_id ";
 
-    // What has been settled on invoice i: its posted payments
     private static final String SETTLED =
             "COALESCE((SELECT SUM(x.amount) FROM tblsales_payment x "
           + "WHERE x.invoice_id = i.id AND x.status = 'Posted'), 0)";
 
-    /** Empty keyword = all payments; otherwise matches OR no, invoice no, customer, type, reference or status. */
     public List<PaymentModel> getPayments(String keyword) {
         String like = "%" + keyword + "%";
         return query(SELECT + "WHERE ? = '' OR p.payment_no LIKE ? OR i.invoice_no LIKE ? OR c.customer_name LIKE ? "
@@ -35,7 +33,6 @@ public class PaymentDao {
                 keyword, like, like, like, like, like, keyword + "%");
     }
 
-    /** All payments of one invoice (the "many" side), oldest first. */
     public List<PaymentModel> getPaymentsByInvoice(int invoiceId) {
         return query(SELECT + "WHERE p.invoice_id = ? ORDER BY p.payment_date, p.id", invoiceId);
     }
@@ -45,17 +42,10 @@ public class PaymentDao {
         return list.isEmpty() ? null : list.get(0);
     }
 
-    /** Official receipt numbers: OR-0001, OR-0002, ... */
     public String generateNextNo() {
         return DocNumbers.next(dataSource, "tblsales_payment", "payment_no", "OR");
     }
 
-    /**
-     * In ONE transaction: locks the invoice, works out its balance, saves the amount applied to it,
-     * and sets the invoice to Partially Paid or Paid. Anything above the balance is change: it is
-     * returned to the caller and given back to the customer, not stored.
-     * Returns the new id and change, or null if the invoice is no longer open.
-     */
     public PaymentResult postPayment(PaymentModel p) {
         String lock = "SELECT i.total_amount - " + SETTLED + ", i.status "
                     + "FROM tblsales_invoice i WHERE i.id = ? FOR UPDATE";
@@ -112,11 +102,6 @@ public class PaymentDao {
         }
     }
 
-    /**
-     * In ONE transaction: Posted -> Void (e.g. a bounced check or a wrong entry).
-     * The invoice goes back to Unpaid / Partially Paid.
-     * Returns null on success, or the reason it could not be voided.
-     */
     public String voidPayment(int paymentId) {
         String find = "SELECT p.invoice_id FROM tblsales_payment p "
                     + "WHERE p.id = ? AND p.status = 'Posted' FOR UPDATE";

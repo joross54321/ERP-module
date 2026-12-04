@@ -11,30 +11,19 @@ import java.util.Map;
 import java.util.function.Consumer;
 import javax.swing.JLabel;
 
-/**
- * Product Registry screen (NetBeans JFrame Form):
- *   left  : Products table + search
- *   right : Product Detail form + buttons
- *
- * Only shows data and raises events; Product.java (controller) does the work.
- * Layout, texts, fonts, colors and borders are edited in the Design view (ProductManagementScreen.form).
- */
 public class ProductManagementScreen extends javax.swing.JFrame implements SalesScreen {
 
     private static final String AUTO = "(auto-generated)";
 
-    // ===== Data shown on the screen (NO database / NO DAO here) =====
     private List<ProductModel> shown = new ArrayList<>();
     private Map<String, JLabel> menu;
-    private int productId; // 0 = new product
+    private int productId;
 
-    /** Creates new form ProductManagementScreen. The buttons are handled by Product.java. */
     public ProductManagementScreen() {
         initComponents();
         initCustom();
     }
 
-    /** Details the Design view can't set: table behaviour, column widths, window size. */
     private void initCustom() {
         menu = SalesUi.menuMap(lblMenuCustomers, lblMenuProducts, lblMenuOrders,
                 lblMenuPayments, lblMenuInvoices, lblMenuReports);
@@ -46,7 +35,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -105,7 +94,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         sidebar.setLayout(new java.awt.BorderLayout());
         sidebarTop.setOpaque(false);
         sidebarTop.setLayout(new java.awt.GridLayout(0, 1, 0, 6));
-        lblApp.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblApp.setFont(new java.awt.Font("Segoe UI", 1, 20));
         lblApp.setForeground(new java.awt.Color(255, 255, 255));
         lblApp.setText("ERP System");
         sidebarTop.add(lblApp);
@@ -114,42 +103,42 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         sidebarTop.add(lblModule);
         sidebarTop.add(lblSpacer);
         lblMenuCustomers.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuCustomers.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuCustomers.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuCustomers.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuCustomers.setText("  Customers");
         lblMenuCustomers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblMenuCustomers.setPreferredSize(new java.awt.Dimension(138, 30));
         sidebarTop.add(lblMenuCustomers);
         lblMenuProducts.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuProducts.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuProducts.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuProducts.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuProducts.setText("  Products");
         lblMenuProducts.setOpaque(true);
         lblMenuProducts.setPreferredSize(new java.awt.Dimension(138, 30));
         sidebarTop.add(lblMenuProducts);
         lblMenuOrders.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuOrders.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuOrders.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuOrders.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuOrders.setText("  Sales Orders");
         lblMenuOrders.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblMenuOrders.setPreferredSize(new java.awt.Dimension(138, 30));
         sidebarTop.add(lblMenuOrders);
         lblMenuInvoices.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuInvoices.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuInvoices.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuInvoices.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuInvoices.setText("  Sales Invoices");
         lblMenuInvoices.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblMenuInvoices.setPreferredSize(new java.awt.Dimension(138, 30));
         sidebarTop.add(lblMenuPayments);
         lblMenuPayments.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuPayments.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuPayments.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuPayments.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuPayments.setText("  Payments");
         lblMenuPayments.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblMenuPayments.setPreferredSize(new java.awt.Dimension(138, 30));
         sidebarTop.add(lblMenuInvoices);
         lblMenuReports.setBackground(new java.awt.Color(123, 136, 191));
-        lblMenuReports.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMenuReports.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblMenuReports.setForeground(new java.awt.Color(255, 255, 255));
         lblMenuReports.setText("  Sales Reports");
         lblMenuReports.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -157,7 +146,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         sidebarTop.add(lblMenuReports);
         sidebar.add(sidebarTop, java.awt.BorderLayout.NORTH);
 
-        lblLogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblLogout.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblLogout.setForeground(new java.awt.Color(255, 255, 255));
         lblLogout.setText("Logout");
         lblLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -172,7 +161,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         header.setLayout(new java.awt.BorderLayout());
         titles.setOpaque(false);
         titles.setLayout(new java.awt.GridLayout(2, 1));
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 20));
         lblTitle.setForeground(new java.awt.Color(0, 51, 102));
         lblTitle.setText("Products");
         titles.add(lblTitle);
@@ -182,7 +171,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         header.add(titles, java.awt.BorderLayout.WEST);
 
         lblTotal.setBackground(new java.awt.Color(255, 255, 255));
-        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTotal.setFont(new java.awt.Font("Segoe UI", 1, 14));
         lblTotal.setForeground(new java.awt.Color(0, 51, 102));
         lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotal.setText("Total Products: 0");
@@ -195,16 +184,16 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         body.setOpaque(false);
         body.setLayout(new java.awt.GridBagLayout());
         listPanel.setBackground(new java.awt.Color(255, 255, 255));
-        listPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Products", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        listPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Products", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         listPanel.setLayout(new java.awt.BorderLayout(8, 8));
         searchBar.setOpaque(false);
         searchBar.setLayout(new java.awt.BorderLayout(8, 0));
-        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblSearch.setText("Search:");
         searchBar.add(lblSearch, java.awt.BorderLayout.WEST);
         txtSearch.setToolTipText("Search by code, name or unit");
         searchBar.add(txtSearch, java.awt.BorderLayout.CENTER);
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnSearch.setForeground(new java.awt.Color(0, 51, 102));
         btnSearch.setText("Search");
         btnSearch.setFocusPainted(false);
@@ -242,7 +231,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         body.add(listPanel, gridBagConstraints);
 
         detailPanel.setBackground(new java.awt.Color(255, 255, 255));
-        detailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Product Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102))); // NOI18N
+        detailPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Product Detail", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(0, 51, 102)));
         detailPanel.setLayout(new java.awt.BorderLayout(8, 8));
         detailPanel.setPreferredSize(new java.awt.Dimension(340, 0));
         detailPanel.setMinimumSize(new java.awt.Dimension(320, 0));
@@ -250,7 +239,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         detailTop.setLayout(new java.awt.BorderLayout(0, 12));
         detailForm.setOpaque(false);
         detailForm.setLayout(new java.awt.GridBagLayout());
-        lblCode.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCode.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblCode.setText("Product Code:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -267,7 +256,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtCode, gridBagConstraints);
-        lblName.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblName.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblName.setText("Product Name: *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -282,7 +271,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtName, gridBagConstraints);
-        lblUnit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblUnit.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblUnit.setText("Unit: *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -297,7 +286,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(cboUnit, gridBagConstraints);
-        lblPrice.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblPrice.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblPrice.setText("Unit Price: *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -313,7 +302,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtPrice, gridBagConstraints);
-        lblStock.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblStock.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblStock.setText("Stock Qty:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -329,7 +318,7 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtStock, gridBagConstraints);
-        lblHint.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
+        lblHint.setFont(new java.awt.Font("Segoe UI", 2, 11));
         lblHint.setForeground(new java.awt.Color(120, 128, 140));
         lblHint.setText("Price changes don't affect existing quotations and orders.");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -343,22 +332,22 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
 
         detailButtons.setOpaque(false);
         detailButtons.setLayout(new java.awt.GridLayout(0, 2, 6, 6));
-        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnSave.setForeground(new java.awt.Color(0, 51, 102));
         btnSave.setText("Save New");
         btnSave.setFocusPainted(false);
         detailButtons.add(btnSave);
-        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnUpdate.setForeground(new java.awt.Color(0, 51, 102));
         btnUpdate.setText("Update");
         btnUpdate.setFocusPainted(false);
         detailButtons.add(btnUpdate);
-        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnDelete.setForeground(new java.awt.Color(0, 51, 102));
         btnDelete.setText("Delete");
         btnDelete.setFocusPainted(false);
         detailButtons.add(btnDelete);
-        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnClear.setForeground(new java.awt.Color(0, 51, 102));
         btnClear.setText("Clear");
         btnClear.setFocusPainted(false);
@@ -381,9 +370,8 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
 
         pack();
         setLocationRelativeTo(null);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    // ---------- Data in ----------
     public void setUnits(List<String> units) { SalesUi.fillCombo(cboUnit, units); }
 
     public void showProducts(List<ProductModel> list) {
@@ -418,7 +406,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         txtName.requestFocusInWindow();
     }
 
-    // ---------- Data out ----------
     public int getProductId() { return productId; }
     public String getProductCode() { return productId == 0 ? null : txtCode.getText(); }
     public String getProductName() { return txtName.getText().trim(); }
@@ -438,7 +425,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
         }
     }
 
-    // ---------- Events (handled by the controller) ----------
     public void addSaveListener(ActionListener l) { btnSave.addActionListener(l); }
     public void addUpdateListener(ActionListener l) { btnUpdate.addActionListener(l); }
     public void addDeleteListener(ActionListener l) { btnDelete.addActionListener(l); }
@@ -456,7 +442,6 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
     @Override
     public void addLogoutListener(Runnable r) { SalesUi.onClick(lblLogout, r); }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel body;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnDelete;
@@ -502,5 +487,5 @@ public class ProductManagementScreen extends javax.swing.JFrame implements Sales
     private javax.swing.JTextField txtPrice;
     private javax.swing.JTextField txtSearch;
     private javax.swing.JTextField txtStock;
-    // End of variables declaration//GEN-END:variables
+
 }

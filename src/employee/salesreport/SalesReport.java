@@ -6,11 +6,6 @@ import employee.common.SalesNavigator;
 import com.zaxxer.hikari.HikariDataSource;
 import java.time.LocalDate;
 
-/**
- * SalesReport - the Main Controller Class of the Sales Reports screen.
- *
- *   SalesReportScreen (UI) -> SalesReport (controller) -> SalesReportService -> SalesReportDao -> Database
- */
 public class SalesReport {
 
     private final SalesReportScreen view;
@@ -28,7 +23,7 @@ public class SalesReport {
         view.addPrintListener(e -> view.printReport());
         SalesNavigator.wire(view, ds);
 
-        generate(); // this month's daily sales on opening
+        generate();
     }
 
     private void generate() {

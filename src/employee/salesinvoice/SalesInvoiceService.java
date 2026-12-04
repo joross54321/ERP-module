@@ -13,25 +13,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Service layer for sales invoices: all validation and business rules live here.
- *
- *   SalesInvoiceScreen (UI) -> SalesInvoice (controller) -> SalesInvoiceService -> SalesInvoiceDao -> Database
- *
- * Input: a Confirmed sales order. Output: an invoice settled in the Payments module
- * (Unpaid -> Partially Paid -> Paid). Creating the invoice takes the items out of stock.
- */
 public class SalesInvoiceService {
 
-    public static final String DRAFT = "Draft";                   // saved but not yet official
+    public static final String DRAFT = "Draft";
     public static final String UNPAID = "Unpaid";
-    public static final String PARTIALLY_PAID = "Partially Paid"; // set by Payments
-    public static final String PAID = "Paid";                     // set by Payments
+    public static final String PARTIALLY_PAID = "Partially Paid";
+    public static final String PAID = "Paid";
     public static final String VOID = "Void";
 
-    // Business rules: prices are VAT-exclusive; 12% VAT is added on the invoice
     public static final BigDecimal VAT_RATE = new BigDecimal("0.12");
-    // Credit orders get terms; Cash and Bank Transfer orders are due on the invoice date
+
     public static final List<Integer> CREDIT_TERMS = Arrays.asList(15, 30, 60);
     public static final int DEFAULT_TERMS = 30;
 
@@ -45,7 +36,6 @@ public class SalesInvoiceService {
         this.registry = registry;
     }
 
-    /** Payment terms for the combo: id = number of days. 0 is used for Cash / Bank Transfer orders. */
     public List<Option> getTerms() {
         List<Option> list = new ArrayList<>();
         list.add(new Option(0, "0", "Due on invoice date (Cash / Bank Transfer)"));
@@ -53,7 +43,6 @@ public class SalesInvoiceService {
         return list;
     }
 
-    /** Confirmed orders not yet invoiced (the input of this module). */
     public List<Option> getOrdersToInvoice() {
         List<Option> list = new ArrayList<>();
         for (SalesOrderModel o : orderDao.getOrdersReadyForInvoice()) {
@@ -64,7 +53,6 @@ public class SalesInvoiceService {
 
     public SalesOrderModel getOrder(int orderId) { return orderDao.getOrder(orderId); }
 
-    /** Employees for the "Processed By" picker. */
     public List<Option> getEmployees() { return registry.getEmployees(); }
 
     public List<Object[]> getInvoiceTrack(int invoiceId) { return dao.getInvoiceTrack(invoiceId); }
@@ -75,13 +63,11 @@ public class SalesInvoiceService {
 
     public List<Object[]> getCustomerBalanceReport() { return dao.getCustomerBalances(); }
 
-    /** {subtotal, VAT, total} for a VAT-exclusive subtotal. */
     public BigDecimal[] computeAmounts(BigDecimal subtotal) {
         BigDecimal vat = subtotal.multiply(VAT_RATE).setScale(2, RoundingMode.HALF_UP);
         return new BigDecimal[]{subtotal, vat, subtotal.add(vat)};
     }
 
-    /** Credit orders use the chosen terms; Cash and Bank Transfer are always due on the invoice date. */
     public int termsFor(SalesOrderModel o, Option chosen) {
         if (!o.isCredit()) return 0;
         if (chosen == null || !CREDIT_TERMS.contains(chosen.getId())) {
@@ -94,7 +80,6 @@ public class SalesInvoiceService {
         return invoiceDate.plusDays(termsDays);
     }
 
-    /** Bills a Confirmed order, takes its items out of stock, returns the new id. */
     public int createInvoice(Option orderOption, LocalDate invoiceDate, Option terms,
                              Option employee, String remarks) {
         if (orderOption == null) throw new IllegalArgumentException("Select a Confirmed sales order to invoice.");
@@ -115,7 +100,6 @@ public class SalesInvoiceService {
                     + "Finalize or cancel that draft first.");
         }
 
-        // Business rule: the goods leave the store when billed, so every item must still be in stock
         StringBuilder shortages = new StringBuilder();
         for (LineItemModel i : o.getItems()) {
             int stock = registry.getStock(i.getProductCode());
@@ -141,7 +125,6 @@ public class SalesInvoiceService {
         return id;
     }
 
-    /** Saves a Draft invoice. Stock is not deducted and the order stays Confirmed until Finalize. */
     public int createDraft(Option orderOption, LocalDate invoiceDate, Option terms,
                            Option employee, String remarks) {
         if (orderOption == null) throw new IllegalArgumentException("Select a Confirmed sales order to draft.");
@@ -173,7 +156,6 @@ public class SalesInvoiceService {
         return id;
     }
 
-    /** Turns a Draft into a real invoice: deducts stock, marks the order Invoiced, sets Unpaid. */
     public void finalizeDraft(SalesInvoiceModel inv) {
         if (!DRAFT.equals(inv.getStatus())) {
             throw new IllegalArgumentException("Only a Draft invoice can be finalized.");
@@ -197,14 +179,13 @@ public class SalesInvoiceService {
         }
     }
 
-    /** Cancels a wrong invoice: stock comes back, and the order can be invoiced again. */
     public void voidInvoice(SalesInvoiceModel inv) {
         if (VOID.equals(inv.getStatus())) throw new IllegalArgumentException("This invoice is already Void.");
         if (DRAFT.equals(inv.getStatus())) {
             if (!dao.voidDraft(inv.getId())) throw new IllegalStateException("Could not cancel the draft.");
             return;
         }
-        // Business rule: an invoice with payments can't be voided; void its payments first
+
         if (inv.getAmountPaid().signum() > 0) {
             throw new IllegalArgumentException("Invoice " + inv.getInvoiceNo() + " has payments.\n"
                     + "Void its payments first in the Payments screen.");

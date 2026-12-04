@@ -4,11 +4,6 @@ import employee.common.SalesNavigator;
 
 import com.zaxxer.hikari.HikariDataSource;
 
-/**
- * Product - the Main Controller Class of the Product registry screen.
- *
- *   ProductManagementScreen (UI) -> Product (controller) -> ProductService -> ProductDao -> Database
- */
 public class Product {
 
     private final ProductManagementScreen view;
@@ -66,7 +61,6 @@ public class Product {
         }
     }
 
-    // --- Controller helper methods ---
     private boolean run(Runnable action, String successMessage) {
         try {
             action.run();
@@ -94,7 +88,6 @@ public class Product {
         if (p != null) view.setFormData(p);
     }
 
-    /** Reads the form; bad numbers throw IllegalArgumentException, shown as a warning by run(). */
     private ProductModel readForm() {
         return new ProductModel(view.getProductId(), view.getProductCode(), view.getProductName(), view.getUnit(),
                 service.parsePrice(view.getPriceText()), service.parseStock(view.getStockText()));

@@ -1,9 +1,5 @@
 package employee.common;
 
-/**
- * One choice in a combo box picked from a registry (customer, employee, order, invoice...).
- * The combo shows the label; the code shows the record's id/code that gets saved.
- */
 public class Option {
     private final int id;
     private final String code;

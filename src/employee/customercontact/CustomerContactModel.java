@@ -1,12 +1,11 @@
 package employee.customercontact;
 
-/** One phone/email entry of a customer (child record of CustomerModel). */
 public class CustomerContactModel {
 
     public static final String[] TYPES = {"Mobile", "Office", "Home", "Other"};
 
     private int id;
-    private String customerCode; // the PARENT: foreign key -> tblcustomer.customer_code
+    private String customerCode;
     private String contactType;
     private String phone;
     private String email;

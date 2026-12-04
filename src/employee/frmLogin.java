@@ -16,8 +16,7 @@ public class frmLogin extends javax.swing.JFrame {
         initComponents();
         initCustom();
     }
-    
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+
     private void initComponents() {
 
         jLabel6 = new javax.swing.JLabel();
@@ -51,18 +50,18 @@ public class frmLogin extends javax.swing.JFrame {
         jLabel6.setOpaque(true);
         getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 80, 40, 50));
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14));
         jLabel2.setForeground(new java.awt.Color(102, 102, 102));
         jLabel2.setText("Username:");
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 40, -1, -1));
 
-        jLabel3.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Tahoma", 0, 14));
         jLabel3.setForeground(new java.awt.Color(102, 102, 102));
         jLabel3.setText("Password:");
         jLabel3.setToolTipText("");
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 100, -1, -1));
 
-        txtUsername.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtUsername.setFont(new java.awt.Font("Tahoma", 0, 18));
         txtUsername.setForeground(new java.awt.Color(102, 102, 102));
         txtUsername.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtUsername.addActionListener(new java.awt.event.ActionListener() {
@@ -93,7 +92,7 @@ public class frmLogin extends javax.swing.JFrame {
         });
         getContentPane().add(btnClose, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 180, 120, 40));
 
-        txtPassword.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtPassword.setFont(new java.awt.Font("Tahoma", 0, 18));
         txtPassword.setForeground(new java.awt.Color(102, 102, 102));
         txtPassword.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPassword.addActionListener(new java.awt.event.ActionListener() {
@@ -108,7 +107,7 @@ public class frmLogin extends javax.swing.JFrame {
         });
         getContentPane().add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 120, 270, -1));
 
-        jLabel7.setFont(new java.awt.Font("Roboto Cn", 0, 18)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Roboto Cn", 0, 18));
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("WELCOME");
@@ -135,7 +134,7 @@ public class frmLogin extends javax.swing.JFrame {
 
         pack();
         setLocationRelativeTo(null);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
     private static final Color NAVY = new Color(11, 45, 78);
     private static final Color ACCENT = new Color(10, 114, 162);
@@ -144,7 +143,6 @@ public class frmLogin extends javax.swing.JFrame {
     private static final Color BORDER = new Color(203, 213, 225);
     private static final Color PAGE_BG = new Color(244, 247, 251);
 
-    /** Replaces the old absolute layout with a clean split login card. */
     private void initCustom() {
         setTitle("ERP System - Login");
 
@@ -270,7 +268,6 @@ public class frmLogin extends javax.swing.JFrame {
         setSize(900, 600);
         setLocationRelativeTo(null);
 
-        // Enter signs in from either field; Esc exits.
         txtUsername.addActionListener(e -> btnOK.doClick());
         txtPassword.addActionListener(e -> btnOK.doClick());
         root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(
@@ -281,7 +278,6 @@ public class frmLogin extends javax.swing.JFrame {
             }
         });
 
-        // The frame is undecorated, so let the branded panel drag it.
         installDrag(brand);
         for (Component c : brand.getComponents()) installDrag(c);
 
@@ -370,7 +366,6 @@ public class frmLogin extends javax.swing.JFrame {
         component.addMouseMotionListener(adapter);
     }
 
-    /** Branded left panel with a soft gradient. */
     private static class BrandPanel extends JPanel {
         BrandPanel() {
             setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -393,46 +388,45 @@ public class frmLogin extends javax.swing.JFrame {
         }
     }
 
-    // A lightweight, immutable data carrier
     public record StudentRecord(int id, String name) {}
 
-    private void formMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseDragged
-        int x = evt.getXOnScreen();   //-8
-        int y = evt.getYOnScreen();  //-55
-        //this.setLocation(x - xMouse, y - yMouse);
-    }//GEN-LAST:event_formMouseDragged
+    private void formMouseDragged(java.awt.event.MouseEvent evt) {
+        int x = evt.getXOnScreen();
+        int y = evt.getYOnScreen();
 
-    private void formMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMousePressed
+    }
 
-    }//GEN-LAST:event_formMousePressed
+    private void formMousePressed(java.awt.event.MouseEvent evt) {
 
-    private void txtUsernameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtUsernameKeyPressed
+    }
+
+    private void txtUsernameKeyPressed(java.awt.event.KeyEvent evt) {
         keyPressed(evt);
-    }//GEN-LAST:event_txtUsernameKeyPressed
+    }
 
-    private void btnOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOKActionPerformed
+    private void btnOKActionPerformed(java.awt.event.ActionEvent evt) {
 
-    }//GEN-LAST:event_btnOKActionPerformed
-    
-    private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
+    }
+
+    private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {
         System.exit(0);
-    }//GEN-LAST:event_btnCloseActionPerformed
+    }
 
-    private void txtPasswordKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPasswordKeyPressed
+    private void txtPasswordKeyPressed(java.awt.event.KeyEvent evt) {
         keyPressed(evt);
-    }//GEN-LAST:event_txtPasswordKeyPressed
+    }
 
-    private void jLabel12MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel12MouseEntered
-        
-    }//GEN-LAST:event_jLabel12MouseEntered
+    private void jLabel12MouseEntered(java.awt.event.MouseEvent evt) {
 
-    private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtUsernameActionPerformed
+    }
 
-    private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtPasswordActionPerformed
+    private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {
+
+    }
+
+    private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {
+
+    }
 
     public static void main(String args[]) {
         try {
@@ -451,9 +445,7 @@ public class frmLogin extends javax.swing.JFrame {
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(frmLogin.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new frmLogin().setVisible(true);
@@ -461,7 +453,6 @@ public class frmLogin extends javax.swing.JFrame {
         });
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClose;
     public javax.swing.JButton btnOK;
     private javax.swing.JLabel jLabel12;
@@ -472,27 +463,25 @@ public class frmLogin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsername;
-    // End of variables declaration//GEN-END:variables
-    
+
         public void keyTyped(KeyEvent ke) {
         try{}catch(Exception e){}
     }
 
     public void keyPressed(KeyEvent ke) {
-        
+
     }
 
     public void keyReleased(KeyEvent ke) {
         try{}catch(Exception e){}
     }
-    
-    // Exposed getter APIs for the Controller
+
     public String getUsernameText() { return txtUsername.getText().trim(); }
     public String getPasswordText() { return new String(txtPassword.getPassword()); }
 
     public void addOkButtonListener(ActionListener listener) { btnOK.addActionListener(listener); }
     public void addCloseButtonListener(ActionListener listener) { btnClose.addActionListener(listener); }
-    
+
     public void resetAndFocusFields() {
         txtUsername.grabFocus();
         txtUsername.selectAll();

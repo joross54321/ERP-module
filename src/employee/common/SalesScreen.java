@@ -4,13 +4,8 @@ import java.awt.Component;
 import java.util.function.Consumer;
 import javax.swing.JOptionPane;
 
-/**
- * What every sales screen (JFrame Form) offers its controller besides its own fields:
- * the sidebar menu, Logout and the message boxes.
- */
 public interface SalesScreen {
 
-    /** Clicking another sidebar item passes its name (e.g. "Sales Orders") to the listener. */
     void addNavigationListener(Consumer<String> listener);
 
     void addLogoutListener(Runnable r);

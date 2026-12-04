@@ -3,12 +3,6 @@ package employee.salesinvoice;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * One sales invoice for a Confirmed sales order (tblsales_invoice).
- *
- *   Total Amount      = Subtotal + 12% VAT
- *   Balance           = Total Amount - payments received (one invoice, many payments)
- */
 public class SalesInvoiceModel {
     private final int id;
     private final String invoiceNo;
@@ -16,16 +10,16 @@ public class SalesInvoiceModel {
     private final String orderNo;
     private final String customerCode;
     private final String customerName;
-    private final String paymentMode;          // from the order: Cash, Credit, Bank Transfer
+    private final String paymentMode;
     private final LocalDate invoiceDate;
     private final int termsDays;
     private final LocalDate dueDate;
     private final BigDecimal subtotal;
     private final BigDecimal vatAmount;
     private final BigDecimal totalAmount;
-    private final BigDecimal amountPaid;       // Posted payments
+    private final BigDecimal amountPaid;
     private final String status;
-    private final int employeeId;              // who processed the invoice
+    private final int employeeId;
     private final String employeeName;
     private final String remarks;
 
@@ -73,17 +67,14 @@ public class SalesInvoiceModel {
     public String getEmployeeName() { return employeeName; }
     public String getRemarks() { return remarks; }
 
-    /** What the customer still owes on this invoice. */
     public BigDecimal getBalance() {
         return "Void".equals(status) ? BigDecimal.ZERO : totalAmount.subtract(amountPaid);
     }
 
-    /** Unpaid or Partially Paid and past its due date. */
     public boolean isOverdue(LocalDate today) {
         return ("Unpaid".equals(status) || "Partially Paid".equals(status)) && dueDate.isBefore(today);
     }
 
-    /** Status as shown on screen, e.g. "Unpaid (overdue)". */
     public String displayStatus(LocalDate today) {
         return isOverdue(today) ? status + " (overdue)" : status;
     }

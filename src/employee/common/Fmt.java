@@ -5,7 +5,6 @@ import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-/** Shared formatting/parsing for the sales screens (money and yyyy-MM-dd dates). */
 public final class Fmt {
 
     private Fmt() { }
@@ -18,7 +17,6 @@ public final class Fmt {
         return d == null ? "" : d.toString();
     }
 
-    /** Parses a yyyy-MM-dd text box; a bad date throws IllegalArgumentException naming the field. */
     public static LocalDate parseDate(String text, String fieldName) {
         String t = text == null ? "" : text.trim();
         if (t.isEmpty()) throw new IllegalArgumentException(fieldName + " is required (yyyy-MM-dd).");

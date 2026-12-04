@@ -18,3 +18,7 @@ Thumbs.db
 
 # Duplicate export archive (the SQL files themselves are committed)
 dbemployee_export_2026-11-30.zip
+
+# Python cache
+__pycache__/
+*.pyc

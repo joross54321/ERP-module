@@ -5,27 +5,19 @@ import employee.customercontact.CustomerContactModel;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * One customer (the PARENT record).
- *
- 
- */
 public class CustomerModel {
     private int id;
     private String customerCode;
     private String customerName;
 
-    // ===== Child records (the "many" side) =====
     private List<CustomerContactModel> contacts = new ArrayList<>();
     private List<CustomerAddressModel> addresses = new ArrayList<>();
 
-    // Read-only summary of the child records, shown in the customer list
-    private String defaultPhone;  // from the default row in tblcustomer_contact
+    private String defaultPhone;
     private String defaultEmail;
-    private int contactCount;     // rows in tblcustomer_contact
-    private int addressCount;     // rows in tblcustomer_address
+    private int contactCount;
+    private int addressCount;
 
-    /** Used when reading the form (no child summary yet). */
     public CustomerModel(int id, String customerCode, String customerName) {
         this(id, customerCode, customerName, null, null, 0, 0);
     }
@@ -49,17 +41,14 @@ public class CustomerModel {
     public int getContactCount() { return contactCount; }
     public int getAddressCount() { return addressCount; }
 
-    // ===== Child records: this customer's contacts and addresses =====
     public List<CustomerContactModel> getContacts() { return contacts; }
     public List<CustomerAddressModel> getAddresses() { return addresses; }
 
-    /** Replaces this customer's contacts with the ones loaded from the database. */
     public void setContacts(List<CustomerContactModel> contacts) {
         this.contacts = new ArrayList<>(contacts);
         this.contactCount = this.contacts.size();
     }
 
-    /** Replaces this customer's addresses with the ones loaded from the database. */
     public void setAddresses(List<CustomerAddressModel> addresses) {
         this.addresses = new ArrayList<>(addresses);
         this.addressCount = this.addresses.size();

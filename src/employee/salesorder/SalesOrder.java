@@ -11,22 +11,16 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * SalesOrder - the Main Controller Class of the Sales Order screen.
- *
- *   SalesOrderScreen (UI) -> SalesOrder (controller) -> SalesOrderService -> SalesOrderDao -> Database
- */
 public class SalesOrder {
 
     private final SalesOrderScreen view;
     private final SalesOrderService service;
-    private List<LineItemModel> items = new ArrayList<>(); // items of the order in the form
+    private List<LineItemModel> items = new ArrayList<>();
 
     public SalesOrder(SalesOrderScreen view, HikariDataSource ds) {
         this.view = view;
         this.service = new SalesOrderService(new SalesOrderDao(ds), new RegistryLookup(ds));
 
-        // Registry data: customers, employees and products are picked, never typed
         view.setCustomers(service.getCustomers());
         view.setEmployees(service.getEmployees());
         view.setPaymentModes(SalesOrderService.PAYMENT_MODES);
@@ -99,7 +93,6 @@ public class SalesOrder {
         view.getItemsPanel().showItems(items);
     }
 
-    // --- Controller helper methods ---
     private boolean run(Runnable action, String successMessage) {
         try {
             action.run();
@@ -120,12 +113,11 @@ public class SalesOrder {
     private void newOrder() {
         LocalDate today = LocalDate.now();
         view.clearForm(today, today.plusDays(SalesOrderService.DEFAULT_LEAD_DAYS));
-        view.getItemsPanel().setProducts(service.getProducts()); // fresh stock numbers
+        view.getItemsPanel().setProducts(service.getProducts());
         items = new ArrayList<>();
         view.getItemsPanel().showItems(items);
     }
 
-    /** Clicking an order fills the form and shows ITS items (the 1-to-many). */
     private void showSelectedOrder() {
         SalesOrderModel selected = view.getSelectedOrder();
         if (selected == null) return;

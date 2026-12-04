@@ -6,12 +6,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/** Generates document numbers like SQ-0001, SO-0001, DR-0001, SI-0001 (highest existing + 1). */
 public final class DocNumbers {
 
     private DocNumbers() { }
 
-    /** Returns the next number for the prefix, or null on a database error. */
     public static String next(HikariDataSource ds, String table, String column, String prefix) {
         String sql = "SELECT COALESCE(MAX(CAST(SUBSTRING(" + column + ", " + (prefix.length() + 2) + ") AS UNSIGNED)), 0) + 1 "
                    + "FROM " + table + " WHERE " + column + " REGEXP '^" + prefix + "-[0-9]+$'";

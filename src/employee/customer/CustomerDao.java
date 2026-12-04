@@ -26,7 +26,7 @@ public class CustomerDao {
     }
 
     public boolean updateCustomer(CustomerModel customer) {
-        // customer_code is not updated: it is generated once by the system and never changes
+
         String sql = "UPDATE tblcustomer SET customer_name = ? WHERE id = ?";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -39,7 +39,6 @@ public class CustomerDao {
         }
     }
 
-    /** Deletes the customer; its contacts and addresses are removed by the database (ON DELETE CASCADE). */
     public boolean deleteCustomer(int id) {
         String sql = "DELETE FROM tblcustomer WHERE id = ?";
         try (Connection conn = dataSource.getConnection();
@@ -52,8 +51,6 @@ public class CustomerDao {
         }
     }
 
-    // Each customer row also carries a summary of its child rows:
-    // the default phone/email from tblcustomer_contact and how many contacts/addresses it has
     private static final String SELECT_WITH_CHILD_SUMMARY =
             "SELECT c.*, "
           + "(SELECT k.phone FROM tblcustomer_contact k WHERE k.customer_code = c.customer_code AND k.is_default = 1 LIMIT 1) AS default_phone, "
@@ -75,10 +72,6 @@ public class CustomerDao {
         return list;
     }
 
-    /*
-     * Search by exact ID (when the keyword is a number), or partial match on code, name,
-     * any of the customer's phones/emails, or any of its addresses (street, city, province).
-     */
     public List<CustomerModel> searchCustomers(String keyword) {
         String sql = SELECT_WITH_CHILD_SUMMARY
                    + "WHERE c.id = ? OR c.customer_code LIKE ? OR c.customer_name LIKE ? "
@@ -88,7 +81,7 @@ public class CustomerDao {
         List<CustomerModel> list = new ArrayList<>();
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            // -1 never matches an ID, so non-numeric keywords only use the LIKE matches
+
             int id = keyword.matches("\\d{1,9}") ? Integer.parseInt(keyword) : -1;
             stmt.setInt(1, id);
             String like = "%" + keyword + "%";
@@ -114,7 +107,6 @@ public class CustomerDao {
         }
     }
 
-    /** True if another customer (id != excludeId) already has this name, ignoring case. */
     public boolean nameExists(String name, int excludeId) {
         String sql = "SELECT COUNT(*) FROM tblcustomer WHERE LOWER(TRIM(customer_name)) = LOWER(?) AND id <> ?";
         try (Connection conn = dataSource.getConnection();
@@ -130,7 +122,6 @@ public class CustomerDao {
         }
     }
 
-    /** True if another customer (id != excludeId) already uses this code. */
     public boolean codeExists(String code, int excludeId) {
         String sql = "SELECT COUNT(*) FROM tblcustomer WHERE customer_code = ? AND id <> ?";
         try (Connection conn = dataSource.getConnection();
@@ -145,7 +136,7 @@ public class CustomerDao {
             return false;
         }
     }
-    /** Next code in the C-0001, C-0002, ... sequence (highest existing C-number + 1), or null on error. */
+
     public String generateNextCode() {
            String sql = "SELECT COALESCE(MAX(CAST(SUBSTRING(customer_code, 3) AS UNSIGNED)), 0) + 1 "
                       + "FROM tblcustomer WHERE customer_code REGEXP '^C-[0-9]+$'";

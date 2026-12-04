@@ -1,12 +1,11 @@
 package employee.customeraddress;
 
-/** One address of a customer (child record of CustomerModel). */
 public class CustomerAddressModel {
 
     public static final String[] TYPES = {"Home", "Billing", "Delivery", "Office"};
 
     private int id;
-    private String customerCode; // the PARENT: foreign key -> tblcustomer.customer_code
+    private String customerCode;
     private String addressType;
     private String street;
     private String city;

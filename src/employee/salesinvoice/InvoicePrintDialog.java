@@ -10,10 +10,6 @@ import java.awt.print.PrinterException;
 import java.text.MessageFormat;
 import javax.swing.*;
 
-/**
- * Printable preview of one sales invoice.
- * Shows the invoice as text and lets the user send it to a printer.
- */
 public class InvoicePrintDialog extends JDialog {
 
     public InvoicePrintDialog(Frame owner, SalesInvoiceModel inv, SalesOrderModel order) {

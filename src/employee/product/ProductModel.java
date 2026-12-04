@@ -3,7 +3,6 @@ package employee.product;
 import employee.common.Fmt;
 import java.math.BigDecimal;
 
-/** One product from the Product registry (tblproduct). */
 public class ProductModel {
     private final int id;
     private final String productCode;
@@ -29,7 +28,6 @@ public class ProductModel {
     public BigDecimal getUnitPrice() { return unitPrice; }
     public int getStockQty() { return stockQty; }
 
-    /** Shown in the product combo box. */
     @Override
     public String toString() {
         return productCode + " - " + productName + "  (" + Fmt.money(unitPrice) + " / " + unit + ", stock " + stockQty + ")";

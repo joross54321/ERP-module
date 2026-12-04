@@ -5,7 +5,6 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Database access for tblcustomer_address (the "many" side of Customer -> Addresses). */
 public class CustomerAddressDao {
     private final HikariDataSource dataSource;
 
@@ -13,7 +12,6 @@ public class CustomerAddressDao {
         this.dataSource = dataSource;
     }
 
-    /** All addresses that belong to one customer, default address first. */
     public List<CustomerAddressModel> getAddressesByCustomer(String customerCode) {
         String sql = "SELECT * FROM tblcustomer_address WHERE customer_code = ? ORDER BY is_default DESC, address_type";
         List<CustomerAddressModel> list = new ArrayList<>();
@@ -43,7 +41,6 @@ public class CustomerAddressDao {
         }
     }
 
-    /** True if another address (id != excludeId) of the same customer already has this type. */
     public boolean typeExists(String customerCode, String addressType, int excludeId) {
         String sql = "SELECT COUNT(*) FROM tblcustomer_address WHERE customer_code = ? AND address_type = ? AND id <> ?";
         try (Connection conn = dataSource.getConnection();
@@ -60,10 +57,6 @@ public class CustomerAddressDao {
         }
     }
 
-    /**
-     * Inserts the address. If it is the default, the customer's other addresses are
-     * un-marked in the same transaction so there is only one default address.
-     */
     public boolean addAddress(CustomerAddressModel a) {
         String sql = "INSERT INTO tblcustomer_address (customer_code, address_type, street, city, province, is_default) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = dataSource.getConnection()) {
@@ -89,7 +82,6 @@ public class CustomerAddressDao {
         }
     }
 
-    /** Updates the address; same one-default rule as addAddress. */
     public boolean updateAddress(CustomerAddressModel a) {
         String sql = "UPDATE tblcustomer_address SET address_type = ?, street = ?, city = ?, province = ?, is_default = ? WHERE id = ? AND customer_code = ?";
         try (Connection conn = dataSource.getConnection()) {

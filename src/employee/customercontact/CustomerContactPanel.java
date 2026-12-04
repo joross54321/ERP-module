@@ -8,14 +8,8 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Contacts section of the Customer Management screen: the selected customer's
- * phone numbers and emails (the "many" side of Customer -> Contacts).
- * Only shows data and raises events; CustomerContact.java handles the buttons.
- */
 public class CustomerContactPanel extends JPanel {
 
-    // Colors and fonts of this section (same as the main screen's form)
     private static final Color NAVY = new Color(0, 51, 102);
     private static final Color BLUE = new Color(51, 51, 255);
     private static final Color RED = new Color(204, 0, 41);
@@ -40,12 +34,12 @@ public class CustomerContactPanel extends JPanel {
     private final JButton btnClear = styledButton("Clear", GRAY);
 
     private List<CustomerContactModel> shownContacts = new ArrayList<>();
-    private int editingId;               // 0 = new contact
+    private int editingId;
     private boolean selectedWasDefault;
 
     public CustomerContactPanel() {
         super(new BorderLayout());
-        // White card with a titled border, like the "Customers" section of the form
+
         JPanel card = new JPanel(new BorderLayout(8, 8));
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createTitledBorder(null, "Contact Numbers & Emails",
@@ -56,7 +50,6 @@ public class CustomerContactPanel extends JPanel {
         lblCount.setForeground(MUTED);
         card.add(lblCount, BorderLayout.NORTH);
 
-        // ----- Table -----
         tableModel = new DefaultTableModel(new String[]{"Type", "Phone", "Email", "Default"}, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
             @Override public Class<?> getColumnClass(int column) {
@@ -76,10 +69,9 @@ public class CustomerContactPanel extends JPanel {
         table.getColumnModel().getColumn(3).setPreferredWidth(60);
         employee.common.SalesUi.centerTable(table);
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setPreferredSize(new Dimension(300, 80)); // small hint; the layout gives it the extra space
+        scroll.setPreferredSize(new Dimension(300, 80));
         card.add(scroll, BorderLayout.CENTER);
 
-        // ----- Form + buttons -----
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         addField(form, "Type:", cboType, 0, 0, 1);
@@ -107,17 +99,14 @@ public class CustomerContactPanel extends JPanel {
         setCustomerSelected(false);
     }
 
-    // ---------- Getters: the controller reads the form ----------
-    /** ID of the contact being edited, or 0 for a new one. */
     public int getEditingId()      { return editingId; }
     public String getContactType() { return (String) cboType.getSelectedItem(); }
     public String getPhone()       { return txtPhone.getText().trim(); }
     public String getEmail()       { return txtEmail.getText().trim(); }
     public boolean isDefaultContact() { return chkDefault.isSelected(); }
-    /** Whether the selected contact was the default before the user edited the checkbox. */
+
     public boolean selectedWasDefault() { return selectedWasDefault; }
 
-    /** The contact in the selected table row, or null. */
     public CustomerContactModel getSelectedContact() {
         int row = table.getSelectedRow();
         if (row < 0) return null;
@@ -125,8 +114,6 @@ public class CustomerContactPanel extends JPanel {
         return modelRow < shownContacts.size() ? shownContacts.get(modelRow) : null;
     }
 
-    // ---------- Setters: the controller updates the panel ----------
-    /** Enables the section when a customer is selected; otherwise empties and locks it. */
     public void setCustomerSelected(boolean selected) {
         for (JComponent comp : new JComponent[]{table, cboType, txtPhone, txtEmail, chkDefault, btnAdd, btnUpdate, btnDelete, btnClear}) {
             comp.setEnabled(selected);
@@ -168,7 +155,6 @@ public class CustomerContactPanel extends JPanel {
 
     private static String nz(String s) { return s == null ? "" : s; }
 
-    // ---------- Listener registration: buttons -> controller ----------
     public void addAddListener(ActionListener l)    { btnAdd.addActionListener(l); }
     public void addUpdateListener(ActionListener l) { btnUpdate.addActionListener(l); }
     public void addDeleteListener(ActionListener l) { btnDelete.addActionListener(l); }
@@ -180,7 +166,6 @@ public class CustomerContactPanel extends JPanel {
         });
     }
 
-    // ---------- Small layout helpers for this panel ----------
     private static JButton styledButton(String text, Color color) {
         JButton b = new JButton(text);
         b.setFont(LABEL);
@@ -189,7 +174,6 @@ public class CustomerContactPanel extends JPanel {
         return b;
     }
 
-    /** Adds "label  field" at (col, row) of the GridBag form; the field stretches across fieldWidth cells. */
     private static void addField(JPanel form, String label, JComponent field, int col, int row, int fieldWidth) {
         JLabel l = new JLabel(label);
         l.setFont(LABEL);
@@ -210,7 +194,6 @@ public class CustomerContactPanel extends JPanel {
         form.add(field, c);
     }
 
-    // ---------- Message boxes ----------
     public void showMessage(String msg) {
         JOptionPane.showMessageDialog(this, msg, "Success", JOptionPane.INFORMATION_MESSAGE);
     }

@@ -194,8 +194,8 @@ It stores:
 - generated `payment_no` (OR number)
 - `invoice_id`
 - payment date
-- mode: Cash, Card, Online (GCash/Maya), Bank Transfer
-- reference number (required for non-cash)
+- mode: taken from the sales order — **Cash** or **Bank Transfer** are locked to the order mode; a **Credit** order can be paid by Cash or Bank Transfer, chosen per payment
+- reference number (required for Bank Transfer)
 - amount applied to the invoice
 - `employee_id` — who received it
 - status: `Posted`, `Void`
@@ -203,7 +203,9 @@ It stores:
 
 Business rules:
 - the amount cannot be zero or negative
-- non-cash payments require a reference
+- the payment mode must match the sales order: Cash and Bank Transfer orders are locked to that mode; Credit orders allow Cash or Bank Transfer per payment
+- Cash and Bank Transfer orders must be paid in full; **partial payments are only allowed for Credit orders**
+- Bank Transfer payments require a reference
 - an overpayment is **not stored as excess**: only the invoice balance is applied, and the difference is shown to the user as **change**
 - the invoice status becomes `Paid` or `Partially Paid` in the same transaction
 - voiding a payment restores the invoice balance
@@ -220,7 +222,7 @@ The report module writes nothing. It reads what the other modules recorded.
 | Monthly Sales | invoices |
 | Sales by Customer | invoices → orders → customers |
 | Sales by Product | invoices → order items → products |
-| Collections by Payment Type | payments |
+| Collections by Mode of Payment | payments |
 | Summary | invoices + payments |
 
 Rules:
@@ -324,6 +326,7 @@ The payment reads:
 - the invoice
 - its balance
 - the customer (through the invoice → order)
+- the **mode of payment of the order** (Cash and Bank Transfer lock the payment mode; Credit allows Cash or Bank Transfer)
 
 It records who received the money from the employee registry.
 
@@ -523,7 +526,7 @@ Draft ──▶ Unpaid ──▶ Partially Paid ──▶ Paid
 
 ![Payment screen](screenshots/payments.png)
 
-**What the user does:** selects an Unpaid/Partially Paid invoice, enters date, mode, reference, amount, and receiver.
+**What the user does:** selects an Unpaid/Partially Paid invoice, enters date, reference, amount, and receiver. The mode of payment is **auto-filled from the sales order**: Cash and Bank Transfer orders are locked to that mode; a Credit order lets the user choose Cash or Bank Transfer for each payment.
 
 **What the system does:**
 
@@ -545,8 +548,10 @@ tblsales_payment (+ update invoice)
 - **Received By is the logged-in employee automatically** (from `tblemployee`)
 - one transaction:
   1. lock the invoice and compute its balance
-  2. save the payment
-  3. set the invoice to `Paid` or `Partially Paid`
+  2. check the mode against the sales order (Cash/Bank Transfer locked; Credit allows Cash or Bank Transfer)
+  3. save the payment
+  4. set the invoice to `Paid` or `Partially Paid`
+- Cash and Bank Transfer orders must be paid in full; only Credit orders accept partial payments
 - if the amount is more than the balance, only the balance is applied and the rest is **change**
 - voiding a payment restores the invoice balance
 
@@ -589,7 +594,7 @@ read-only queries on invoices, order items, payments, customers, products
 - Monthly Sales
 - Sales by Customer
 - Sales by Product
-- Collections by Payment Type
+- Collections by Mode of Payment
 
 ---
 
@@ -653,8 +658,8 @@ Stock for P-0001 and P-0006 is deducted at this point.
 ### Payments
 
 ```
-PY-0001 : 2,000.00  GCash   Posted
-PY-0002 : 2,200.00  Cash    Posted
+PY-0001 : 2,000.00  Bank Transfer   Posted
+PY-0002 : 2,200.00  Cash            Posted
 Total   : 4,200.00
 ```
 
@@ -666,7 +671,7 @@ For 2026-11-01 to 2026-11-30:
 
 ```
 Daily Sales 2026-11-03 : 1 invoice, Subtotal 3,750.00, VAT 450.00, Total 4,200.00
-Collections           : GCash 2,000.00, Cash 2,200.00
+Collections           : Bank Transfer 2,000.00, Cash 2,200.00
 Sales by Customer     : C-0001 paid 4,200.00, balance 0.00
 Sales by Product      : P-0001 qty 2, P-0006 qty 5
 ```

@@ -18,10 +18,9 @@ public class PaymentService {
     public static final String VOID = "Void";
 
     public static final String CASH = "Cash";
-    public static final String CARD = "Card";
-    public static final String ONLINE = "Online (GCash/Maya)";
+    public static final String CREDIT = "Credit";
     public static final String BANK = "Bank Transfer";
-    public static final List<String> MODES = Arrays.asList(CASH, CARD, ONLINE, BANK);
+    public static final List<String> MODES = Arrays.asList(CASH, BANK);
 
     private final PaymentDao dao;
     private final SalesInvoiceDao invoiceDao;
@@ -45,6 +44,22 @@ public class PaymentService {
     }
 
     public SalesInvoiceModel getInvoice(int invoiceId) { return invoiceDao.getInvoice(invoiceId); }
+
+    public List<String> getPaymentModes(SalesInvoiceModel inv) {
+        if (inv == null) return new ArrayList<>();
+        String orderMode = inv.getPaymentMode();
+        if (CREDIT.equals(orderMode)) return MODES;
+        if (CASH.equals(orderMode) || BANK.equals(orderMode)) return Arrays.asList(orderMode);
+        return MODES;
+    }
+
+    public boolean isModeLocked(SalesInvoiceModel inv) {
+        return inv != null && !CREDIT.equals(inv.getPaymentMode());
+    }
+
+    public boolean isCredit(SalesInvoiceModel inv) {
+        return inv != null && CREDIT.equals(inv.getPaymentMode());
+    }
 
     public List<PaymentModel> searchPayments(String keyword) { return dao.getPayments(keyword.trim()); }
 
@@ -76,15 +91,28 @@ public class PaymentService {
             throw new IllegalArgumentException("Only Unpaid or Partially Paid invoices can receive payments.");
         }
         if (mode == null || !MODES.contains(mode)) throw new IllegalArgumentException("Select the mode of payment.");
+        if (!getPaymentModes(inv).contains(mode)) {
+            if (isCredit(inv)) {
+                throw new IllegalArgumentException("Credit orders can be paid by Cash or Bank Transfer.");
+            }
+            throw new IllegalArgumentException("This " + inv.getPaymentMode()
+                    + " order must be paid by " + inv.getPaymentMode() + ".");
+        }
 
         String ref = referenceNo == null ? "" : referenceNo.trim();
         if (needsReference(mode) && ref.isEmpty()) {
             throw new IllegalArgumentException("Reference No is required for " + mode + " payments\n"
-                    + "(card approval code, GCash/Maya reference no. or bank reference).");
+                    + "(bank reference no. or transfer confirmation).");
         }
         if (ref.length() > 50) throw new IllegalArgumentException("Reference No can have at most 50 characters.");
 
         if (amount.signum() <= 0) throw new IllegalArgumentException("Amount must be greater than 0.");
+
+        BigDecimal balance = inv.getBalance();
+        if (!isCredit(inv) && amount.compareTo(balance) < 0) {
+            throw new IllegalArgumentException(inv.getPaymentMode() + " orders cannot be paid partially.\n"
+                    + "Partial payments are only allowed for Credit orders (balance " + Fmt.money(balance) + ").");
+        }
 
         if (date.isAfter(LocalDate.now())) throw new IllegalArgumentException("Payment Date cannot be in the future.");
         if (date.isBefore(inv.getInvoiceDate())) {

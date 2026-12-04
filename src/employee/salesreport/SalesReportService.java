@@ -14,7 +14,7 @@ public class SalesReportService {
     public static final String MONTHLY = "Monthly Sales";
     public static final String BY_CUSTOMER = "Sales by Customer";
     public static final String BY_PRODUCT = "Sales by Product";
-    public static final String BY_MODE = "Collections by Payment Type";
+    public static final String BY_MODE = "Collections by Mode of Payment";
     public static final List<String> TYPES = Arrays.asList(DAILY, MONTHLY, BY_CUSTOMER, BY_PRODUCT, BY_MODE);
 
     public static final int MAX_PERIOD_DAYS = 731;
@@ -94,7 +94,7 @@ public class SalesReportService {
                     rows.add(new Object[]{r[0], num(r[1]).longValue(), Fmt.money(money(r[2]))});
                 }
                 report = new SalesReportModel(type + "  (" + period + ")",
-                        new String[]{"Payment Type", "No. of Payments", "Amount Collected"}, rows,
+                        new String[]{"Mode of Payment", "No. of Payments", "Amount Collected"}, rows,
                         "Total Collected: " + Fmt.money(total) + " from " + count + " payment(s)");
             }
         }

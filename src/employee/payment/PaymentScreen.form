@@ -291,7 +291,7 @@
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="8c" green="80" red="78" type="rgb"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Invoice  &#x2192;  Payment (Cash, Card, Online or Bank Transfer)  &#x2192;  Partially Paid / Paid; overpayment is given back as change"/>
+                    <Property name="text" type="java.lang.String" value="Invoice  &#x2192;  Payment mode taken from the sales order (Cash or Bank Transfer; Credit can be either)  &#x2192;  Partially Paid / Paid"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -412,7 +412,7 @@
                         </Component>
                         <Component class="javax.swing.JTextField" name="txtSearch">
                           <Properties>
-                            <Property name="toolTipText" type="java.lang.String" value="Search by OR no, invoice no, customer, payment type, reference or status"/>
+                            <Property name="toolTipText" type="java.lang.String" value="Search by OR no, invoice no, customer, mode of payment, reference or status"/>
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -614,33 +614,6 @@
                             </Constraint>
                           </Constraints>
                         </Component>
-                        <Component class="javax.swing.JLabel" name="lblPaymentType">
-                          <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="12" style="1"/>
-                            </Property>
-                            <Property name="text" type="java.lang.String" value="Payment Type:"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
-                              <GridBagConstraints gridX="0" gridY="4" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" insetsTop="3" insetsLeft="6" insetsBottom="3" insetsRight="6" anchor="17" weightX="0.0" weightY="0.0"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
-                        <Component class="javax.swing.JTextField" name="txtPaymentType">
-                          <Properties>
-                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="f8" green="f6" red="f5" type="rgb"/>
-                            </Property>
-                            <Property name="editable" type="boolean" value="false"/>
-                            <Property name="toolTipText" type="java.lang.String" value="From the sales order: Cash, Credit or Bank Transfer"/>
-                          </Properties>
-                          <Constraints>
-                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
-                              <GridBagConstraints gridX="1" gridY="4" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="3" insetsLeft="6" insetsBottom="3" insetsRight="6" anchor="10" weightX="1.0" weightY="0.0"/>
-                            </Constraint>
-                          </Constraints>
-                        </Component>
                         <Component class="javax.swing.JLabel" name="lblInvoiceTotal">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -754,7 +727,7 @@
                         </Component>
                         <Component class="javax.swing.JTextField" name="txtReference">
                           <Properties>
-                            <Property name="toolTipText" type="java.lang.String" value="Required for Card, Online and Bank Transfer: approval code or reference no."/>
+                            <Property name="toolTipText" type="java.lang.String" value="Required for Bank Transfer: bank reference no."/>
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">

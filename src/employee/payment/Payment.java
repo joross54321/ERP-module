@@ -20,7 +20,6 @@ public class Payment {
         this.view = view;
         this.service = new PaymentService(new PaymentDao(ds), new SalesInvoiceDao(ds), new RegistryLookup(ds));
 
-        view.setModes(PaymentService.MODES);
         view.setEmployees(service.getEmployees());
 
         view.addPostListener(e -> postPayment());
@@ -87,13 +86,15 @@ public class Payment {
         Option picked = view.getSelectedInvoiceOption();
         SalesInvoiceModel inv = picked == null ? null : service.getInvoice(picked.getId());
         if (inv == null) {
-            view.setInvoiceInfo("", null, null, null, null);
+            view.setInvoiceInfo("", null, null, null);
+            view.setPaymentModes(new ArrayList<>(), false);
             view.setAmountText("");
             view.showInvoicePayments(null, new ArrayList<>());
             return;
         }
         view.setInvoiceInfo(inv.getCustomerCode() + " - " + inv.getCustomerName(),
-                Fmt.date(inv.getInvoiceDate()), paymentType(inv), inv.getTotalAmount(), inv.getBalance());
+                Fmt.date(inv.getInvoiceDate()), inv.getTotalAmount(), inv.getBalance());
+        view.setPaymentModes(service.getPaymentModes(inv), service.isModeLocked(inv));
         view.setAmountText(inv.getBalance().toPlainString());
         view.showInvoicePayments(inv.getInvoiceNo(), service.getPaymentsByInvoice(inv.getId()));
     }
@@ -114,15 +115,9 @@ public class Payment {
         PaymentModel p = service.getPayment(selected.getId());
         if (p == null) return;
         SalesInvoiceModel inv = service.getInvoice(p.getInvoiceId());
-        view.setFormData(p, inv == null ? null : Fmt.date(inv.getInvoiceDate()), paymentType(inv),
+        view.setPaymentModes(service.getPaymentModes(inv), service.isModeLocked(inv));
+        view.setFormData(p, inv == null ? null : Fmt.date(inv.getInvoiceDate()),
                 inv == null ? null : inv.getTotalAmount(), inv == null ? null : inv.getBalance());
         view.showInvoicePayments(p.getInvoiceNo(), service.getPaymentsByInvoice(p.getInvoiceId()));
-    }
-
-    private String paymentType(SalesInvoiceModel inv) {
-        if (inv == null) return null;
-        String mode = inv.getPaymentMode();
-        if ("Credit".equals(mode)) return mode + " (" + inv.getTermsDays() + " days)";
-        return mode;
     }
 }

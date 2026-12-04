@@ -21,6 +21,8 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     private List<PaymentModel> shown = new ArrayList<>();
     private Map<String, JLabel> menu;
     private int paymentId;
+    private boolean formEditable = true;
+    private boolean modeLocked;
 
     public PaymentScreen() {
         initComponents();
@@ -85,8 +87,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         txtCustomer = new javax.swing.JTextField();
         lblInvoiceDate = new javax.swing.JLabel();
         txtInvoiceDate = new javax.swing.JTextField();
-        lblPaymentType = new javax.swing.JLabel();
-        txtPaymentType = new javax.swing.JTextField();
         lblInvoiceTotal = new javax.swing.JLabel();
         txtInvoiceTotal = new javax.swing.JTextField();
         lblBalance = new javax.swing.JLabel();
@@ -209,7 +209,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         titles.add(lblTitle);
 
         lblSubtitle.setForeground(new java.awt.Color(120, 128, 140));
-        lblSubtitle.setText("Invoice  →  Payment (Cash, Card, Online or Bank Transfer)  →  Partially Paid / Paid; overpayment is given back as change");
+        lblSubtitle.setText("Invoice  →  Payment mode taken from the sales order (Cash or Bank Transfer; Credit can be either)  →  Partially Paid / Paid");
         titles.add(lblSubtitle);
 
         header.add(titles, java.awt.BorderLayout.WEST);
@@ -243,7 +243,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         lblSearch.setText("Search:");
         searchBar.add(lblSearch, java.awt.BorderLayout.WEST);
 
-        txtSearch.setToolTipText("Search by OR no, invoice no, customer, payment type, reference or status");
+        txtSearch.setToolTipText("Search by OR no, invoice no, customer, mode of payment, reference or status");
         searchBar.add(txtSearch, java.awt.BorderLayout.CENTER);
 
         btnSearch.setFont(new java.awt.Font("Segoe UI", 1, 12));
@@ -360,26 +360,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(txtInvoiceDate, gridBagConstraints);
 
-        lblPaymentType.setFont(new java.awt.Font("Segoe UI", 1, 12));
-        lblPaymentType.setText("Payment Type:");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
-        detailForm.add(lblPaymentType, gridBagConstraints);
-
-        txtPaymentType.setBackground(new java.awt.Color(245, 246, 248));
-        txtPaymentType.setEditable(false);
-        txtPaymentType.setToolTipText("From the sales order: Cash, Credit or Bank Transfer");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
-        detailForm.add(txtPaymentType, gridBagConstraints);
-
         lblInvoiceTotal.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblInvoiceTotal.setText("Amount Due:");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -461,7 +441,7 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         gridBagConstraints.insets = new java.awt.Insets(3, 6, 3, 6);
         detailForm.add(lblReference, gridBagConstraints);
 
-        txtReference.setToolTipText("Required for Card, Online and Bank Transfer: approval code or reference no.");
+        txtReference.setToolTipText("Required for Bank Transfer: bank reference no.");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 9;
@@ -606,8 +586,25 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     }
 
     public void setInvoices(List<Option> invoices) { SalesUi.fillCombo(cboInvoice, invoices); }
-    public void setModes(List<String> modes) { SalesUi.fillCombo(cboMode, modes); }
     public void setEmployees(List<Option> employees) { SalesUi.fillCombo(cboEmployee, employees); }
+
+    public void setPaymentModes(List<String> modes, boolean locked) {
+        SalesUi.fillCombo(cboMode, modes);
+        modeLocked = locked;
+        if (modes != null && !modes.isEmpty()) cboMode.setSelectedIndex(0);
+        updateModeEnabled();
+        if (modes == null || modes.isEmpty()) {
+            cboMode.setToolTipText("Select an invoice first");
+        } else if (locked) {
+            cboMode.setToolTipText("Locked to the mode of payment of the sales order");
+        } else {
+            cboMode.setToolTipText("Credit order: choose Cash or Bank Transfer for this payment");
+        }
+    }
+
+    private void updateModeEnabled() {
+        cboMode.setEnabled(formEditable && !modeLocked && cboMode.getItemCount() > 1);
+    }
 
     public boolean hasMode(String mode) {
         for (int i = 0; i < cboMode.getItemCount(); i++) {
@@ -642,23 +639,20 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         historyPanel.repaint();
     }
 
-    public void setInvoiceInfo(String customer, String invoiceDate, String paymentType,
-                               BigDecimal amountDue, BigDecimal balance) {
+    public void setInvoiceInfo(String customer, String invoiceDate, BigDecimal amountDue, BigDecimal balance) {
         txtCustomer.setText(customer);
         txtInvoiceDate.setText(invoiceDate == null ? "" : invoiceDate);
-        txtPaymentType.setText(paymentType == null ? "" : paymentType);
         txtInvoiceTotal.setText(amountDue == null ? "" : Fmt.money(amountDue));
         txtBalance.setText(balance == null ? "" : Fmt.money(balance));
     }
 
     public void setAmountText(String text) { txtAmount.setText(text); }
 
-    public void setFormData(PaymentModel p, String invoiceDate, String paymentType,
-                            BigDecimal amountDue, BigDecimal invoiceBalance) {
+    public void setFormData(PaymentModel p, String invoiceDate, BigDecimal amountDue, BigDecimal invoiceBalance) {
         paymentId = p.getId();
         txtNo.setText(p.getPaymentNo());
         SalesUi.showFixedOption(cboInvoice, new Option(p.getInvoiceId(), p.getInvoiceNo(), p.getInvoiceNo()));
-        setInvoiceInfo(p.getCustomerCode() + " - " + p.getCustomerName(), invoiceDate, paymentType,
+        setInvoiceInfo(p.getCustomerCode() + " - " + p.getCustomerName(), invoiceDate,
                 amountDue, invoiceBalance);
         txtDate.setText(Fmt.date(p.getPaymentDate()));
 
@@ -679,25 +673,28 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
         paymentTable.clearSelection();
         txtNo.setText(AUTO);
         cboInvoice.setSelectedIndex(-1);
-        setInvoiceInfo("", null, null, null, null);
+        setInvoiceInfo("", null, null, null);
         txtDate.setText(Fmt.date(date));
-        cboMode.setSelectedItem(PaymentService.CASH);
+        cboMode.removeAllItems();
+        modeLocked = false;
         txtReference.setText("");
         txtAmount.setText("");
         SalesUi.selectOption(cboEmployee, employee.common.Session.getEmployeeId(), null);
         txtStatus.setText("(new)");
         txtRemarks.setText("");
         setEditable(true);
+        updateModeEnabled();
     }
 
     private void setEditable(boolean editable) {
+        formEditable = editable;
         cboInvoice.setEnabled(editable);
         txtDate.setEditable(editable);
-        cboMode.setEnabled(editable);
         txtReference.setEditable(editable);
         txtAmount.setEditable(editable);
         txtRemarks.setEditable(editable);
         btnPost.setEnabled(editable);
+        updateModeEnabled();
     }
 
     public int getPaymentId() { return paymentId; }
@@ -773,7 +770,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     private javax.swing.JLabel lblMode;
     private javax.swing.JLabel lblModule;
     private javax.swing.JLabel lblNo;
-    private javax.swing.JLabel lblPaymentType;
     private javax.swing.JLabel lblReference;
     private javax.swing.JLabel lblRemarks;
     private javax.swing.JLabel lblSearch;
@@ -797,7 +793,6 @@ public class PaymentScreen extends javax.swing.JFrame implements SalesScreen {
     private javax.swing.JTextField txtInvoiceDate;
     private javax.swing.JTextField txtInvoiceTotal;
     private javax.swing.JTextField txtNo;
-    private javax.swing.JTextField txtPaymentType;
     private javax.swing.JTextField txtReference;
     private javax.swing.JTextField txtRemarks;
     private javax.swing.JTextField txtSearch;

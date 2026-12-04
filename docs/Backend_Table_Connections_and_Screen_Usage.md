@@ -443,7 +443,7 @@ Status     : Unpaid → Paid
 ### Payments
 
 ```
-PY-0001 : 2,000.00  GCash  Posted
+PY-0001 : 2,000.00  Bank Transfer  Posted
 PY-0002 : 2,200.00  Cash   Posted
 ```
 
@@ -451,7 +451,7 @@ PY-0002 : 2,200.00  Cash   Posted
 
 ```
 Daily sales 2026-11-03 : 1 invoice, Total 4,200.00
-Collections            : GCash 2,000.00, Cash 2,200.00
+Collections            : Bank Transfer 2,000.00, Cash 2,200.00
 Sales by customer      : C-0001 paid 4,200.00, balance 0.00
 Sales by product       : P-0001 qty 2, P-0006 qty 5
 ```
